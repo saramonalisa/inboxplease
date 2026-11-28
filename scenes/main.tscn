@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://1qcnoue2oyfr"]
 
+[ext_resource type="Script" uid="uid://chbkk57oehcu0" path="res://scripts/main.gd" id="1_o5qli"]
+
 [node name="Main" type="Control" unique_id=489791924]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +9,4 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_o5qli")

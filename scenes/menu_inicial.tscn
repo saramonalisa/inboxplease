@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://csdr1fgeqcsli"]
 
-[ext_resource type="Script" uid="uid://d3xhri5bvptx8" path="res://scenes/menu_inicial.gd" id="1_40mju"]
+[ext_resource type="Script" uid="uid://d3xhri5bvptx8" path="res://scripts/menu_inicial.gd" id="1_40mju"]
+[ext_resource type="Texture2D" uid="uid://uekp1jc41vkm" path="res://icon.svg" id="2_1lqws"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t642l"]
 bg_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
@@ -19,6 +20,42 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0oyk"]
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1lqws"]
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eg8ak"]
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nn1uv"]
 bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
 border_width_left = 3
 border_width_top = 3
@@ -60,6 +97,13 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="Icon" type="TextureRect" parent="Centro/ColunaPrincipal" unique_id=2035488971]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+texture = ExtResource("2_1lqws")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Titulo" type="Label" parent="Centro/ColunaPrincipal" unique_id=1137659834]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
@@ -94,35 +138,45 @@ text = "JOGAR"
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_j0oyk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1lqws")
 text = "COMO JOGAR"
 
 [node name="BtnAcessibilidade" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=1112024887]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_j0oyk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eg8ak")
 text = "ACESSIBILIDADE"
 
 [node name="BtnSair" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=253286665]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_j0oyk")
-text = "SAIR
-"
+theme_override_styles/hover = SubResource("StyleBoxFlat_nn1uv")
+text = "SAIR"
 
 [node name="Rodape" type="Label" parent="." unique_id=21679468]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -23.0
-grow_horizontal = 2
+offset_left = -276.0
+offset_top = -26.0
+grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.44313726, 0.5019608, 0.5882353, 1)
 theme_override_font_sizes/font_size = 18
