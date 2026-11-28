@@ -1,0 +1,480 @@
+[gd_scene format=3 uid="uid://d07wbkbccfkoj"]
+
+[ext_resource type="Texture2D" uid="uid://uekp1jc41vkm" path="res://icon.svg" id="1_x474m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t642l"]
+bg_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvppi"]
+bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o08i6"]
+bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qs1r1"]
+bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8ulb"]
+bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x474m"]
+bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40wx4"]
+bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlc65"]
+bg_color = Color(1, 0.9843137, 0.92156863, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8901961, 0.39215687, 0.078431375, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vyl5x"]
+bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwjkr"]
+bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2f36f"]
+bg_color = Color(0.05882353, 0.29803923, 0.36078432, 0.38039216)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_laa6f"]
+bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lygr3"]
+bg_color = Color(0.18039216, 0.49019608, 0.19607843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwak1"]
+bg_color = Color(0.8509804, 0.46666667, 0.023529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpt83"]
+bg_color = Color(0.7764706, 0.15686275, 0.15686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="TelaJogo" type="Control" unique_id=1753926448]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=2027090290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+
+[node name="LayoutPrincipal" type="VBoxContainer" parent="." unique_id=1237669887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="BarraSuperior" type="PanelContainer" parent="LayoutPrincipal" unique_id=1010384405]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t642l")
+
+[node name="MarginContainer" type="MarginContainer" parent="LayoutPrincipal/BarraSuperior" unique_id=2128877312]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LayoutPrincipal/BarraSuperior/MarginContainer" unique_id=1978205838]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LabelDia" type="Label" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer" unique_id=2034254529]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "DIA 1 · Aurora Logística"
+
+[node name="LabelItems" type="Label" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer" unique_id=619608613]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Itens: 1/10"
+
+[node name="LabelTempo" type="Label" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer" unique_id=106420553]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Tempo: 05:00"
+
+[node name="BoxSeguranca" type="HBoxContainer" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer" unique_id=1380776897]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxSeguranca" unique_id=544920868]
+layout_mode = 2
+text = "SEGURANÇA:  "
+
+[node name="ProgressBar" type="ProgressBar" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxSeguranca" unique_id=2090733528]
+custom_minimum_size = Vector2(120, 24)
+layout_mode = 2
+size_flags_vertical = 4
+value = 80.0
+
+[node name="BoxProdutividade" type="HBoxContainer" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer" unique_id=1889548102]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxProdutividade" unique_id=258091438]
+layout_mode = 2
+text = "PRODUTIVIDADE:  "
+
+[node name="ProgressBar" type="ProgressBar" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxProdutividade" unique_id=232992980]
+custom_minimum_size = Vector2(120, 24)
+layout_mode = 2
+size_flags_vertical = 4
+value = 80.0
+
+[node name="CorpoColunas" type="HBoxContainer" parent="LayoutPrincipal" unique_id=51172783]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="ColunaEsquerda" type="PanelContainer" parent="LayoutPrincipal/CorpoColunas" unique_id=1614074288]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvppi")
+
+[node name="MarginContainer" type="MarginContainer" parent="LayoutPrincipal/CorpoColunas/ColunaEsquerda" unique_id=994969515]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaEsquerda/MarginContainer" unique_id=538679798]
+layout_mode = 2
+
+[node name="TituloFila" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaEsquerda/MarginContainer/VBoxContainer" unique_id=827299198]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+text = "CAIXA DE ENTRADA"
+
+[node name="ScrollFila" type="ScrollContainer" parent="LayoutPrincipal/CorpoColunas/ColunaEsquerda/MarginContainer/VBoxContainer" unique_id=134511575]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_o08i6")
+
+[node name="ListaEmails" type="VBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaEsquerda/MarginContainer/VBoxContainer/ScrollFila" unique_id=758196566]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ColunaCentral" type="PanelContainer" parent="LayoutPrincipal/CorpoColunas" unique_id=1601149752]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_qs1r1")
+
+[node name="MarginContainer" type="MarginContainer" parent="LayoutPrincipal/CorpoColunas/ColunaCentral" unique_id=1308387893]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer" unique_id=1381495731]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer" unique_id=469076846]
+layout_mode = 2
+
+[node name="LabelRemetente" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1981687105]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+text = "Remetente:  "
+
+[node name="BtnRemetente" type="Button" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1267196395]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.19219694, 0.192197, 0.19219688, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_p8ulb")
+text = "  suporte@aurora-l0gistica.co"
+alignment = 0
+
+[node name="LabelAssunto" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer" unique_id=2124881029]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+theme_override_font_sizes/font_size = 18
+text = "ASSUNTO: URGENTE - Confirme sua senha hoje!"
+
+[node name="TextoCorpo" type="RichTextLabel" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer" unique_id=731853521]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Prezado colaborador, detectamos acesso suspeito..."
+
+[node name="BtnLink" type="Button" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer" unique_id=215553325]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19219694, 0.192197, 0.19219688, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_x474m")
+text = "  https://bit.ly"
+alignment = 0
+
+[node name="BtnAnexo" type="Button" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer" unique_id=1587521981]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19219694, 0.192197, 0.19219688, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_40wx4")
+text = "  Anexo: nenhum"
+alignment = 0
+
+[node name="CaixaLupa" type="PanelContainer" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer" unique_id=158681740]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jlc65")
+
+[node name="MarginContainer" type="MarginContainer" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa" unique_id=419933722]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxLupa" type="VBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer" unique_id=2018890954]
+layout_mode = 2
+
+[node name="TituloLupa" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa" unique_id=1745159032]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8901961, 0.39215687, 0.078431375, 1)
+text = "LUPA DE INSPEÇÃO"
+
+[node name="ResultadoLupa" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa" unique_id=2134946053]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+text = "Clique no remetente, link ou anexo para inspecionar."
+
+[node name="ContadorSinais" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa" unique_id=1264925228]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+text = "Sinais encontrados: 0 de 3"
+
+[node name="ColunaDireita" type="PanelContainer" parent="LayoutPrincipal/CorpoColunas" unique_id=678598650]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vyl5x")
+
+[node name="MarginContainer" type="MarginContainer" parent="LayoutPrincipal/CorpoColunas/ColunaDireita" unique_id=2034776120]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer" unique_id=1383407162]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PainelManual" type="PanelContainer" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer" unique_id=859553115]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwjkr")
+
+[node name="VBoxManual" type="VBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelManual" unique_id=1816976627]
+layout_mode = 2
+
+[node name="TituloManual" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelManual/VBoxManual" unique_id=1454005042]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+text = "MANUAL DO DIA 1"
+
+[node name="TextoManual" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelManual/VBoxManual" unique_id=1409455928]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+text = "1. Ninguém pede senha por e-mail.
+2. Conferir domínio do remetente.
+3. Desconfie de links encurtados."
+autowrap_mode = 2
+
+[node name="PainelMentora" type="PanelContainer" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer" unique_id=1604219205]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2f36f")
+
+[node name="MarginContainer" type="MarginContainer" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora" unique_id=1084464773]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxMentora" type="VBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer" unique_id=74110406]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora" unique_id=165920673]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconMentora" type="TextureRect" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora/HBoxContainer" unique_id=357489832]
+custom_minimum_size = Vector2(55, 55)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+layout_direction = 2
+texture = ExtResource("1_x474m")
+expand_mode = 2
+
+[node name="NomeMentora" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora/HBoxContainer" unique_id=1579454756]
+layout_mode = 2
+text = "Helena (Mentora):"
+horizontal_alignment = 1
+
+[node name="FalaMentora" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora" unique_id=208626213]
+layout_mode = 2
+text = "Confira o domínio do remetente com a lupa antes de decidir."
+autowrap_mode = 2
+
+[node name="BarraInferior" type="PanelContainer" parent="LayoutPrincipal" unique_id=1243813771]
+custom_minimum_size = Vector2(0, 85)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_laa6f")
+
+[node name="MarginContainer" type="MarginContainer" parent="LayoutPrincipal/BarraInferior" unique_id=532133315]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayoutPrincipal/BarraInferior/MarginContainer" unique_id=1208465761]
+layout_mode = 2
+
+[node name="BotoesDecisao" type="HBoxContainer" parent="LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer" unique_id=1965548965]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+theme_override_constants/separation = 45
+alignment = 1
+
+[node name="BtnLiberar" type="Button" parent="LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao" unique_id=1881527466]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_lygr3")
+text = "LIBERAR"
+
+[node name="BtnAnalise" type="Button" parent="LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao" unique_id=1096985402]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_bwak1")
+text = "ENVIAR PARA ANÁLISE"
+
+[node name="BtnDenunciar" type="Button" parent="LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao" unique_id=277774976]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_cpt83")
+text = "DENUNCIAR"

@@ -9,22 +9,19 @@ extends Control
 @onready var btn_fechar_como_jogar: Button = $PainelComoJogar/Margem/Conteudo/BtnFecharComoJogar
 
 func _ready() -> void:
-	# Garante que o modal começa fechado
 	painel_como_jogar.visible = false
 	
-	# Conecta os sinais de clique dos botões
 	btn_jogar.pressed.connect(_on_jogar_pressed)
 	btn_como_jogar.pressed.connect(_on_como_jogar_pressed)
 	btn_acessibilidade.pressed.connect(_on_acessibilidade_pressed)
 	btn_sair.pressed.connect(_on_sair_pressed)
 	btn_fechar_como_jogar.pressed.connect(_on_fechar_como_jogar_pressed)
 	
-	# Foco inicial no botão Jogar (acessibilidade por teclado: Enter inicia)
 	btn_jogar.grab_focus()
 
 func _on_jogar_pressed() -> void:
 	print("Iniciando Dia 1...")
-	# get_tree().change_scene_to_file("res://scenes/tela_jogo.tscn")
+	get_tree().change_scene_to_file("res://scenes/tela_jogo.tscn")
 
 func _on_como_jogar_pressed() -> void:
 	painel_como_jogar.visible = true
