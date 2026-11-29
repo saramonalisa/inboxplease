@@ -14,7 +14,18 @@ extends Control
 @onready var resultado_lupa: Label = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa/ResultadoLupa
 @onready var contador_sinais: Label = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa/ContadorSinais
 
+@onready var barra_seguranca: ProgressBar = $LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxSeguranca/BarraSeguranca
+@onready var barra_produtividade: ProgressBar = $LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxProdutividade/BarraProdutividade
+@onready var label_pontos: Label = $LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/LabelPontos
+
+@onready var fala_mentora: Label = $LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora/FalaMentora
+
+@onready var btn_liberar: Button = $LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar
+@onready var btn_analise: Button = $LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise
+@onready var btn_denunciar: Button = $LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar
+
 var emails_do_dia: Array = []
+var banco_reforco: Array = []
 var indice_atual: int = 0
 var email_atual: Dictionary = {}
 
@@ -23,10 +34,32 @@ var sinais_encontrados: int = 0
 var total_sinais: int = 0
 var historico_inspecoes: Array[Dictionary] = []
 
+var seguranca: int = 80
+var produtividade: int = 80
+var pontos: int = 0
+var respondidos: Array[bool] = []
+var historico_decisoes: Array[Dictionary] = []
+
+# Dificuldade Adaptativa
+var erros_por_tipo: Dictionary = {}
+var acertos_seguidos: int = 0
+var dicas_reduzidas: bool = false
+var reforcos_inseridos: Array[String] = []
+
+const DICAS_POR_TIPO: Dictionary = {
+	"phishing_link": "Fique de olho: ignore o nome exibido e confira cada letra do domínio após o '@' e links encurtados.",
+	"anexo_malicioso": "Cuidado com anexos: extensões como .exe, .bat ou dupla extensão (.zip.exe) são perigosas.",
+	"engenharia_social": "Pedidos urgentes de dinheiro ou sigilo vindo de chefes devem sempre ir para ANÁLISE.",
+	"legitimo": "Nem tudo é ataque: se o domínio é oficial e o pedido é rotineiro, libere para não travar a empresa."
+}
+
 func _ready() -> void:
 	btn_remetente.pressed.connect(func(): _inspecionar("remetente"))
 	btn_link.pressed.connect(func(): _inspecionar("link"))
 	btn_anexo.pressed.connect(func(): _inspecionar("anexo"))
+	btn_liberar.pressed.connect(func(): _tomar_decisao("LIBERAR"))
+	btn_analise.pressed.connect(func(): _tomar_decisao("ANALISE"))
+	btn_denunciar.pressed.connect(func(): _tomar_decisao("DENUNCIAR"))
 	
 	_carregar_banco_emails("dia_1")
 
@@ -38,7 +71,11 @@ func _carregar_banco_emails(chave_dia: String) -> void:
 	
 	var dados = JSON.parse_string(arquivo.get_as_text())
 	if typeof(dados) == TYPE_DICTIONARY and dados.has(chave_dia):
-		emails_do_dia = dados[chave_dia]
+		emails_do_dia = dados[chave_dia].duplicate(true)
+		banco_reforco = dados.get("reforco", []).duplicate(true)
+		respondidos.clear()
+		for i in range(emails_do_dia.size()):
+			respondidos.append(false)
 		_montar_fila_lateral()
 		if emails_do_dia.size() > 0:
 			_selecionar_email(0)
@@ -48,14 +85,16 @@ func _montar_fila_lateral() -> void:
 		filho.queue_free()
 	
 	for i in range(emails_do_dia.size()):
-		var item: Dictionary = emails_do_dia[i]
-		var btn := Button.new()
-		btn.text = "#%d · %s" % [i + 1, item["assunto"]]
-		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		btn.custom_minimum_size = Vector2(0, 40)
-		btn.pressed.connect(func(): _selecionar_email(i))
-		lista_emails.add_child(btn)
+		_criar_botao_fila(i, emails_do_dia[i])
+
+func _criar_botao_fila(indice: int, item: Dictionary) -> void:
+	var btn := Button.new()
+	btn.text = "#%d · %s" % [indice + 1, item["assunto"]]
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	btn.custom_minimum_size = Vector2(0, 40)
+	btn.pressed.connect(func(): _selecionar_email(indice))
+	lista_emails.add_child(btn)
 
 func _selecionar_email(indice: int) -> void:
 	indice_atual = indice
@@ -73,7 +112,13 @@ func _selecionar_email(indice: int) -> void:
 	btn_anexo.text = "Anexo: " + email_atual["anexo"]
 	
 	resultado_lupa.text = "Clique no remetente, link ou anexo para inspecionar."
-	contador_sinais.text = "Sinais encontrados: 0 de %d" % total_sinais
+	contador_sinais.text = "Sinais encontrados: 0"
+	
+	var tipo_atual: String = email_atual.get("tipo", "geral")
+	if dicas_reduzidas:
+		fala_mentora.text = "Sequência de %d acertos! Você está no comando — decida sem dicas." % acertos_seguidos
+	elif erros_por_tipo.get(tipo_atual, 0) >= 2 and DICAS_POR_TIPO.has(tipo_atual):
+		fala_mentora.text = "Dica direcionada: " + DICAS_POR_TIPO[tipo_atual]
 
 func _inspecionar(campo: String) -> void:
 	resultado_lupa.text = email_atual["lupa_" + campo]
@@ -90,4 +135,80 @@ func _inspecionar(campo: String) -> void:
 
 		if email_atual["sinal_" + campo]:
 			sinais_encontrados += 1
-			contador_sinais.text = "Sinais encontrados: %d de %d" % [sinais_encontrados, total_sinais]
+			contador_sinais.text = "Sinais encontrados: %d" % [sinais_encontrados]
+
+func _tomar_decisao(escolha: String) -> void:
+	if emails_do_dia.is_empty() or respondidos[indice_atual]:
+		return
+	
+	respondidos[indice_atual] = true
+	var correta: String = email_atual["decisao_correta"]
+	var acertou: bool = (escolha == correta)
+	var tipo: String = email_atual.get("tipo", "geral")
+	var feedback_adaptativo := ""
+	
+	if acertou:
+		acertos_seguidos += 1
+		if acertos_seguidos == 3:
+			dicas_reduzidas = true
+			feedback_adaptativo = "\n\n[Mentora]: 3 acertos seguidos! Vou reduzir minhas dicas para você agir com autonomia."
+			
+		var bonus_lupa := 25 if sinais_encontrados == total_sinais else 0
+		pontos += 100 + bonus_lupa
+		seguranca = clampi(seguranca + 5, 0, 100)
+		produtividade = clampi(produtividade + (2 if escolha == "ANALISE" else 5), 0, 100)
+		fala_mentora.text = "Boa! " + email_atual["explicacao"] + feedback_adaptativo
+	else:
+		acertos_seguidos = 0
+		dicas_reduzidas = false
+		erros_por_tipo[tipo] = erros_por_tipo.get(tipo, 0) + 1
+		
+		if erros_por_tipo[tipo] == 2 and not reforcos_inseridos.has(tipo):
+			if _inserir_email_reforco(tipo):
+				reforcos_inseridos.append(tipo)
+				var dica_extra: String = DICAS_POR_TIPO.get(tipo, "")
+				feedback_adaptativo = "\n\n[Dica da Mentora]: Notei 2 erros nesse padrão. %s Adicionei um caso extra na fila para treinarmos!" % dica_extra
+		
+		pontos = maxi(0, pontos - 50)
+		if escolha == "LIBERAR" and correta == "DENUNCIAR":
+			seguranca = clampi(seguranca - 20, 0, 100)
+		else:
+			produtividade = clampi(produtividade - 15, 0, 100)
+		fala_mentora.text = "Atenção! O ideal era %s. %s%s" % [correta, email_atual["explicacao"], feedback_adaptativo]
+	
+	barra_seguranca.value = seguranca
+	barra_produtividade.value = produtividade
+	label_pontos.text = "Pontos: %d" % pontos
+	
+	var btn_lateral := lista_emails.get_child(indice_atual) as Button
+	btn_lateral.text = ("✅ " if acertou else "❌ ") + btn_lateral.text
+	btn_lateral.disabled = true
+	
+	historico_decisoes.append({
+		"assunto": email_atual["assunto"],
+		"tipo": tipo,
+		"escolha": escolha,
+		"correta": correta,
+		"acertou": acertou,
+		"explicacao": email_atual["explicacao"]
+	})
+	
+	_avancar_proximo_email()
+
+func _inserir_email_reforco(tipo: String) -> bool:
+	for item in banco_reforco:
+		if item.get("tipo", "") == tipo:
+			var novo_item: Dictionary = item.duplicate(true)
+			emails_do_dia.append(novo_item)
+			respondidos.append(false)
+			_criar_botao_fila(emails_do_dia.size() - 1, novo_item)
+			return true
+	return false
+
+func _avancar_proximo_email() -> void:
+	for i in range(emails_do_dia.size()):
+		if not respondidos[i]:
+			_selecionar_email(i)
+			return
+	
+	fala_mentora.text += "\n\nExpediente concluído! Todos os e-mails foram triados."

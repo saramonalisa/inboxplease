@@ -222,7 +222,7 @@ layout_mode = 2
 layout_mode = 2
 text = "SEGURANÇA:  "
 
-[node name="ProgressBar" type="ProgressBar" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxSeguranca" unique_id=2090733528]
+[node name="BarraSeguranca" type="ProgressBar" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxSeguranca" unique_id=2090733528]
 custom_minimum_size = Vector2(120, 24)
 layout_mode = 2
 size_flags_vertical = 4
@@ -235,7 +235,7 @@ layout_mode = 2
 layout_mode = 2
 text = "PRODUTIVIDADE:  "
 
-[node name="ProgressBar" type="ProgressBar" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxProdutividade" unique_id=232992980]
+[node name="BarraProdutividade" type="ProgressBar" parent="LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxProdutividade" unique_id=232992980]
 custom_minimum_size = Vector2(120, 24)
 layout_mode = 2
 size_flags_vertical = 4
@@ -481,3 +481,8 @@ custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_cpt83")
 text = "DENUNCIAR"
+
+[node name="LabelPontos" type="Label" parent="LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer" unique_id=1701634157]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19219694, 0.192197, 0.19219688, 1)
+text = "Pontos: 0"

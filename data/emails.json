@@ -2,8 +2,9 @@
 	"dia_1": [
 		{
 			"id": 1,
-			"remetente": "suporte@aurora-l0gistica.co",
-			"lupa_remetente": "ALERTA: Domínio falso ('l0gistica' com zero e '.co' em vez de '.com.br').",
+			"tipo": "phishing_link",
+			"remetente": "Suporte TI Aurora <suporte@aurora-l0gistica.co>",
+			"lupa_remetente": "ALERTA: O nome exibe 'Suporte TI Aurora', mas o domínio real é 'aurora-l0gistica.co' (com zero e '.co').",
 			"sinal_remetente": true,
 			"assunto": "URGENTE - Confirme sua senha hoje!",
 			"corpo": "Prezado colaborador,\n\nDetectamos um acesso suspeito na sua conta. Clique no link abaixo em até 30 minutos para validar sua senha ou seu acesso será bloqueado.",
@@ -14,12 +15,13 @@
 			"lupa_anexo": "Nenhum anexo presente.",
 			"sinal_anexo": false,
 			"decisao_correta": "DENUNCIAR",
-			"explicacao": "Golpe clássico de phishing: domínio falso, link encurtado e pedido urgente de senha."
+			"explicacao": "Golpe clássico de phishing: nome falso, domínio adulterado e link encurtado."
 		},
 		{
 			"id": 2,
-			"remetente": "rh@auroralogistica.com.br",
-			"lupa_remetente": "SEGURO: Domínio oficial da Aurora Logística verificado.",
+			"tipo": "legitimo",
+			"remetente": "Recursos Humanos <rh@auroralogistica.com.br>",
+			"lupa_remetente": "SEGURO: Nome e domínio oficial (@auroralogistica.com.br) verificados.",
 			"sinal_remetente": false,
 			"assunto": "Calendário de feriados e recesso",
 			"corpo": "Olá equipe,\n\nSegue em anexo o calendário atualizado com os feriados municipais e estaduais deste semestre para planejamento das escalas.",
@@ -34,8 +36,9 @@
 		},
 		{
 			"id": 3,
-			"remetente": "diretoria.financas@auroralogistica.com.br",
-			"lupa_remetente": "ATENÇÃO: Domínio oficial, mas o pedido foge do fluxo normal.",
+			"tipo": "engenharia_social",
+			"remetente": "Carlos Mendes (Diretoria) <diretoria.financas@auroralogistica.com.br>",
+			"lupa_remetente": "ATENÇÃO: Domínio oficial, mas o pedido foge do fluxo normal de aprovação.",
 			"sinal_remetente": false,
 			"assunto": "Transferência PIX urgente - Fornecedor",
 			"corpo": "Preciso que aprove agora o pagamento via PIX de R$ 14.500,00 para o fornecedor novo. Estou em reunião sem sinal de celular, não ligue, apenas transfira.",
@@ -46,12 +49,13 @@
 			"lupa_anexo": "ALERTA: Pedido financeiro urgente com instrução para não confirmar por telefone.",
 			"sinal_anexo": true,
 			"decisao_correta": "ANALISE",
-			"explicacao": "Mesmo vindo de um e-mail interno (possível conta invadida), pagamentos urgentes exigem confirmação por outro canal."
+			"explicacao": "Mesmo vindo de conta interna (possível invasão), pagamentos urgentes exigem confirmação por outro canal."
 		},
 		{
 			"id": 4,
-			"remetente": "entrega@correios-rastreio-br.com",
-			"lupa_remetente": "ALERTA: Domínio não pertence aos Correios (correios.com.br).",
+			"tipo": "anexo_malicioso",
+			"remetente": "Central de Entregas Correios <entrega@correios-rastreio-br.com>",
+			"lupa_remetente": "ALERTA: Nome 'Correios', mas o domínio não é oficial (correios.com.br).",
 			"sinal_remetente": true,
 			"assunto": "Taxa alfandegária pendente - Pacote retido",
 			"corpo": "Sua encomenda corporativa foi retida. Baixe a guia de pagamento em anexo e quite hoje para evitar devolução.",
@@ -66,19 +70,73 @@
 		},
 		{
 			"id": 5,
-			"remetente": "ti@auroralogistica.com.br",
-			"lupa_remetente": "SEGURO: Domínio interno oficial da TI.",
+			"tipo": "phishing_link",
+			"remetente": "Helpdesk Aurora <ti-suporte@auroralogistica-help.com>",
+			"lupa_remetente": "ALERTA: Domínio externo ('auroralogistica-help.com') imitando a TI interna.",
+			"sinal_remetente": true,
+			"assunto": "Atualização obrigatória do webmail",
+			"corpo": "Sua caixa postal atingiu 98% do limite. Acesse o link abaixo para expandir gratuitamente.",
+			"link": "https://tinyurl.com",
+			"lupa_link": "ALERTA: Link encurtado (tinyurl) redirecionando para site externo.",
+			"sinal_link": true,
+			"anexo": "nenhum",
+			"lupa_anexo": "Nenhum anexo presente.",
+			"sinal_anexo": false,
+			"decisao_correta": "DENUNCIAR",
+			"explicacao": "A TI interna usa apenas @auroralogistica.com.br e nunca envia links encurtados."
+		}
+	],
+	"reforco": [
+		{
+			"id": 101,
+			"tipo": "phishing_link",
+			"remetente": "Segurança Digital <seguranca@aurora-logistica.net>",
+			"lupa_remetente": "ALERTA: Domínio com hífen e extensão '.net' em vez de '.com.br'.",
+			"sinal_remetente": true,
+			"assunto": "[REFORÇO] Renove seu certificado de acesso",
+			"corpo": "Seu acesso VPN vence em 1 hora. Clique no link curto para renovar automaticamente.",
+			"link": "https://bit.ly",
+			"lupa_link": "ALERTA: Link encurtado ocultando página falsa de captura de senha.",
+			"sinal_link": true,
+			"anexo": "nenhum",
+			"lupa_anexo": "Nenhum anexo presente.",
+			"sinal_anexo": false,
+			"decisao_correta": "DENUNCIAR",
+			"explicacao": "Caso de reforço: sempre verifique o domínio real após o '@' e desconfie de links encurtados."
+		},
+		{
+			"id": 102,
+			"tipo": "anexo_malicioso",
+			"remetente": "Faturamento Transportadora Sul <faturamento@transportadora-sul.co>",
+			"lupa_remetente": "ALERTA: Domínio desconhecido (.co) sem histórico com a empresa.",
+			"sinal_remetente": true,
+			"assunto": "[REFORÇO] Nota fiscal eletrônica em aberto",
+			"corpo": "Segue nota fiscal pendente para conferência imediata do setor.",
+			"link": "nenhum",
+			"lupa_link": "Nenhum link presente.",
+			"sinal_link": false,
+			"anexo": "nfe_44920.zip.exe",
+			"lupa_anexo": "PERIGO: Dupla extensão (.zip.exe) usada para esconder programa malicioso!",
+			"sinal_anexo": true,
+			"decisao_correta": "DENUNCIAR",
+			"explicacao": "Caso de reforço: arquivos .exe, .scr ou .bat nunca são notas fiscais reais."
+		},
+		{
+			"id": 103,
+			"tipo": "engenharia_social",
+			"remetente": "Roberto Almeida (CEO) <ceo@auroralogistica.com.br>",
+			"lupa_remetente": "ATENÇÃO: Domínio oficial, mas pedido atípico de sigilo e urgência.",
 			"sinal_remetente": false,
-			"assunto": "Manutenção programada no sistema de ponto",
-			"corpo": "Informamos que hoje às 22h o sistema de registro de ponto passará por manutenção preventiva de 30 minutos. Nenhuma ação é necessária.",
-			"link": "https://auroralogistica.com.br",
-			"lupa_link": "SEGURO: Subdomínio interno oficial da intranet.",
+			"assunto": "[REFORÇO] Compra urgente de vale-presentes",
+			"corpo": "Preciso que compre 5 cartões-presente digitais agora para uma premiação surpresa. Mantenha sigilo absoluto e não comente com ninguém.",
+			"link": "nenhum",
+			"lupa_link": "Nenhum link presente.",
 			"sinal_link": false,
 			"anexo": "nenhum",
 			"lupa_anexo": "Nenhum anexo presente.",
 			"sinal_anexo": false,
-			"decisao_correta": "LIBERAR",
-			"explicacao": "Comunicado informativo oficial da TI, sem pedido de dados sensíveis e com link interno legítimo."
+			"decisao_correta": "ANALISE",
+			"explicacao": "Caso de reforço: pedidos financeiros urgentes pedindo segredo devem sempre ir para análise."
 		}
 	]
 }
