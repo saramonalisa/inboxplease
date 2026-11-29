@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d07wbkbccfkoj"]
 
+[ext_resource type="Script" uid="uid://om2bq18k01yr" path="res://scripts/tela_jogo.gd" id="1_40wx4"]
 [ext_resource type="Texture2D" uid="uid://uekp1jc41vkm" path="res://icon.svg" id="1_x474m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t642l"]
@@ -164,6 +165,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_40wx4")
 
 [node name="Fundo" type="ColorRect" parent="." unique_id=2027090290]
 layout_mode = 1
@@ -358,6 +360,7 @@ text = "LUPA DE INSPEÇÃO"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
 text = "Clique no remetente, link ou anexo para inspecionar."
+autowrap_mode = 2
 
 [node name="ContadorSinais" type="Label" parent="LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa" unique_id=1264925228]
 layout_mode = 2
