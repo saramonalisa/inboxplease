@@ -32,14 +32,21 @@ var banco_reforco: Array = []
 var indice_atual: int = 0
 var email_atual: Dictionary = {}
 
-var inspecionados: Dictionary = {"remetente": false, "link": false, "anexo": false}
+var inspecionados: Dictionary = {
+	"remetente": false,
+	"link": false,
+	"anexo": false
+}
+
 var sinais_encontrados: int = 0
 var total_sinais: int = 0
+
 var historico_inspecoes: Array[Dictionary] = []
 
 var seguranca: int = 80
 var produtividade: int = 80
 var pontos: int = 0
+
 var respondidos: Array[bool] = []
 var historico_decisoes: Array[Dictionary] = []
 
@@ -51,8 +58,16 @@ var total_erros_dia: int = 0
 
 var dia_atual: int = 1
 const TOTAL_DIAS: int = 3
+
 var tempo_restante: float = 180.0
 var expediente_ativo: bool = true
+
+var tutorial_ativo: bool = false
+var passo_tutorial: int = 0
+
+var popup_justificativa: PanelContainer
+var lista_opcoes_justificativa: VBoxContainer
+var decisao_pendente: String = ""
 
 const REGRAS_POR_DIA: Dictionary = {
 	1: "1. Ninguém pede senha por e-mail.\n2. Confira cada letra do domínio após o '@'.\n3. Desconfie de links encurtados e anexos .exe.",
@@ -71,11 +86,11 @@ func _ready() -> void:
 	btn_remetente.pressed.connect(func(): _inspecionar("remetente"))
 	btn_link.pressed.connect(func(): _inspecionar("link"))
 	btn_anexo.pressed.connect(func(): _inspecionar("anexo"))
-
 	btn_liberar.pressed.connect(func(): _tomar_decisao("LIBERAR"))
 	btn_analise.pressed.connect(func(): _tomar_decisao("ANALISE"))
 	btn_denunciar.pressed.connect(func(): _tomar_decisao("DENUNCIAR"))
 
+	_configurar_popup_justificativa()
 	_iniciar_dia(1)
 
 func _process(delta: float) -> void:
@@ -103,12 +118,19 @@ func _iniciar_dia(numero_dia: int) -> void:
 	dia_atual = numero_dia
 	expediente_ativo = true
 	tempo_restante = 180.0
+
 	reforcos_inseridos.clear()
 	total_erros_dia = 0
+
+	tutorial_ativo = (numero_dia == 1)
+	passo_tutorial = 1 if tutorial_ativo else 0
+
+	decisao_pendente = ""
 
 	label_dia.text = "DIA %d · Aurora Logística" % dia_atual
 	titulo_manual.text = "MANUAL DO DIA %d" % dia_atual
 	texto_manual.text = REGRAS_POR_DIA.get(dia_atual, "")
+
 	fala_mentora.text = "Bem-vindo ao Dia %d! Confira as novas regras no Manual antes de começar." % dia_atual
 
 	_carregar_banco_emails("dia_%d" % dia_atual)
@@ -122,7 +144,11 @@ func _carregar_banco_emails(chave_dia: String) -> void:
 
 	var dados = JSON.parse_string(arquivo.get_as_text())
 
-	if typeof(dados) == TYPE_DICTIONARY and dados.has(chave_dia):
+	if typeof(dados) != TYPE_DICTIONARY:
+		push_error("O arquivo emails.json possui formato inválido.")
+		return
+
+	if dados.has(chave_dia):
 		emails_do_dia = dados[chave_dia].duplicate(true)
 		banco_reforco = dados.get("reforco", []).duplicate(true)
 
@@ -159,12 +185,21 @@ func _selecionar_email(indice: int) -> void:
 	indice_atual = indice
 	email_atual = emails_do_dia[indice]
 
-	inspecionados = {"remetente": false, "link": false, "anexo": false}
+	inspecionados = {
+		"remetente": false,
+		"link": false,
+		"anexo": false
+	}
+
 	sinais_encontrados = 0
 
 	label_itens.text = "Itens: %d/%d" % [indice + 1, emails_do_dia.size()]
 
-	total_sinais = int(email_atual["sinal_remetente"]) + int(email_atual["sinal_link"]) + int(email_atual["sinal_anexo"])
+	total_sinais = (
+		int(email_atual["sinal_remetente"])
+		+ int(email_atual["sinal_link"])
+		+ int(email_atual["sinal_anexo"])
+	)
 
 	btn_remetente.text = email_atual["remetente"]
 	label_assunto.text = "Assunto: " + email_atual["assunto"]
@@ -175,13 +210,23 @@ func _selecionar_email(indice: int) -> void:
 	resultado_lupa.text = "Clique no remetente, link ou anexo para inspecionar."
 	contador_sinais.text = "Sinais encontrados: 0"
 
-	var tipo_atual: String = email_atual.get("tipo", "geral")
+	if tutorial_ativo and dia_atual == 1 and indice == 0 and passo_tutorial == 1:
+		fala_mentora.text = "[TUTORIAL 1/3] Bem-vindo! Primeiro, clique no LINK acima para inspecionar o destino real com a Lupa."
+		btn_liberar.disabled = true
+		btn_analise.disabled = true
+		btn_denunciar.disabled = true
+	else:
+		btn_liberar.disabled = false
+		btn_analise.disabled = false
+		btn_denunciar.disabled = false
 
-	if dicas_reduzidas:
-		fala_mentora.text = "Sequência de %d acertos! Você está no comando — decida sem dicas." % acertos_seguidos
-
-	elif erros_por_tipo.get(tipo_atual, 0) >= 2 and DICAS_POR_TIPO.has(tipo_atual):
-		fala_mentora.text = "Dica direcionada: " + DICAS_POR_TIPO[tipo_atual]
+		var tipo_atual: String = email_atual.get("tipo", "geral")
+		if erros_por_tipo.get(tipo_atual, 0) >= 2 and DICAS_POR_TIPO.has(tipo_atual):
+			fala_mentora.text = "Dica direcionada: " + DICAS_POR_TIPO[tipo_atual]
+		elif acertos_seguidos >= 3:
+			fala_mentora.text = "Sequência de %d acertos! Bônus de especialista ativo (+25 pts por precisão)." % acertos_seguidos
+		else:
+			fala_mentora.text = "Analise com calma o remetente, o link e os anexos antes de decidir."
 
 func _inspecionar(campo: String) -> void:
 	resultado_lupa.text = email_atual["lupa_" + campo]
@@ -200,55 +245,69 @@ func _inspecionar(campo: String) -> void:
 			sinais_encontrados += 1
 			contador_sinais.text = "Sinais encontrados: %d" % [sinais_encontrados]
 
+	if tutorial_ativo and dia_atual == 1 and indice_atual == 0 and passo_tutorial == 1:
+		if campo == "link" or campo == "remetente":
+			passo_tutorial = 2
+			fala_mentora.text = "[TUTORIAL 2/3] Boa! A Lupa detectou link encurtado e domínio falso. Leia as regras no Manual ao lado e clique em DENUNCIAR."
+			btn_denunciar.disabled = false
+
 func _tomar_decisao(escolha: String) -> void:
 	if not expediente_ativo or emails_do_dia.is_empty() or respondidos[indice_atual]:
 		return
 
-	respondidos[indice_atual] = true
+	var concluiu_tutorial := false
+	if tutorial_ativo and dia_atual == 1 and indice_atual == 0:
+		tutorial_ativo = false
+		passo_tutorial = 0
+		concluiu_tutorial = true
+		btn_liberar.disabled = false
+		btn_analise.disabled = false
+		btn_denunciar.disabled = false
 
+	if email_atual.get("ambiguo", false) and decisao_pendente == "":
+		_abrir_justificativa(escolha)
+		return
+	decisao_pendente = ""
+
+	respondidos[indice_atual] = true
 	var correta: String = email_atual["decisao_correta"]
 	var acertou: bool = (escolha == correta)
 	var tipo: String = email_atual.get("tipo", "geral")
 	var feedback_adaptativo := ""
 
+	if concluiu_tutorial:
+		feedback_adaptativo = "\n\n[TUTORIAL 3/3 CONCLUÍDO] Excelente! Agora o restante da fila está por sua conta."
+
 	if acertou:
 		acertos_seguidos += 1
-
+		var bonus_sequencia := 25 if acertos_seguidos >= 3 else 0
 		if acertos_seguidos == 3:
-			dicas_reduzidas = true
-			feedback_adaptativo = "\n\n[Mentora]: 3 acertos seguidos! Vou reduzir minhas dicas para você agir com autonomia."
+			feedback_adaptativo += "\n\n[Mentora]: 3 acertos seguidos! Você desbloqueou +25 pts de bônus de precisão nas próximas análises!"
 
 		var bonus_lupa := 25 if sinais_encontrados == total_sinais else 0
+		pontos += 100 + bonus_lupa + bonus_sequencia
 
-		pontos += 100 + bonus_lupa
 		seguranca = clampi(seguranca + 5, 0, 100)
 		produtividade = clampi(produtividade + (2 if escolha == "ANALISE" else 5), 0, 100)
-
 		fala_mentora.text = "Boa! " + email_atual["explicacao"] + feedback_adaptativo
-
 	else:
 		acertos_seguidos = 0
 		dicas_reduzidas = false
 		total_erros_dia += 1
-
 		erros_por_tipo[tipo] = erros_por_tipo.get(tipo, 0) + 1
 
 		var precisa_reforco: bool = (int(erros_por_tipo[tipo]) == 2) or (total_erros_dia >= 3 and reforcos_inseridos.is_empty())
-
 		if precisa_reforco and not reforcos_inseridos.has(tipo):
 			if _inserir_email_reforco(tipo):
 				reforcos_inseridos.append(tipo)
-
 				var dica_extra: String = DICAS_POR_TIPO.get(tipo, "")
-				feedback_adaptativo = "\n\n[Dica da Mentora]: %s Adicionei um caso extra na fila para treinarmos!" % dica_extra
+				feedback_adaptativo += "\n\n[Dica da Mentora]: %s Adicionei um caso extra na fila para treinarmos!" % dica_extra
 
 		pontos = maxi(0, pontos - 50)
-
 		if escolha == "LIBERAR" and correta == "DENUNCIAR":
 			seguranca = clampi(seguranca - 20, 0, 100)
 		else:
 			produtividade = clampi(produtividade - 15, 0, 100)
-
 		fala_mentora.text = "Atenção! O ideal era %s. %s%s" % [correta, email_atual["explicacao"], feedback_adaptativo]
 
 	barra_seguranca.value = seguranca
@@ -256,7 +315,6 @@ func _tomar_decisao(escolha: String) -> void:
 	label_pontos.text = "Pontos: %d" % pontos
 
 	var btn_lateral := lista_emails.get_child(indice_atual) as Button
-
 	btn_lateral.text = ("✅ " if acertou else "❌ ") + btn_lateral.text
 	btn_lateral.disabled = true
 
@@ -272,18 +330,81 @@ func _tomar_decisao(escolha: String) -> void:
 
 	_avancar_proximo_email()
 
+
+func _configurar_popup_justificativa() -> void:
+	var painel := PanelContainer.new()
+	painel.name = "PainelJustificativa"
+	painel.visible = false
+	painel.custom_minimum_size = Vector2(560, 280)
+	painel.position = Vector2(360, 220)
+
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 20)
+	margin.add_theme_constant_override("margin_right", 20)
+	margin.add_theme_constant_override("margin_top", 20)
+	margin.add_theme_constant_override("margin_bottom", 20)
+	painel.add_child(margin)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 12)
+	margin.add_child(vbox)
+
+	var titulo := Label.new()
+	titulo.text = "CASO AMBÍGUO — JUSTIFIQUE SUA DECISÃO"
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(titulo)
+
+	var subtitulo := Label.new()
+	subtitulo.text = "Mais de uma interpretação é defensável aqui. Escolha o motivo que melhor embasa sua decisão:"
+	subtitulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(subtitulo)
+
+	lista_opcoes_justificativa = VBoxContainer.new()
+	lista_opcoes_justificativa.add_theme_constant_override("separation", 8)
+	vbox.add_child(lista_opcoes_justificativa)
+
+	add_child(painel)
+	popup_justificativa = painel
+
+
+func _abrir_justificativa(escolha: String) -> void:
+	decisao_pendente = escolha
+	btn_liberar.disabled = true
+	btn_analise.disabled = true
+	btn_denunciar.disabled = true
+
+	for filho in lista_opcoes_justificativa.get_children():
+		filho.queue_free()
+
+	var lista_justificativas: Array = email_atual.get("justificativas", [])
+	var idx_correto: int = int(email_atual.get("justificativa_correta_idx", 0))
+
+	for i in range(lista_justificativas.size()):
+		var btn := Button.new()
+		btn.text = lista_justificativas[i]
+		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		btn.custom_minimum_size = Vector2(0, 44)
+		btn.pressed.connect(func():
+			popup_justificativa.visible = false
+			btn_liberar.disabled = false
+			btn_analise.disabled = false
+			btn_denunciar.disabled = false
+			if i == idx_correto:
+				pontos += 50
+			_tomar_decisao(decisao_pendente)
+		)
+		lista_opcoes_justificativa.add_child(btn)
+
+	popup_justificativa.visible = true
+
 func _inserir_email_reforco(tipo: String) -> bool:
 	for item in banco_reforco:
 		if item.get("tipo", "") == tipo:
 			var novo_item: Dictionary = item.duplicate(true)
-
 			emails_do_dia.append(novo_item)
 			respondidos.append(false)
-
 			_criar_botao_fila(emails_do_dia.size() - 1, novo_item)
-
 			return true
-
 	return false
 
 func _avancar_proximo_email() -> void:
@@ -310,10 +431,7 @@ func _finalizar_dia(motivo: String) -> void:
 
 	if dia_atual < TOTAL_DIAS:
 		fala_mentora.text += "\n\nFim do Dia %d! Preparando o expediente do Dia %d..." % [dia_atual, dia_atual + 1]
-
 		await get_tree().create_timer(2.5).timeout
-
 		_iniciar_dia(dia_atual + 1)
-
 	else:
 		fala_mentora.text += "\n\nPlantão de 3 dias concluído! Pontuação final: %d pts." % pontos

@@ -139,59 +139,74 @@
 	  "explicacao": "Domínio oficial .gov.br, comunicado informativo sem urgência ou pedido de senha."
 	}
   ],
-  "dia_3": [
-	{
-	  "id": 301,
-	  "tipo": "engenharia_social",
-	  "remetente": "Roberto Almeida (CEO) <ceo@auroralogistica.com.br>",
-	  "lupa_remetente": "ATENÇÃO: Domínio interno, mas pedido de acesso privilegiado sem chamado.",
-	  "sinal_remetente": false,
-	  "assunto": "Liberação urgente de acesso ao servidor financeiro",
-	  "corpo": "Libere acesso administrativo temporário ao banco de dados financeiro para o consultor externo agora. Depois abrimos o chamado formal.",
-	  "link": "nenhum",
-	  "lupa_link": "Nenhum link presente.",
-	  "sinal_link": false,
-	  "anexo": "nenhum",
-	  "lupa_anexo": "Nenhum anexo presente.",
-	  "sinal_anexo": false,
-	  "decisao_correta": "ANALISE",
-	  "explicacao": "Regra do Dia 3: acessos privilegiados nunca são liberados sem chamado formal e dupla aprovação."
-	},
-	{
-	  "id": 302,
-	  "tipo": "legitimo",
-	  "remetente": "Auditoria Interna <auditoria@auroralogistica.com.br>",
-	  "lupa_remetente": "SEGURO: Remetente interno oficial e procedimento padrão.",
-	  "sinal_remetente": false,
-	  "assunto": "Relatório mensal de conformidade (Chamado #8841)",
-	  "corpo": "Segue o relatório mensal referente ao chamado #8841 já aprovado pela coordenação. Favor arquivar.",
-	  "link": "https://auroralogistica.com.br",
-	  "lupa_link": "SEGURO: Link interno da intranet com número de chamado válido.",
-	  "sinal_link": false,
-	  "anexo": "relatorio_conformidade.pdf",
-	  "lupa_anexo": "SEGURO: Documento PDF interno verificado.",
-	  "sinal_anexo": false,
-	  "decisao_correta": "LIBERAR",
-	  "explicacao": "Possui chamado válido, link interno da intranet e anexo PDF seguro."
-	},
-	{
-	  "id": 303,
-	  "tipo": "anexo_malicioso",
-	  "remetente": "Logística Parceira <operacoes@transportes-express.com.br>",
-	  "lupa_remetente": "ATENÇÃO: Domínio externo de parceiro, verifique o anexo com atenção.",
-	  "sinal_remetente": false,
-	  "assunto": "Planilha de fretes atualizada (Urgente)",
-	  "corpo": "Segue planilha atualizada com os valores de frete deste mês. Habilite as macros ao abrir.",
-	  "link": "nenhum",
-	  "lupa_link": "Nenhum link presente.",
-	  "sinal_link": false,
-	  "anexo": "tabela_fretes_2026.xlsm",
-	  "lupa_anexo": "PERIGO: Planilha com macros habilitadas (.xlsm) pedindo ativação manual!",
-	  "sinal_anexo": true,
-	  "decisao_correta": "DENUNCIAR",
-	  "explicacao": "Planilhas .xlsm pedindo para habilitar macros são um vetor clássico de invasão."
-	}
-  ],
+
+"dia_3": [
+  {
+	"id": 301,
+	"tipo": "engenharia_social",
+	"ambiguo": true,
+	"remetente": "Roberto Almeida (CEO) <ceo@auroralogistica.com.br>",
+	"lupa_remetente": "ATENÇÃO: Domínio interno, mas pedido de acesso privilegiado sem chamado.",
+	"sinal_remetente": false,
+	"assunto": "Liberação urgente de acesso ao servidor financeiro",
+	"corpo": "Libere acesso administrativo temporário ao banco de dados financeiro para o consultor externo agora. Depois abrimos o chamado formal.",
+	"link": "nenhum",
+	"lupa_link": "Nenhum link presente.",
+	"sinal_link": false,
+	"anexo": "nenhum",
+	"lupa_anexo": "Nenhum anexo presente.",
+	"sinal_anexo": false,
+	"decisao_correta": "ANALISE",
+	"justificativas": [
+	  "Remetente é o CEO, mas acessos privilegiados exigem chamado formal (Regra do Dia 3).",
+	  "Há risco de conta interna comprometida pedindo urgência fora do fluxo.",
+      "Prefiro liberar logo para não atrasar o consultor externo."
+	],
+	"justificativa_correta_idx": 0,
+	"explicacao": "Caso ambíguo: o remetente é oficial, mas a política proíbe liberar acesso privilegiado sem chamado."
+  },
+  {
+	"id": 302,
+	"tipo": "legitimo",
+	"ambiguo": true,
+	"remetente": "Auditoria Interna <auditoria@auroralogistica.com.br>",
+	"lupa_remetente": "SEGURO: Remetente interno oficial e procedimento padrão.",
+	"sinal_remetente": false,
+	"assunto": "Relatório mensal de conformidade (Chamado #8841)",
+	"corpo": "Segue o relatório mensal referente ao chamado #8841 já aprovado pela coordenação. Favor arquivar.",
+	"link": "https://auroralogistica.com.br",
+	"lupa_link": "SEGURO: Link interno da intranet com número de chamado válido.",
+	"sinal_link": false,
+	"anexo": "relatorio_conformidade.pdf",
+	"lupa_anexo": "SEGURO: Documento PDF interno verificado.",
+	"sinal_anexo": false,
+	"decisao_correta": "LIBERAR",
+	"justificativas": [
+	  "Possui número de chamado válido, link da intranet e anexo PDF seguro.",
+	  "Mesmo sendo interno, todo relatório de auditoria deve ser bloqueado.",
+      "O domínio .com.br é suspeito e deve ser denunciado."
+	],
+	"justificativa_correta_idx": 0,
+	"explicacao": "Possui chamado válido, link interno da intranet e anexo PDF seguro."
+  },
+  {
+	"id": 303,
+	"tipo": "anexo_malicioso",
+	"remetente": "Logística Parceira <operacoes@transportes-express.com.br>",
+	"lupa_remetente": "ATENÇÃO: Domínio externo de parceiro, verifique o anexo com atenção.",
+	"sinal_remetente": false,
+	"assunto": "Planilha de fretes atualizada (Urgente)",
+	"corpo": "Segue planilha atualizada com os valores de frete deste mês. Habilite as macros ao abrir.",
+	"link": "nenhum",
+	"lupa_link": "Nenhum link presente.",
+	"sinal_link": false,
+	"anexo": "tabela_fretes_2026.xlsm",
+	"lupa_anexo": "PERIGO: Planilha com macros habilitadas (.xlsm) pedindo ativação manual!",
+	"sinal_anexo": true,
+	"decisao_correta": "DENUNCIAR",
+	"explicacao": "Planilhas .xlsm pedindo para habilitar macros são um vetor clássico de invasão."
+  }
+],
   "reforco": [
 	{
 	  "id": 101,
