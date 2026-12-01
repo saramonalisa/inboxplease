@@ -48,10 +48,15 @@ theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
 text = "Pontos, Segurança, Produtividade e Status"
 horizontal_alignment = 1
 
-[node name="LabelDiagnostico" type="Label" parent="MarginContainer/VBoxContainer" unique_id=991869613]
+[node name="LabelComparativo" type="Label" parent="MarginContainer/VBoxContainer" unique_id=958505976]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
-text = "Pontos fortes e pontos a melhorar"
+text = "comparativo Dia 1 vs Dia 3"
+
+[node name="PainelDebriefing" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1643908490]
+layout_mode = 2
+
+[node name="LabelDebriefing" type="Label" parent="MarginContainer/VBoxContainer/PainelDebriefing" unique_id=1030345686]
+layout_mode = 2
 autowrap_mode = 3
 
 [node name="ScrollHistorico" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=992720788]
@@ -68,12 +73,17 @@ layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="BtnJogarNovamente" type="Button" parent="MarginContainer/VBoxContainer/BotoesRodape" unique_id=1204166891]
-custom_minimum_size = Vector2(200, 45)
-layout_mode = 2
-text = "JOGAR NOVAMENTE"
-
 [node name="BtnMenuInicial" type="Button" parent="MarginContainer/VBoxContainer/BotoesRodape" unique_id=1094238952]
 custom_minimum_size = Vector2(200, 45)
 layout_mode = 2
 text = "VOLTAR AO MENU"
+
+[node name="BtnRepetirDia" type="Button" parent="MarginContainer/VBoxContainer/BotoesRodape" unique_id=1204166891]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+text = "REPETIR DIA"
+
+[node name="BtnProximoDia" type="Button" parent="MarginContainer/VBoxContainer/BotoesRodape" unique_id=1864890918]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+text = "PROXIMO DIA"

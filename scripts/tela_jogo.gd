@@ -91,7 +91,20 @@ func _ready() -> void:
 	btn_denunciar.pressed.connect(func(): _tomar_decisao("DENUNCIAR"))
 
 	_configurar_popup_justificativa()
-	_iniciar_dia(1)
+	var dia_inicial: int = 1
+	if has_node("/root/Global"):
+		var g := get_node("/root/Global")
+		dia_inicial = g.dia_para_iniciar
+		if dia_inicial > 1:
+			pontos = g.pontos_finais
+			seguranca = g.seguranca_final
+			produtividade = g.produtividade_final
+			historico_decisoes = g.historico_decisoes.duplicate(true)
+			historico_inspecoes = g.historico_inspecoes.duplicate(true)
+			barra_seguranca.value = seguranca
+			barra_produtividade.value = produtividade
+			label_pontos.text = "Pontos: %d" % pontos
+	_iniciar_dia(dia_inicial)
 
 func _process(delta: float) -> void:
 	if not expediente_ativo:
@@ -282,7 +295,7 @@ func _tomar_decisao(escolha: String) -> void:
 		acertos_seguidos += 1
 		var bonus_sequencia := 25 if acertos_seguidos >= 3 else 0
 		if acertos_seguidos == 3:
-			feedback_adaptativo += "\n\n[Mentora]: 3 acertos seguidos! Você desbloqueou +25 pts de bônus de precisão nas próximas análises!"
+			feedback_adaptativo += "\n\n[Mentora]: 3 acertos seguidos! Bônus de especialista ativo (+25 pts por precisão)."
 
 		var bonus_lupa := 25 if sinais_encontrados == total_sinais else 0
 		pontos += 100 + bonus_lupa + bonus_sequencia
@@ -318,18 +331,37 @@ func _tomar_decisao(escolha: String) -> void:
 	btn_lateral.text = ("✅ " if acertou else "❌ ") + btn_lateral.text
 	btn_lateral.disabled = true
 
+	var sinais_perdidos: Array[String] = []
+	if email_atual.get("sinal_remetente", false) and not inspecionados["remetente"]:
+		sinais_perdidos.append("Remetente: " + email_atual["lupa_remetente"])
+	if email_atual.get("sinal_link", false) and not inspecionados["link"]:
+		sinais_perdidos.append("Link: " + email_atual["lupa_link"])
+	if email_atual.get("sinal_anexo", false) and not inspecionados["anexo"]:
+		sinais_perdidos.append("Anexo: " + email_atual["lupa_anexo"])
+
+	if not acertou and sinais_perdidos.is_empty():
+		if email_atual.get("sinal_remetente", false):
+			sinais_perdidos.append("Remetente: " + email_atual["lupa_remetente"])
+		if email_atual.get("sinal_link", false):
+			sinais_perdidos.append("Link: " + email_atual["lupa_link"])
+		if email_atual.get("sinal_anexo", false):
+			sinais_perdidos.append("Anexo: " + email_atual["lupa_anexo"])
+
 	historico_decisoes.append({
 		"dia": dia_atual,
 		"assunto": email_atual["assunto"],
+		"remetente": email_atual["remetente"],
+		"link": email_atual["link"],
+		"anexo": email_atual["anexo"],
 		"tipo": tipo,
 		"escolha": escolha,
 		"correta": correta,
 		"acertou": acertou,
-		"explicacao": email_atual["explicacao"]
+		"explicacao": email_atual["explicacao"],
+		"sinais_perdidos": sinais_perdidos
 	})
 
 	_avancar_proximo_email()
-
 
 func _configurar_popup_justificativa() -> void:
 	var painel := PanelContainer.new()
@@ -423,24 +455,18 @@ func _finalizar_dia(motivo: String) -> void:
 	expediente_ativo = false
 
 	if motivo == "incidente_critico":
-		fala_mentora.text = "ALERTA CRÍTICO! Os indicadores da Aurora Logística chegaram a zero. Expediente encerrado."
-		return
-
-	if motivo == "tempo_esgotado":
-		fala_mentora.text = "O tempo do expediente acabou!"
-
-	if dia_atual < TOTAL_DIAS:
-		fala_mentora.text += "\n\nFim do Dia %d! Preparando o expediente do Dia %d..." % [dia_atual, dia_atual + 1]
-		await get_tree().create_timer(2.5).timeout
-		_iniciar_dia(dia_atual + 1)
+		fala_mentora.text = "ALERTA CRÍTICO! Os indicadores da Aurora Logística chegaram a zero. Gerando relatório do turno..."
+	elif motivo == "tempo_esgotado":
+		fala_mentora.text = "O tempo do expediente acabou! Gerando relatório do turno..."
 	else:
-		fala_mentora.text += "\n\nPlantão de 3 dias concluído! Pontuação final: %d pts." % pontos
-		_ir_para_relatorio("concluido")
+		fala_mentora.text += "\n\nFim do Dia %d! Abrindo relatório de desempenho do turno..." % dia_atual
+
+	_ir_para_relatorio(motivo)
 
 func _ir_para_relatorio(motivo: String) -> void:
 	if has_node("/root/Global"):
 		get_node("/root/Global").salvar_resultado(
-			pontos, seguranca, produtividade, motivo, historico_decisoes, historico_inspecoes
+			dia_atual, pontos, seguranca, produtividade, motivo, historico_decisoes, historico_inspecoes
 		)
-	await get_tree().create_timer(2.5).timeout
+	await get_tree().create_timer(2.0).timeout
 	get_tree().change_scene_to_file("res://scenes/relatorio.tscn")
