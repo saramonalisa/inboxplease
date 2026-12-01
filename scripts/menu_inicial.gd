@@ -16,6 +16,9 @@ func _ready() -> void:
 	btn_acessibilidade.pressed.connect(_on_acessibilidade_pressed)
 	btn_sair.pressed.connect(_on_sair_pressed)
 	btn_fechar_como_jogar.pressed.connect(_on_fechar_como_jogar_pressed)
+	#btn_github.pressed.connect(func():
+	#	OS.shell_open("https://github.com/saramonalisa/inboxplease/")
+	#)
 	
 	btn_jogar.grab_focus()
 

@@ -1,31 +1,31 @@
 extends Control
 
-@onready var label_dia: Label = $LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/LabelDia
-@onready var label_itens: Label = $LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/LabelItems
-@onready var label_tempo: Label = $LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/LabelTempo
+@onready var label_dia: Label = $MarginContainer/LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/LabelDia
+@onready var label_itens: Label = $MarginContainer/LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/LabelItems
+@onready var label_tempo: Label = $MarginContainer/LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/LabelTempo
 
-@onready var lista_emails: VBoxContainer = $LayoutPrincipal/CorpoColunas/ColunaEsquerda/MarginContainer/VBoxContainer/ScrollFila/ListaEmails
+@onready var lista_emails: VBoxContainer = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaEsquerda/MarginContainer/VBoxContainer/ScrollFila/ListaEmails
 
-@onready var btn_remetente: Button = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/HBoxContainer/BtnRemetente
-@onready var label_assunto: Label = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/LabelAssunto
-@onready var texto_corpo: RichTextLabel = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/TextoCorpo
-@onready var btn_link: Button = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/BtnLink
-@onready var btn_anexo: Button = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/BtnAnexo
+@onready var btn_remetente: Button = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/HBoxContainer/BtnRemetente
+@onready var label_assunto: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/LabelAssunto
+@onready var texto_corpo: RichTextLabel = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/TextoCorpo
+@onready var btn_link: Button = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/BtnLink
+@onready var btn_anexo: Button = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/BtnAnexo
 
-@onready var resultado_lupa: Label = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa/ResultadoLupa
-@onready var contador_sinais: Label = $LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa/ContadorSinais
+@onready var resultado_lupa: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa/ResultadoLupa
+@onready var contador_sinais: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa/ContadorSinais
 
-@onready var barra_seguranca: ProgressBar = $LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxSeguranca/BarraSeguranca
-@onready var barra_produtividade: ProgressBar = $LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxProdutividade/BarraProdutividade
-@onready var label_pontos: Label = $LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/LabelPontos
+@onready var barra_seguranca: ProgressBar = $MarginContainer/LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxSeguranca/BarraSeguranca
+@onready var barra_produtividade: ProgressBar = $MarginContainer/LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer/BoxProdutividade/BarraProdutividade
+@onready var label_pontos: Label = $MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/LabelPontos
 
-@onready var titulo_manual: Label = $LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelManual/VBoxManual/TituloManual
-@onready var texto_manual: Label = $LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelManual/VBoxManual/TextoManual
-@onready var fala_mentora: Label = $LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora/FalaMentora
+@onready var titulo_manual: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelManual/VBoxManual/TituloManual
+@onready var texto_manual: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelManual/VBoxManual/TextoManual
+@onready var fala_mentora: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora/FalaMentora
 
-@onready var btn_liberar: Button = $LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar
-@onready var btn_analise: Button = $LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise
-@onready var btn_denunciar: Button = $LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar
+@onready var btn_liberar: Button = $MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar
+@onready var btn_analise: Button = $MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise
+@onready var btn_denunciar: Button = $MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar
 
 var emails_do_dia: Array = []
 var banco_reforco: Array = []
@@ -214,17 +214,17 @@ func _selecionar_email(indice: int) -> void:
 		+ int(email_atual["sinal_anexo"])
 	)
 
-	btn_remetente.text = email_atual["remetente"]
+	btn_remetente.text = " " + email_atual["remetente"]
 	label_assunto.text = "Assunto: " + email_atual["assunto"]
 	texto_corpo.text = email_atual["corpo"]
-	btn_link.text = "Link: " + email_atual["link"]
-	btn_anexo.text = "Anexo: " + email_atual["anexo"]
+	btn_link.text = " Link: " + email_atual["link"]
+	btn_anexo.text = " Anexo: " + email_atual["anexo"]
 
 	resultado_lupa.text = "Clique no remetente, link ou anexo para inspecionar."
 	contador_sinais.text = "Sinais encontrados: 0"
 
 	if tutorial_ativo and dia_atual == 1 and indice == 0 and passo_tutorial == 1:
-		fala_mentora.text = "[TUTORIAL 1/3] Bem-vindo! Primeiro, clique no LINK acima para inspecionar o destino real com a Lupa."
+		fala_mentora.text = "[TUTORIAL 1/3] Bem-vindo! Primeiro, clique nos elementos do e-mail para inspecionar o destino real."
 		btn_liberar.disabled = true
 		btn_analise.disabled = true
 		btn_denunciar.disabled = true
@@ -261,7 +261,7 @@ func _inspecionar(campo: String) -> void:
 	if tutorial_ativo and dia_atual == 1 and indice_atual == 0 and passo_tutorial == 1:
 		if campo == "link" or campo == "remetente":
 			passo_tutorial = 2
-			fala_mentora.text = "[TUTORIAL 2/3] Boa! A Lupa detectou link encurtado e domínio falso. Leia as regras no Manual ao lado e clique em DENUNCIAR."
+			fala_mentora.text = "[TUTORIAL 2/3] Boa! A Inspeção detectou link encurtado e domínio falso. Leia as regras no Manual ao lado e clique em DENUNCIAR."
 			btn_denunciar.disabled = false
 
 func _tomar_decisao(escolha: String) -> void:

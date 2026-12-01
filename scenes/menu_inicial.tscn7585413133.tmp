@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://csdr1fgeqcsli"]
+
+[ext_resource type="Script" uid="uid://d3xhri5bvptx8" path="res://scripts/menu_inicial.gd" id="1_40mju"]
+[ext_resource type="Texture2D" uid="uid://uekp1jc41vkm" path="res://icon.svg" id="2_1lqws"]
+[ext_resource type="FontFile" uid="uid://bomaetds447hx" path="res://assets/fonts/OpenSans-Bold.ttf" id="3_eg8ak"]
+[ext_resource type="Texture2D" uid="uid://b0jihe6g535hn" path="res://assets/icons/github-svgrepo-com.svg" id="4_nn1uv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpt83"]
+bg_color = Color(0.8745098, 0.8980392, 0.92156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="FontVariation" id="FontVariation_bacps"]
+base_font = ExtResource("3_eg8ak")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t642l"]
+bg_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40mju"]
+bg_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0oyk"]
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1lqws"]
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eg8ak"]
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nn1uv"]
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lygr3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="MenuInicial" type="Control" unique_id=1501665786]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_40mju")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=318125797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8760801, 0.89841086, 0.9206779, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=147393057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1361008346]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cpt83")
+
+[node name="Centro" type="CenterContainer" parent="." unique_id=1450513518]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColunaPrincipal" type="VBoxContainer" parent="Centro" unique_id=521414931]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Centro/ColunaPrincipal" unique_id=2035488971]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+texture = ExtResource("2_1lqws")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titulo" type="Label" parent="Centro/ColunaPrincipal" unique_id=1137659834]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_fonts/font = SubResource("FontVariation_bacps")
+theme_override_font_sizes/font_size = 48
+text = "INBOX, PLEASE"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Centro/ColunaPrincipal" unique_id=1196154343]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2901961, 0.33333334, 0.40784314, 1)
+theme_override_font_sizes/font_size = 20
+text = "Plantão Digital de Segurança"
+horizontal_alignment = 1
+
+[node name="Espaco" type="Control" parent="Centro/ColunaPrincipal" unique_id=1193824092]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="BotoesContainer" type="VBoxContainer" parent="Centro/ColunaPrincipal" unique_id=175896212]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnJogar" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=2089784624]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_eg8ak")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_t642l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_40mju")
+text = "JOGAR"
+
+[node name="BtnComoJogar" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=1884594339]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+theme_override_fonts/font = ExtResource("3_eg8ak")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1lqws")
+text = "COMO JOGAR"
+
+[node name="BtnAcessibilidade" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=1112024887]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+theme_override_fonts/font = ExtResource("3_eg8ak")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eg8ak")
+text = "ACESSIBILIDADE"
+
+[node name="BtnSair" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=253286665]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+theme_override_fonts/font = ExtResource("3_eg8ak")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nn1uv")
+text = "SAIR"
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1236270427]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -376.0
+offset_top = -26.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 25
+
+[node name="BtnGithub" type="Button" parent="MarginContainer2" unique_id=1265277039]
+layout_mode = 2
+theme_override_colors/icon_normal_color = Color(0.53333336, 0.58431375, 0.65882355, 1)
+theme_override_constants/icon_max_width = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_lygr3")
+icon = ExtResource("4_nn1uv")
+expand_icon = true
+
+[node name="Rodape" type="Label" parent="MarginContainer2" unique_id=21679468]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44313726, 0.5019608, 0.5882353, 1)
+theme_override_font_sizes/font_size = 16
+text = "v0.1 protótipo · UFRN · IMD0803"
+horizontal_alignment = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=856686714]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+offset_right = 376.0
+grow_vertical = 0
+theme_override_constants/margin_right = 25
+
+[node name="PainelComoJogar" type="PanelContainer" parent="." unique_id=623241375]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margem" type="MarginContainer" parent="PainelComoJogar" unique_id=396068025]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Conteudo" type="VBoxContainer" parent="PainelComoJogar/Margem" unique_id=1939785407]
+layout_mode = 2
+
+[node name="TituloModal" type="Label" parent="PainelComoJogar/Margem/Conteudo" unique_id=1665347790]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "COMO JOGAR"
+horizontal_alignment = 1
+
+[node name="TextoRegras" type="Label" parent="PainelComoJogar/Margem/Conteudo" unique_id=602286719]
+layout_mode = 2
+text = "Texto tutorial resumo regras aqui"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BtnFecharComoJogar" type="Button" parent="PainelComoJogar/Margem/Conteudo" unique_id=324249305]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "ENTENDI"
