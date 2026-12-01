@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cgwmpsddaeua"]
+
+[ext_resource type="Script" uid="uid://dwhxba28k8mum" path="res://scripts/relatorio.gd" id="1_c21sf"]
+
+[node name="Relatorio" type="Control" unique_id=2126969764]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c21sf")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=1746015926]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1554339398]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1085487829]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LabelTitulo" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2020801545]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+text = "RELATÓRIO DE DESEMPENHO · AURORA LOGÍSTICA"
+horizontal_alignment = 1
+
+[node name="LabelResumo" type="Label" parent="MarginContainer/VBoxContainer" unique_id=377803920]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+text = "Pontos, Segurança, Produtividade e Status"
+horizontal_alignment = 1
+
+[node name="LabelDiagnostico" type="Label" parent="MarginContainer/VBoxContainer" unique_id=991869613]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
+text = "Pontos fortes e pontos a melhorar"
+autowrap_mode = 3
+
+[node name="ScrollHistorico" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=992720788]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListaHistorico" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollHistorico" unique_id=286259916]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="BotoesRodape" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=688587618]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BtnJogarNovamente" type="Button" parent="MarginContainer/VBoxContainer/BotoesRodape" unique_id=1204166891]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+text = "JOGAR NOVAMENTE"
+
+[node name="BtnMenuInicial" type="Button" parent="MarginContainer/VBoxContainer/BotoesRodape" unique_id=1094238952]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+text = "VOLTAR AO MENU"

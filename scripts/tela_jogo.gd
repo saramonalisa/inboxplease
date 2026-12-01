@@ -435,3 +435,12 @@ func _finalizar_dia(motivo: String) -> void:
 		_iniciar_dia(dia_atual + 1)
 	else:
 		fala_mentora.text += "\n\nPlantão de 3 dias concluído! Pontuação final: %d pts." % pontos
+		_ir_para_relatorio("concluido")
+
+func _ir_para_relatorio(motivo: String) -> void:
+	if has_node("/root/Global"):
+		get_node("/root/Global").salvar_resultado(
+			pontos, seguranca, produtividade, motivo, historico_decisoes, historico_inspecoes
+		)
+	await get_tree().create_timer(2.5).timeout
+	get_tree().change_scene_to_file("res://scenes/relatorio.tscn")
