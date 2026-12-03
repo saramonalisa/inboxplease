@@ -1,33 +1,142 @@
 extends Control
 
-@onready var label_titulo: Label = $MarginContainer/VBoxContainer/LabelTitulo
-@onready var label_resumo: Label = $MarginContainer/VBoxContainer/LabelResumo
-@onready var label_comparativo: Label = $MarginContainer/VBoxContainer/LabelComparativo
-@onready var label_debriefing: Label = $MarginContainer/VBoxContainer/PainelDebriefing/LabelDebriefing
-@onready var lista_historico: VBoxContainer = $MarginContainer/VBoxContainer/ScrollHistorico/ListaHistorico
+@onready var moldura_principal: PanelContainer = $MarginExterna/MolduraPrincipal
+@onready var label_titulo: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/Cabecalho/LabelTitulo
+@onready var label_subtitulo: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/Cabecalho/LabelSubtitulo
+@onready var label_comparativo: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/LabelComparativo
 
-@onready var btn_repetir_dia: Button = $MarginContainer/VBoxContainer/BotoesRodape/BtnRepetirDia
-@onready var btn_proximo_dia: Button = $MarginContainer/VBoxContainer/BotoesRodape/BtnProximoDia
-@onready var btn_menu_inicial: Button = $MarginContainer/VBoxContainer/BotoesRodape/BtnMenuInicial
+@onready var card_precisao: PanelContainer = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardPrecisao
+@onready var valor_precisao: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardPrecisao/VBox/ValorPrecisao
+
+@onready var card_bloqueados: PanelContainer = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardBloqueados
+@onready var valor_bloqueados: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardBloqueados/VBox/ValorBloqueados
+@onready var titulo_bloqueados: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardBloqueados/VBox/TituloBloqueados
+
+@onready var card_liberados: PanelContainer = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardLiberados
+@onready var valor_liberados: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardLiberados/VBox/ValorLiberados
+@onready var titulo_liberados: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardLiberados/VBox/TituloLiberados
+
+@onready var card_falsos: PanelContainer = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardFalsos
+@onready var valor_falsos: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardFalsos/VBox/ValorFalsos
+@onready var titulo_falsos: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CardsMetricas/CardFalsos/VBox/TituloFalsos
+
+@onready var painel_esquerdo: PanelContainer = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CorpoDuasColunas/PainelEsquerdo
+@onready var titulo_coluna_esq: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CorpoDuasColunas/PainelEsquerdo/Margin/VBox/TituloColunaEsq
+@onready var lista_historico: VBoxContainer = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CorpoDuasColunas/PainelEsquerdo/Margin/VBox/ScrollHistorico/ListaHistorico
+
+@onready var painel_debriefing: PanelContainer = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CorpoDuasColunas/PainelDebriefing
+@onready var titulo_debriefing: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CorpoDuasColunas/PainelDebriefing/Margin/VBox/TituloDebriefing
+@onready var label_debriefing: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/CorpoDuasColunas/PainelDebriefing/Margin/VBox/LabelDebriefing
+
+@onready var btn_rever_casos: Button = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnReverCasos
+@onready var btn_repetir_dia: Button = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnRepetirDia
+@onready var btn_proximo_dia: Button = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnProximoDia
 
 const PERGUNTAS_DEBRIEFING: Dictionary = {
-	1: "PARA REFLETIR (DIA 1):\n• Quais pistas visuais (domínio, link ou extensão de anexo) ajudaram você a identificar os golpes?\n• Por que a pressa ou o tom de urgência dificultam a verificação?",
-	2: "PARA REFLETIR (DIA 2):\n• Quando um pedido financeiro parece vir de alguém interno, por que confirmar por outro canal evita prejuízos?\n• Como diferenciar domínios oficiais (.gov.br) de imitações?",
-	3: "PARA REFLETIR (DIA 3):\n• Nos casos ambíguos, como equilibrar a segurança da empresa sem travar a produtividade da equipe?\n• Que hábito de verificação você vai levar para o seu dia a dia?"
+	1: "• Quais pistas visuais (domínio, link ou extensão de anexo) ajudaram você a identificar os golpes?\n\n• O que a mensagem pedia que você fizesse com pressa?\n\n• Onde você já viu um golpe parecido na vida real?\n\n• Que sinal você vai checar primeiro a partir de agora?",
+	2: "• Quando um pedido financeiro parece vir de alguém interno, por que confirmar por outro canal evita prejuízos?\n\n• Como diferenciar domínios oficiais (.gov.br) de imitações?\n\n• Que sinal você vai checar primeiro a partir de agora?",
+	3: "• Nos casos ambíguos, como equilibrar a segurança da empresa sem travar a produtividade da equipe?\n\n• Qual hábito de verificação aprendido aqui você levará para o seu dia a dia?"
 }
 
+var decisoes_turno_atual: Array[Dictionary] = []
+var mostrando_todos_casos: bool = false
+
 func _ready() -> void:
-	lista_historico.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	
+	_aplicar_estilo_wireframe()
+
+	btn_rever_casos.pressed.connect(_on_alternar_visualizacao_casos)
 	btn_repetir_dia.pressed.connect(_on_repetir_dia)
 	btn_proximo_dia.pressed.connect(_on_proximo_dia)
-	btn_menu_inicial.pressed.connect(func():
-		if has_node("/root/Global"):
-			get_node("/root/Global").resetar_partida(1)
-		get_tree().change_scene_to_file("res://scenes/menu_inicial.tscn")
-	)
 
 	_preencher_relatorio()
+
+func _aplicar_estilo_wireframe() -> void:
+	var estilo_moldura := StyleBoxFlat.new()
+	estilo_moldura.bg_color = Color("#f8fafc")
+	estilo_moldura.set_border_width_all(2)
+	estilo_moldura.border_color = Color("#1e293b")
+	estilo_moldura.set_corner_radius_all(16)
+	moldura_principal.add_theme_stylebox_override("panel", estilo_moldura)
+
+	label_titulo.add_theme_color_override("font_color", Color("#164e63"))
+	label_subtitulo.add_theme_color_override("font_color", Color("#64748b"))
+	label_comparativo.add_theme_color_override("font_color", Color("#0f4c5c"))
+
+	_estilizar_card_kpi(card_precisao, valor_precisao, Color("#15803d"))
+	_estilizar_card_kpi(card_bloqueados, valor_bloqueados, Color("#15803d"))
+	_estilizar_card_kpi(card_liberados, valor_liberados, Color("#b91c1c"))
+	_estilizar_card_kpi(card_falsos, valor_falsos, Color("#d97706"))
+
+	var estilo_esq := StyleBoxFlat.new()
+	estilo_esq.bg_color = Color("#ffffff")
+	estilo_esq.set_border_width_all(1)
+	estilo_esq.border_color = Color("#94a3b8")
+	estilo_esq.set_corner_radius_all(10)
+	painel_esquerdo.add_theme_stylebox_override("panel", estilo_esq)
+	titulo_coluna_esq.add_theme_color_override("font_color", Color("#b91c1c"))
+
+	var estilo_dir := StyleBoxFlat.new()
+	estilo_dir.bg_color = Color("#e0f2fe")
+	estilo_dir.set_border_width_all(2)
+	estilo_dir.border_color = Color("#164e63")
+	estilo_dir.set_corner_radius_all(10)
+	painel_debriefing.add_theme_stylebox_override("panel", estilo_dir)
+	titulo_debriefing.add_theme_color_override("font_color", Color("#164e63"))
+	label_debriefing.add_theme_color_override("font_color", Color("#334155"))
+
+	_estilizar_botao_secundario(btn_rever_casos)
+	_estilizar_botao_secundario(btn_repetir_dia)
+	_estilizar_botao_primario(btn_proximo_dia)
+
+func _estilizar_card_kpi(painel: PanelContainer, label_valor: Label, cor: Color) -> void:
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = Color("#ffffff")
+	estilo.set_border_width_all(2)
+	estilo.border_color = cor
+	estilo.set_corner_radius_all(8)
+	estilo.content_margin_top = 12
+	estilo.content_margin_bottom = 12
+	painel.add_theme_stylebox_override("panel", estilo)
+	label_valor.add_theme_color_override("font_color", cor)
+
+	var vbox := painel.get_child(0)
+	if vbox and vbox.get_child_count() > 1:
+		var lbl_sub := vbox.get_child(1) as Label
+		lbl_sub.add_theme_color_override("font_color", Color("#475569"))
+
+func _estilizar_botao_secundario(btn: Button) -> void:
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("#ffffff")
+	normal.set_border_width_all(2)
+	normal.border_color = Color("#334155")
+	normal.set_corner_radius_all(8)
+
+	var hover := normal.duplicate()
+	hover.bg_color = Color("#e2e8f0")
+
+	btn.add_theme_stylebox_override("normal", normal)
+	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("pressed", hover)
+	btn.add_theme_color_override("font_color", Color("#1e293b"))
+	btn.add_theme_color_override("font_hover_color", Color("#0f172a"))
+
+func _estilizar_botao_primario(btn: Button) -> void:
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("#0f4c5c")
+	normal.set_corner_radius_all(8)
+
+	var hover := normal.duplicate()
+	hover.bg_color = Color("#16697a")
+
+	btn.add_theme_stylebox_override("normal", normal)
+	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("pressed", hover)
+	btn.add_theme_color_override("font_color", Color("#ffffff"))
+	btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
 
 func _preencher_relatorio() -> void:
 	if not has_node("/root/Global"):
@@ -37,22 +146,26 @@ func _preencher_relatorio() -> void:
 	var dia: int = g.dia_encerrado
 	var eh_final_jogo: bool = (dia >= g.total_dias_jogo and g.motivo_fim == "concluido")
 
-	var decisoes_turno: Array[Dictionary] = []
+	decisoes_turno_atual.clear()
 	for item in g.historico_decisoes:
 		if int(item.get("dia", 1)) == dia:
-			decisoes_turno.append(item)
+			decisoes_turno_atual.append(item)
 
-	var total: int = decisoes_turno.size()
+	var total: int = decisoes_turno_atual.size()
 	var acertos: int = 0
+	var total_ameacas: int = 0
 	var golpes_bloqueados: int = 0
 	var golpes_liberados: int = 0
 	var falsos_alarmes: int = 0
 
-	for item in decisoes_turno:
+	for item in decisoes_turno_atual:
 		var acertou: bool = bool(item.get("acertou", false))
 		var tipo: String = str(item.get("tipo", ""))
 		var escolha: String = str(item.get("escolha", ""))
 		var eh_ameaca: bool = (tipo != "legitimo")
+
+		if eh_ameaca:
+			total_ameacas += 1
 
 		if acertou:
 			acertos += 1
@@ -66,41 +179,154 @@ func _preencher_relatorio() -> void:
 
 	var precisao: int = int(round((float(acertos) / maxf(1.0, float(total))) * 100.0))
 
-	if eh_final_jogo:
-		var patente := "ANALISTA DE TRIAGEM EFETIVADO"
-		if g.seguranca_final >= 85 and g.produtividade_final >= 85:
-			patente = "ESPECIALISTA EM DEFESA CIBERNÉTICA (DESEMPENHO EXEMPLAR)"
-		elif g.seguranca_final < 50 or g.produtividade_final < 50:
-			patente = "ANALISTA EM OBSERVAÇÃO (REFORÇO RECOMENDADO)"
+	valor_precisao.text = "%d%%" % precisao
+	valor_bloqueados.text = "%d de %d" % [golpes_bloqueados, total_ameacas]
+	titulo_bloqueados.text = "Golpe bloqueado" if golpes_bloqueados == 1 else "Golpes bloqueados"
 
-		label_titulo.text = "PLANTÃO DE 3 DIAS CONCLUÍDO · %s" % patente
-		label_resumo.text = "Dia 3: %d%% (%d/%d)  |  Segurança Final: %d%%  |  Produtividade Final: %d%%  |  Pontuação Total: %d pts" % [
-			precisao, acertos, total, g.seguranca_final, g.produtividade_final, g.pontos_finais
-		]
+	valor_liberados.text = "%d" % golpes_liberados
+	titulo_liberados.text = "Golpe liberado" if golpes_liberados == 1 else "Golpes liberados"
+
+	valor_falsos.text = "%d" % falsos_alarmes
+	titulo_falsos.text = "Falso alarme" if falsos_alarmes == 1 else "Falsos alarmes"
+
+	label_subtitulo.text = "Aurora Logística · %d itens analisados · %d pts" % [total, g.pontos_finais]
+
+	if eh_final_jogo:
+		var patente := "ANALISTA EFETIVADO"
+		if g.seguranca_final >= 85 and g.produtividade_final >= 85:
+			patente = "ESPECIALISTA EM DEFESA CIBERNÉTICA"
+		elif g.seguranca_final < 50 or g.produtividade_final < 50:
+			patente = "ANALISTA EM OBSERVAÇÃO"
+
+		label_titulo.text = "PLANTÃO CONCLUÍDO · %s" % patente
 		label_comparativo.visible = true
 		label_comparativo.text = _gerar_comparativo_evolucao(g.historico_decisoes)
-		label_debriefing.text = "ENCERRAMENTO DA MENTORA & REFLEXÃO FINAL:\nParabéns por concluir os 3 dias de triagem na Aurora Logística! Você enfrentou phishing, anexos maliciosos, engenharia social e casos ambíguos.\n• Nos casos ambíguos do Dia 3, o que pesou mais na sua decisão: segurança ou produtividade?\n• Qual hábito de verificação aprendido aqui você levará para sua rotina real?"
+		label_debriefing.text = "• Parabéns por concluir os 3 dias de triagem na Aurora Logística!\n\n• Nos casos ambíguos do Dia 3, o que pesou mais na sua decisão: segurança ou produtividade?\n\n• Qual hábito de verificação aprendido aqui você levará para sua rotina real?"
 		
-		btn_repetir_dia.visible = false
-		btn_proximo_dia.text = "Iniciar Novo Plantão (Dia 1)"
+		btn_repetir_dia.text = "MENU INICIAL"
+		btn_proximo_dia.text = "REPETIR PLANTÃO ›"
 	else:
-		btn_repetir_dia.visible = true
 		label_comparativo.visible = false
 		match g.motivo_fim:
 			"incidente_critico":
-				label_titulo.text = "TURNO DO DIA %d ENCERRADO · INCIDENTE CRÍTICO" % dia
+				label_titulo.text = "RELATÓRIO DO DIA %d · INCIDENTE CRÍTICO" % dia
 			"tempo_esgotado":
-				label_titulo.text = "TURNO DO DIA %d ENCERRADO · TEMPO ESGOTADO" % dia
+				label_titulo.text = "RELATÓRIO DO DIA %d · TEMPO ESGOTADO" % dia
 			_:
-				label_titulo.text = "RELATÓRIO DE ENCERRAMENTO · DIA %d DE %d" % [dia, g.total_dias_jogo]
+				label_titulo.text = "RELATÓRIO DO DIA %d" % dia
 
-		label_resumo.text = "Precisão: %d%% (%d/%d)  |  Golpes Bloqueados: %d  |  Golpes Liberados: %d  |  Falsos Alarmes: %d  |  Pontos: %d" % [
-			precisao, acertos, total, golpes_bloqueados, golpes_liberados, falsos_alarmes, g.pontos_finais
+		label_debriefing.text = PERGUNTAS_DEBRIEFING.get(dia, PERGUNTAS_DEBRIEFING[1])
+		btn_repetir_dia.text = "REPETIR DIA"
+		btn_proximo_dia.text = "PRÓXIMO DIA  ›"
+
+	mostrando_todos_casos = false
+	_atualizar_lista_esquerda()
+
+func _on_alternar_visualizacao_casos() -> void:
+	mostrando_todos_casos = not mostrando_todos_casos
+	_atualizar_lista_esquerda()
+
+func _atualizar_lista_esquerda() -> void:
+	for filho in lista_historico.get_children():
+		lista_historico.remove_child(filho)
+		filho.queue_free()
+
+	if mostrando_todos_casos:
+		titulo_coluna_esq.text = "TODOS OS CASOS ANALISADOS (%d)" % decisoes_turno_atual.size()
+		titulo_coluna_esq.add_theme_color_override("font_color", Color("#164e63"))
+		btn_rever_casos.text = "VER SINAIS PERDIDOS"
+		_montar_todos_casos()
+	else:
+		titulo_coluna_esq.text = "SINAIS QUE PASSARAM DESPERCEBIDOS"
+		titulo_coluna_esq.add_theme_color_override("font_color", Color("#b91c1c"))
+		btn_rever_casos.text = "REVER TODOS OS CASOS"
+		_montar_sinais_despercebidos()
+
+func _montar_sinais_despercebidos() -> void:
+	var encontrou_algum := false
+
+	for i in range(decisoes_turno_atual.size()):
+		var item := decisoes_turno_atual[i]
+		var perdidos: Array = item.get("sinais_perdidos", [])
+		
+		for sinal_txt in perdidos:
+			encontrou_algum = true
+			_criar_card_sinal_perdido(i + 1, item.get("assunto", ""), str(sinal_txt))
+
+	if not encontrou_algum:
+		var lbl_vazio := Label.new()
+		lbl_vazio.text = "Excelente! Nenhum sinal passou despercebido neste turno."
+		lbl_vazio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lbl_vazio.add_theme_color_override("font_color", Color("#15803d"))
+		lista_historico.add_child(lbl_vazio)
+
+func _criar_card_sinal_perdido(num_item: int, assunto: String, texto_sinal: String) -> void:
+	var painel := PanelContainer.new()
+	painel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = Color("#fef2f2")
+	estilo.set_border_width_all(1)
+	estilo.border_color = Color("#fca5a5")
+	estilo.set_corner_radius_all(8)
+	estilo.content_margin_left = 14
+	estilo.content_margin_right = 14
+	estilo.content_margin_top = 10
+	estilo.content_margin_bottom = 10
+	painel.add_theme_stylebox_override("panel", estilo)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 4)
+	painel.add_child(vbox)
+
+	var lbl_titulo := Label.new()
+	lbl_titulo.text = "Item %d · %s" % [num_item, assunto]
+	lbl_titulo.add_theme_color_override("font_color", Color("#1e293b"))
+	lbl_titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(lbl_titulo)
+
+	var lbl_sinal := Label.new()
+	lbl_sinal.text = "Sinal: %s" % texto_sinal
+	lbl_sinal.add_theme_color_override("font_color", Color("#475569"))
+	lbl_sinal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(lbl_sinal)
+
+	lista_historico.add_child(painel)
+
+func _montar_todos_casos() -> void:
+	for i in range(decisoes_turno_atual.size()):
+		var item := decisoes_turno_atual[i]
+		var acertou: bool = bool(item.get("acertou", false))
+
+		var painel := PanelContainer.new()
+		painel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+		var estilo := StyleBoxFlat.new()
+		estilo.bg_color = Color("#f0fdf4") if acertou else Color("#fef2f2")
+		estilo.set_border_width_all(1)
+		estilo.border_color = Color("#86efac") if acertou else Color("#fca5a5")
+		estilo.set_corner_radius_all(8)
+		estilo.content_margin_left = 14
+		estilo.content_margin_right = 14
+		estilo.content_margin_top = 10
+		estilo.content_margin_bottom = 10
+		painel.add_theme_stylebox_override("panel", estilo)
+
+		var lbl := Label.new()
+		var status := "✅ ACERTO" if acertou else "❌ ERRO"
+		lbl.text = "%s · Item %d: %s\nSua decisão: %s | Ideal: %s\n%s" % [
+			status,
+			i + 1,
+			item.get("assunto", ""),
+			item.get("escolha", ""),
+			item.get("correta", ""),
+			item.get("explicacao", "")
 		]
-		label_debriefing.text = PERGUNTAS_DEBRIEFING.get(dia, PERGUNTAS_DEBRIEFING)
-		btn_proximo_dia.text = "Próximo Dia (Dia %d)" % (dia + 1)
+		lbl.add_theme_color_override("font_color", Color("#1e293b"))
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		painel.add_child(lbl)
 
-	_montar_lista_revisao(decisoes_turno)
+		lista_historico.add_child(painel)
 
 func _gerar_comparativo_evolucao(todas_decisoes: Array[Dictionary]) -> String:
 	var d1_total := 0
@@ -128,57 +354,21 @@ func _gerar_comparativo_evolucao(todas_decisoes: Array[Dictionary]) -> String:
 		p1, d1_acertos, d1_total, p3, d3_acertos, d3_total, sinal, diff
 	]
 
-func _montar_lista_revisao(decisoes: Array[Dictionary]) -> void:
-	for filho in lista_historico.get_children():
-		filho.queue_free()
-
-	for item in decisoes:
-		var acertou: bool = bool(item.get("acertou", false))
-
-		var painel := PanelContainer.new()
-		painel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-		var margin := MarginContainer.new()
-		margin.add_theme_constant_override("margin_left", 12)
-		margin.add_theme_constant_override("margin_right", 12)
-		margin.add_theme_constant_override("margin_top", 8)
-		margin.add_theme_constant_override("margin_bottom", 8)
-		painel.add_child(margin)
-
-		var lbl := Label.new()
-		var status := "✅ ACERTO" if acertou else "❌ ERRO"
-		var texto := "%s · %s\nSua decisão: %s | Ideal: %s\nExplicação: %s" % [
-			status,
-			item.get("assunto", ""),
-			item.get("escolha", ""),
-			item.get("correta", ""),
-			item.get("explicacao", "")
-		]
-
-		if not acertou:
-			var perdidos: Array = item.get("sinais_perdidos", [])
-			if not perdidos.is_empty():
-				texto += "\n🔎 Sinais que passaram despercebidos:\n  • " + "\n  • ".join(perdidos)
-			texto += "\nDetalhes do e-mail: De: %s | Link: %s | Anexo: %s" % [
-				item.get("remetente", ""),
-				item.get("link", ""),
-				item.get("anexo", "")
-			]
-
-		lbl.text = texto
-		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		margin.add_child(lbl)
-		lista_historico.add_child(painel)
-
 func _on_repetir_dia() -> void:
-	if has_node("/root/Global"):
-		var g := get_node("/root/Global")
-		var filtradas: Array[Dictionary] = []
-		for item in g.historico_decisoes:
-			if int(item.get("dia", 1)) != g.dia_encerrado:
-				filtradas.append(item)
-		g.historico_decisoes = filtradas
-		g.dia_para_iniciar = g.dia_encerrado
+	if not has_node("/root/Global"):
+		return
+	var g := get_node("/root/Global")
+	if g.dia_encerrado >= g.total_dias_jogo and g.motivo_fim == "concluido":
+		g.resetar_partida(1)
+		get_tree().change_scene_to_file("res://scenes/menu_inicial.tscn")
+		return
+
+	var filtradas: Array[Dictionary] = []
+	for item in g.historico_decisoes:
+		if int(item.get("dia", 1)) != g.dia_encerrado:
+			filtradas.append(item)
+	g.historico_decisoes = filtradas
+	g.dia_para_iniciar = g.dia_encerrado
 	get_tree().change_scene_to_file("res://scenes/tela_jogo.tscn")
 
 func _on_proximo_dia() -> void:

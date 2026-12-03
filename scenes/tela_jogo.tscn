@@ -10,18 +10,21 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+border_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
 border_blend = true
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0.039215688, 0.20784314, 0.25490198, 0.18)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
 
 [sub_resource type="FontVariation" id="FontVariation_4njm1"]
 base_font = ExtResource("2_ifyc3")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvppi"]
-bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -32,142 +35,56 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0.05882353, 0.29803923, 0.36078432, 0.08)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o08i6"]
-bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qs1r1"]
-bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_insp_normal"]
+bg_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.05882353, 0.29803923, 0.36078432, 0.08)
+shadow_size = 2
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_insp_hover"]
+bg_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.11764706, 0.48235294, 0.5764706, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.05882353, 0.29803923, 0.36078432, 0.16)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_insp_pressed"]
+bg_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8ulb"]
-bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6kwhu"]
-bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nn1uv"]
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_size = 1
-shadow_offset = Vector2(1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x474m"]
-bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tjp5"]
-bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvu76"]
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_size = 1
-shadow_offset = Vector2(1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40wx4"]
-bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qu3rw"]
-bg_color = Color(0.69799274, 0.6979928, 0.6979926, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvbw7"]
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_size = 1
-shadow_offset = Vector2(1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlc65"]
 bg_color = Color(1, 0.9843137, 0.92156863, 1)
@@ -181,27 +98,15 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-shadow_color = Color(0.96862745, 0.57254905, 0.3529412, 0.65882355)
+shadow_color = Color(0.96862745, 0.57254905, 0.3529412, 0.35)
 shadow_size = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vyl5x"]
-bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+shadow_offset = Vector2(0, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwjkr"]
-bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
+bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2f36f"]
-bg_color = Color(0.6459461, 0.7507422, 0.80474156, 1)
+bg_color = Color(0.81960785, 0.8980392, 0.9411765, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -212,121 +117,134 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-shadow_color = Color(0.09244161, 0.41179004, 0.495305, 0.4)
+shadow_color = Color(0.05882353, 0.29803923, 0.36078432, 0.18)
 shadow_size = 5
+shadow_offset = Vector2(0, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_laa6f"]
 bg_color = Color(0.93333334, 0.9490196, 0.9607843, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpt83"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denunciar_normal"]
 bg_color = Color(0.7764706, 0.15686275, 0.15686275, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
-border_blend = true
+border_color = Color(0.54901963, 0.09411765, 0.09411765, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0.49803922, 0.11372549, 0.11372549, 0.32)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fa1wp"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denunciar_hover"]
+bg_color = Color(0.8627451, 0.14901961, 0.14901961, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
-border_blend = true
+border_color = Color(0.99607843, 0.7921569, 0.7921569, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0.7764706, 0.15686275, 0.15686275, 0.45)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ifyc3"]
-bg_color = Color(0.5287344, 0.08504983, 0.08985216, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denunciar_pressed"]
+bg_color = Color(0.54901963, 0.09411765, 0.09411765, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-border_blend = true
+border_color = Color(0.39215687, 0.06666667, 0.06666667, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwak1"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_analise_normal"]
 bg_color = Color(0.8509804, 0.46666667, 0.023529412, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
-border_blend = true
+border_color = Color(0.64705884, 0.34117648, 0.015686275, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0.5882353, 0.30980393, 0.015686275, 0.32)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dl5up"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_analise_hover"]
+bg_color = Color(0.9411765, 0.53333336, 0.039215688, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
-border_blend = true
+border_color = Color(0.99607843, 0.9019608, 0.5411765, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0.8509804, 0.46666667, 0.023529412, 0.45)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4njm1"]
-bg_color = Color(0.58638287, 0.31663924, 0.0072792945, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_analise_pressed"]
+bg_color = Color(0.64705884, 0.34117648, 0.015686275, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-border_blend = true
+border_color = Color(0.47058824, 0.24313726, 0.011764706, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lygr3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liberar_normal"]
 bg_color = Color(0.18039216, 0.49019608, 0.19607843, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
-border_blend = true
+border_color = Color(0.11764706, 0.33333334, 0.13333334, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0.105882354, 0.3019608, 0.12156863, 0.32)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1yqyi"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liberar_hover"]
+bg_color = Color(0.21960784, 0.5764706, 0.23529412, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
-border_blend = true
+border_color = Color(0.78431374, 0.9019608, 0.7882353, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0.18039216, 0.49019608, 0.19607843, 0.45)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjhyi"]
-bg_color = Color(0.11342632, 0.3288436, 0.12436273, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liberar_pressed"]
+bg_color = Color(0.11764706, 0.33333334, 0.13333334, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-border_blend = true
+border_color = Color(0.08235294, 0.23529412, 0.09411765, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -463,7 +381,7 @@ theme_override_constants/separation = 10
 [node name="ColunaCentral" type="PanelContainer" parent="MarginContainer/LayoutPrincipal/CorpoColunas" unique_id=1601149752]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_qs1r1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvppi")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral" unique_id=1308387893]
 layout_mode = 2
@@ -485,13 +403,18 @@ theme_override_colors/font_color = Color(0.1111969, 0.11119684, 0.11119681, 1)
 text = "Remetente: "
 
 [node name="BtnRemetente" type="Button" parent="MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1267196395]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_p8ulb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_6kwhu")
-theme_override_styles/hover = SubResource("StyleBoxFlat_nn1uv")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_insp_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_insp_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_insp_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "  suporte@aurora-l0gistica.co"
 alignment = 0
 text_overrun_behavior = 3
@@ -520,22 +443,32 @@ bbcode_enabled = true
 text = "Prezado colaborador, detectamos acesso suspeito..."
 
 [node name="BtnLink" type="Button" parent="MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer" unique_id=215553325]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_x474m")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_0tjp5")
-theme_override_styles/hover = SubResource("StyleBoxFlat_rvu76")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_insp_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_insp_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_insp_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "  https://bit.ly"
 alignment = 0
 
 [node name="BtnAnexo" type="Button" parent="MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer" unique_id=1587521981]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.19219694, 0.192197, 0.19219688, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_40wx4")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_qu3rw")
-theme_override_styles/hover = SubResource("StyleBoxFlat_xvbw7")
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_colors/font_focus_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_colors/font_hover_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_insp_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_insp_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_insp_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "  Anexo: nenhum"
 alignment = 0
 
@@ -578,7 +511,7 @@ text = "Sinais encontrados: 0 de 3"
 [node name="ColunaDireita" type="PanelContainer" parent="MarginContainer/LayoutPrincipal/CorpoColunas" unique_id=678598650]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_vyl5x")
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvppi")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/LayoutPrincipal/CorpoColunas/ColunaDireita" unique_id=2034776120]
 layout_mode = 2
@@ -652,6 +585,7 @@ horizontal_alignment = 1
 
 [node name="FalaMentora" type="Label" parent="MarginContainer/LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora" unique_id=208626213]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
 text = "Confira o domínio do remetente com a lupa antes de decidir."
 autowrap_mode = 2
 
@@ -679,31 +613,49 @@ alignment = 1
 [node name="BtnDenunciar" type="Button" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao" unique_id=277774976]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_ifyc3")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_cpt83")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_fa1wp")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ifyc3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_denunciar_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_denunciar_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_denunciar_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "DENUNCIAR"
 
 [node name="BtnAnalise" type="Button" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao" unique_id=1096985402]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.98, 0.94, 0.88, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_ifyc3")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_bwak1")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_dl5up")
-theme_override_styles/hover = SubResource("StyleBoxFlat_4njm1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_analise_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_analise_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_analise_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "ENVIAR PARA ANÁLISE"
 
 [node name="BtnLiberar" type="Button" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao" unique_id=1881527466]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.96, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_ifyc3")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_lygr3")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_1yqyi")
-theme_override_styles/hover = SubResource("StyleBoxFlat_jjhyi")
+theme_override_styles/normal = SubResource("StyleBoxFlat_liberar_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_liberar_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_liberar_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "LIBERAR"
 
 [node name="LabelPontos" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer" unique_id=1701634157]

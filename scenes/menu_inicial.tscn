@@ -21,23 +21,30 @@ corner_radius_bottom_left = 10
 [sub_resource type="FontVariation" id="FontVariation_bacps"]
 base_font = ExtResource("3_eg8ak")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t642l"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prim_normal"]
 bg_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40mju"]
-bg_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
-border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prim_hover"]
+bg_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0oyk"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prim_pressed"]
+bg_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sec_normal"]
 bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
 border_width_left = 3
 border_width_top = 3
@@ -49,37 +56,25 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1lqws"]
-bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sec_hover"]
+bg_color = Color(0.9019608, 0.9372549, 0.9490196, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+border_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eg8ak"]
-bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sec_pressed"]
+bg_color = Color(0.83137256, 0.89411765, 0.9137255, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nn1uv"]
-bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+border_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -165,49 +160,65 @@ theme_override_constants/separation = 12
 [node name="BtnJogar" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=2089784624]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.88, 0.94, 0.96, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_eg8ak")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_t642l")
-theme_override_styles/hover = SubResource("StyleBoxFlat_40mju")
+theme_override_styles/normal = SubResource("StyleBoxFlat_prim_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_prim_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_prim_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "JOGAR"
 
 [node name="BtnComoJogar" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=1884594339]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
 theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+theme_override_colors/font_pressed_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
+theme_override_colors/font_hover_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
 theme_override_fonts/font = ExtResource("3_eg8ak")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_1lqws")
+theme_override_styles/normal = SubResource("StyleBoxFlat_sec_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "COMO JOGAR"
 
 [node name="BtnAcessibilidade" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=1112024887]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
 theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+theme_override_colors/font_pressed_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
+theme_override_colors/font_hover_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
 theme_override_fonts/font = ExtResource("3_eg8ak")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_eg8ak")
+theme_override_styles/normal = SubResource("StyleBoxFlat_sec_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "ACESSIBILIDADE"
 
 [node name="BtnSair" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=253286665]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
 theme_override_colors/font_focus_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-theme_override_colors/font_pressed_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-theme_override_colors/font_hover_color = Color(0.11856275, 0.48181516, 0.5771606, 1)
+theme_override_colors/font_pressed_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
+theme_override_colors/font_hover_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
 theme_override_fonts/font = ExtResource("3_eg8ak")
 theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_j0oyk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_nn1uv")
+theme_override_styles/normal = SubResource("StyleBoxFlat_sec_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "SAIR"
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1236270427]
@@ -231,6 +242,11 @@ theme_override_constants/separation = 16
 [node name="BtnGithub" type="Button" parent="MarginContainer2/HBoxContainer" unique_id=308317159]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/icon_normal_color = Color(0.44313726, 0.5019608, 0.5882353, 1)
+theme_override_colors/icon_pressed_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
+theme_override_colors/icon_hover_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 icon = ExtResource("4_nn1uv")
 flat = true
 expand_icon = true
@@ -276,4 +292,15 @@ autowrap_mode = 2
 [node name="BtnFecharComoJogar" type="Button" parent="PainelComoJogar/Margem/Conteudo" unique_id=324249305]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.88, 0.94, 0.96, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_eg8ak")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_prim_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_prim_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_prim_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "ENTENDI"

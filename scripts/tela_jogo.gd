@@ -65,6 +65,7 @@ var expediente_ativo: bool = true
 var tutorial_ativo: bool = false
 var passo_tutorial: int = 0
 
+var overlay_justificativa: ColorRect
 var popup_justificativa: PanelContainer
 var lista_opcoes_justificativa: VBoxContainer
 var decisao_pendente: String = ""
@@ -226,7 +227,6 @@ func _criar_botao_fila(indice: int, item: Dictionary) -> void:
 	btn.text = "#%d · %s" % [indice + 1, item["assunto"]]
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	btn.custom_minimum_size = Vector2(0, 44)
 	btn.toggle_mode = true
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.custom_minimum_size = Vector2(0, 60)
@@ -444,38 +444,73 @@ func _tomar_decisao(escolha: String) -> void:
 	_avancar_proximo_email()
 
 func _configurar_popup_justificativa() -> void:
+	overlay_justificativa = ColorRect.new()
+	overlay_justificativa.name = "OverlayJustificativa"
+	overlay_justificativa.color = Color(0.04, 0.12, 0.16, 0.65)
+	overlay_justificativa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay_justificativa.visible = false
+	add_child(overlay_justificativa)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay_justificativa.add_child(center)
+
 	var painel := PanelContainer.new()
 	painel.name = "PainelJustificativa"
-	painel.visible = false
-	painel.custom_minimum_size = Vector2(560, 280)
-	painel.position = Vector2(360, 220)
+	painel.custom_minimum_size = Vector2(620, 0)
+
+	var estilo_painel := StyleBoxFlat.new()
+	estilo_painel.bg_color = Color("#f8fafc")
+	estilo_painel.set_border_width_all(3)
+	estilo_painel.border_color = Color("#0f4c5c")
+	estilo_painel.set_corner_radius_all(14)
+	estilo_painel.shadow_color = Color(0.0, 0.0, 0.0, 0.35)
+	estilo_painel.shadow_size = 16
+	estilo_painel.shadow_offset = Vector2(0, 6)
+	painel.add_theme_stylebox_override("panel", estilo_painel)
+	center.add_child(painel)
 
 	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 20)
-	margin.add_theme_constant_override("margin_right", 20)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
+	margin.add_theme_constant_override("margin_left", 28)
+	margin.add_theme_constant_override("margin_right", 28)
+	margin.add_theme_constant_override("margin_top", 24)
+	margin.add_theme_constant_override("margin_bottom", 24)
 	painel.add_child(margin)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 12)
+	vbox.add_theme_constant_override("separation", 14)
 	margin.add_child(vbox)
 
+	var tag := Label.new()
+	tag.text = "ANÁLISE DE CRITÉRIO"
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.add_theme_color_override("font_color", Color("#e36414"))
+	tag.add_theme_font_size_override("font_size", 13)
+	vbox.add_child(tag)
+
 	var titulo := Label.new()
-	titulo.text = "CASO AMBÍGUO — JUSTIFIQUE SUA DECISÃO"
+	titulo.text = "JUSTIFIQUE SUA DECISÃO"
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_color_override("font_color", Color("#0f4c5c"))
+	titulo.add_theme_font_size_override("font_size", 22)
+	titulo.add_theme_font_override("font", preload("res://assets/fonts/OpenSans-Bold.ttf"))
 	vbox.add_child(titulo)
 
 	var subtitulo := Label.new()
-	subtitulo.text = "Mais de uma interpretação é defensável aqui. Escolha o motivo que melhor embasa sua decisão:"
+	subtitulo.text = "Mais de uma interpretação é defensável aqui. Escolha o argumento que melhor embasa sua escolha:"
+	subtitulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	subtitulo.add_theme_color_override("font_color", Color("#475569"))
+	subtitulo.add_theme_font_size_override("font_size", 15)
 	vbox.add_child(subtitulo)
 
+	var sep := HSeparator.new()
+	vbox.add_child(sep)
+
 	lista_opcoes_justificativa = VBoxContainer.new()
-	lista_opcoes_justificativa.add_theme_constant_override("separation", 8)
+	lista_opcoes_justificativa.add_theme_constant_override("separation", 10)
 	vbox.add_child(lista_opcoes_justificativa)
 
-	add_child(painel)
 	popup_justificativa = painel
 
 
@@ -486,7 +521,26 @@ func _abrir_justificativa(escolha: String) -> void:
 	btn_denunciar.disabled = true
 
 	for filho in lista_opcoes_justificativa.get_children():
+		lista_opcoes_justificativa.remove_child(filho)
 		filho.queue_free()
+
+	var estilo_normal := StyleBoxFlat.new()
+	estilo_normal.bg_color = Color("#ffffff")
+	estilo_normal.set_border_width_all(2)
+	estilo_normal.border_color = Color("#cbd5e1")
+	estilo_normal.set_corner_radius_all(10)
+	estilo_normal.content_margin_left = 16
+	estilo_normal.content_margin_right = 16
+	estilo_normal.content_margin_top = 12
+	estilo_normal.content_margin_bottom = 12
+
+	var estilo_hover := estilo_normal.duplicate()
+	estilo_hover.bg_color = Color("#e0f2fe")
+	estilo_hover.border_color = Color("#0f4c5c")
+	estilo_hover.border_width_left = 5
+
+	var estilo_pressed := estilo_hover.duplicate()
+	estilo_pressed.bg_color = Color("#bae6fd")
 
 	var lista_justificativas: Array = email_atual.get("justificativas", [])
 	var idx_correto: int = int(email_atual.get("justificativa_correta_idx", 0))
@@ -495,9 +549,22 @@ func _abrir_justificativa(escolha: String) -> void:
 		var btn := Button.new()
 		btn.text = lista_justificativas[i]
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		btn.custom_minimum_size = Vector2(0, 44)
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.custom_minimum_size = Vector2(0, 52)
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+		btn.add_theme_stylebox_override("normal", estilo_normal)
+		btn.add_theme_stylebox_override("hover", estilo_hover)
+		btn.add_theme_stylebox_override("pressed", estilo_pressed)
+
+		btn.add_theme_color_override("font_color", Color("#1e293b"))
+		btn.add_theme_color_override("font_hover_color", Color("#0f4c5c"))
+		btn.add_theme_color_override("font_pressed_color", Color("#0f4c5c"))
+		btn.add_theme_font_size_override("font_size", 15)
+
 		btn.pressed.connect(func():
-			popup_justificativa.visible = false
+			overlay_justificativa.visible = false
 			btn_liberar.disabled = false
 			btn_analise.disabled = false
 			btn_denunciar.disabled = false
@@ -507,7 +574,14 @@ func _abrir_justificativa(escolha: String) -> void:
 		)
 		lista_opcoes_justificativa.add_child(btn)
 
-	popup_justificativa.visible = true
+	overlay_justificativa.visible = true
+	overlay_justificativa.modulate.a = 0.0
+	popup_justificativa.pivot_offset = popup_justificativa.size / 2.0
+	popup_justificativa.scale = Vector2(0.94, 0.94)
+
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(overlay_justificativa, "modulate:a", 1.0, 0.2)
+	tween.tween_property(popup_justificativa, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _inserir_email_reforco(tipo: String) -> bool:
 	for item in banco_reforco:
