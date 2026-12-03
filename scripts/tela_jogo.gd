@@ -7,7 +7,7 @@ extends Control
 @onready var lista_emails: VBoxContainer = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaEsquerda/MarginContainer/VBoxContainer/ScrollFila/ListaEmails
 
 @onready var btn_remetente: Button = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/HBoxContainer/BtnRemetente
-@onready var label_assunto: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/LabelAssunto
+@onready var label_assunto: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/HBoxContainer2/LabelAssunto
 @onready var texto_corpo: RichTextLabel = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/TextoCorpo
 @onready var btn_link: Button = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/BtnLink
 @onready var btn_anexo: Button = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/BtnAnexo
@@ -69,6 +69,8 @@ var popup_justificativa: PanelContainer
 var lista_opcoes_justificativa: VBoxContainer
 var decisao_pendente: String = ""
 
+var tween_mentora: Tween
+
 const REGRAS_POR_DIA: Dictionary = {
 	1: "1. Ninguém pede senha por e-mail.\n2. Confira cada letra do domínio após o '@'.\n3. Desconfie de links encurtados e anexos .exe.",
 	2: "1. Regras do Dia 1 continuam valendo.\n2. NOVO: Alterações de conta bancária ou PIX urgente exigem ANÁLISE por outro canal.\n3. Órgãos públicos usam apenas .gov.br.",
@@ -104,7 +106,43 @@ func _ready() -> void:
 			barra_seguranca.value = seguranca
 			barra_produtividade.value = produtividade
 			label_pontos.text = "Pontos: %d" % pontos
+			
 	_iniciar_dia(dia_inicial)
+	
+	_animar_entrada_interface.call_deferred()
+
+func _animar_entrada_interface() -> void:
+	var barra_sup := $MarginContainer/LayoutPrincipal/BarraSuperior
+	var col_esq := $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaEsquerda
+	var col_cen := $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral
+	var col_dir := $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaDireita
+	var barra_inf := $MarginContainer/LayoutPrincipal/BarraInferior
+
+	var blocos := [barra_sup, col_esq, col_cen, col_dir, barra_inf]
+	
+	for i in range(blocos.size()):
+		var bloco: Control = blocos[i]
+		var pos_original := bloco.position
+		bloco.modulate.a = 0.0
+		bloco.position.y += -20.0 if i == 0 else 25.0
+
+		var tween := create_tween().set_parallel(true)
+		var atraso := i * 0.07 
+		
+		tween.tween_property(bloco, "modulate:a", 1.0, 0.35).set_delay(atraso).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(bloco, "position:y", pos_original.y, 0.4).set_delay(atraso).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func _atualizar_fala_mentora(nova_mensagem: String) -> void:
+	fala_mentora.text = nova_mensagem
+	
+	if tween_mentora and tween_mentora.is_valid():
+		tween_mentora.kill()
+	
+	fala_mentora.visible_ratio = 0.0
+	var duracao := clampf(nova_mensagem.length() * 0.012, 0.3, 0.9)
+	
+	tween_mentora = create_tween()
+	tween_mentora.tween_property(fala_mentora, "visible_ratio", 1.0, duracao)
 
 func _process(delta: float) -> void:
 	if not expediente_ativo:
@@ -144,7 +182,7 @@ func _iniciar_dia(numero_dia: int) -> void:
 	titulo_manual.text = "MANUAL DO DIA %d" % dia_atual
 	texto_manual.text = REGRAS_POR_DIA.get(dia_atual, "")
 
-	fala_mentora.text = "Bem-vindo ao Dia %d! Confira as novas regras no Manual antes de começar." % dia_atual
+	_atualizar_fala_mentora("Bem-vindo ao Dia %d! Confira as novas regras no Manual antes de começar." % dia_atual)
 
 	_carregar_banco_emails("dia_%d" % dia_atual)
 
@@ -177,6 +215,7 @@ func _carregar_banco_emails(chave_dia: String) -> void:
 
 func _montar_fila_lateral() -> void:
 	for filho in lista_emails.get_children():
+		lista_emails.remove_child(filho)
 		filho.queue_free()
 
 	for i in range(emails_do_dia.size()):
@@ -184,19 +223,53 @@ func _montar_fila_lateral() -> void:
 
 func _criar_botao_fila(indice: int, item: Dictionary) -> void:
 	var btn := Button.new()
-
 	btn.text = "#%d · %s" % [indice + 1, item["assunto"]]
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	btn.custom_minimum_size = Vector2(0, 40)
+	btn.custom_minimum_size = Vector2(0, 44)
+	btn.toggle_mode = true
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.custom_minimum_size = Vector2(0, 60)
+	btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
+	var estilo_normal := StyleBoxFlat.new()
+	estilo_normal.bg_color = Color("#f4f6f8")
+	estilo_normal.set_border_width_all(2)
+	estilo_normal.border_color = Color("#0f4c5c")
+	estilo_normal.set_corner_radius_all(10)
+	estilo_normal.content_margin_left = 12
+	estilo_normal.content_margin_right = 12
+
+	var estilo_hover := estilo_normal.duplicate()
+	estilo_hover.bg_color = Color("#e2e8f0")
+	estilo_hover.border_color = Color("#1e7b93")
+
+	var estilo_ativo := estilo_normal.duplicate()
+	estilo_ativo.bg_color = Color("#fffbeb")
+	estilo_ativo.border_width_left = 6
+	estilo_ativo.border_color = Color("#e36414")
+
+	btn.add_theme_stylebox_override("normal", estilo_normal)
+	btn.add_theme_stylebox_override("hover", estilo_hover)
+	btn.add_theme_stylebox_override("pressed", estilo_ativo)
+	btn.add_theme_stylebox_override("hover_pressed", estilo_ativo)
+
+	btn.add_theme_color_override("font_color", Color("#0f172a"))
+	btn.add_theme_color_override("font_hover_color", Color("#0f4c5c"))
+	btn.add_theme_color_override("font_pressed_color", Color("0f172aff"))
+	btn.add_theme_color_override("font_hover_pressed_color", Color("#e36414"))
+	btn.add_theme_color_override("font_disabled_color", Color("#ffffff"))
 
 	btn.pressed.connect(func(): _selecionar_email(indice))
-
 	lista_emails.add_child(btn)
 
 func _selecionar_email(indice: int) -> void:
 	indice_atual = indice
 	email_atual = emails_do_dia[indice]
+	
+	for i in range(lista_emails.get_child_count()):
+		var btn := lista_emails.get_child(i) as Button
+		btn.set_pressed_no_signal(i == indice)
 
 	inspecionados = {
 		"remetente": false,
@@ -215,7 +288,7 @@ func _selecionar_email(indice: int) -> void:
 	)
 
 	btn_remetente.text = " " + email_atual["remetente"]
-	label_assunto.text = "Assunto: " + email_atual["assunto"]
+	label_assunto.text = email_atual["assunto"]
 	texto_corpo.text = email_atual["corpo"]
 	btn_link.text = " Link: " + email_atual["link"]
 	btn_anexo.text = " Anexo: " + email_atual["anexo"]
@@ -224,7 +297,7 @@ func _selecionar_email(indice: int) -> void:
 	contador_sinais.text = "Sinais encontrados: 0"
 
 	if tutorial_ativo and dia_atual == 1 and indice == 0 and passo_tutorial == 1:
-		fala_mentora.text = "[TUTORIAL 1/3] Bem-vindo! Primeiro, clique nos elementos do e-mail para inspecionar o destino real."
+		_atualizar_fala_mentora("[TUTORIAL 1/3] Bem-vindo! Primeiro, clique nos elementos do e-mail para inspecionar o destino real.")
 		btn_liberar.disabled = true
 		btn_analise.disabled = true
 		btn_denunciar.disabled = true
@@ -235,11 +308,11 @@ func _selecionar_email(indice: int) -> void:
 
 		var tipo_atual: String = email_atual.get("tipo", "geral")
 		if erros_por_tipo.get(tipo_atual, 0) >= 2 and DICAS_POR_TIPO.has(tipo_atual):
-			fala_mentora.text = "Dica direcionada: " + DICAS_POR_TIPO[tipo_atual]
+			_atualizar_fala_mentora("Dica direcionada: " + DICAS_POR_TIPO[tipo_atual])
 		elif acertos_seguidos >= 3:
-			fala_mentora.text = "Sequência de %d acertos! Bônus de especialista ativo (+25 pts por precisão)." % acertos_seguidos
+			_atualizar_fala_mentora("Sequência de %d acertos! Bônus de especialista ativo (+25 pts por precisão)." % acertos_seguidos)
 		else:
-			fala_mentora.text = "Analise com calma o remetente, o link e os anexos antes de decidir."
+			_atualizar_fala_mentora("Analise com calma o remetente, o link e os anexos antes de decidir.")
 
 func _inspecionar(campo: String) -> void:
 	resultado_lupa.text = email_atual["lupa_" + campo]
@@ -261,7 +334,7 @@ func _inspecionar(campo: String) -> void:
 	if tutorial_ativo and dia_atual == 1 and indice_atual == 0 and passo_tutorial == 1:
 		if campo == "link" or campo == "remetente":
 			passo_tutorial = 2
-			fala_mentora.text = "[TUTORIAL 2/3] Boa! A Inspeção detectou link encurtado e domínio falso. Leia as regras no Manual ao lado e clique em DENUNCIAR."
+			_atualizar_fala_mentora("[TUTORIAL 2/3] Boa! A Inspeção detectou link encurtado e domínio falso. Leia as regras no Manual ao lado e clique em DENUNCIAR.")
 			btn_denunciar.disabled = false
 
 func _tomar_decisao(escolha: String) -> void:
@@ -302,7 +375,7 @@ func _tomar_decisao(escolha: String) -> void:
 
 		seguranca = clampi(seguranca + 5, 0, 100)
 		produtividade = clampi(produtividade + (2 if escolha == "ANALISE" else 5), 0, 100)
-		fala_mentora.text = "Boa! " + email_atual["explicacao"] + feedback_adaptativo
+		_atualizar_fala_mentora("Boa! " + email_atual["explicacao"] + feedback_adaptativo)
 	else:
 		acertos_seguidos = 0
 		dicas_reduzidas = false
@@ -321,15 +394,22 @@ func _tomar_decisao(escolha: String) -> void:
 			seguranca = clampi(seguranca - 20, 0, 100)
 		else:
 			produtividade = clampi(produtividade - 15, 0, 100)
-		fala_mentora.text = "Atenção! O ideal era %s. %s%s" % [correta, email_atual["explicacao"], feedback_adaptativo]
+		_atualizar_fala_mentora("Atenção! O ideal era %s. %s%s" % [correta, email_atual["explicacao"], feedback_adaptativo])
 
 	barra_seguranca.value = seguranca
 	barra_produtividade.value = produtividade
 	label_pontos.text = "Pontos: %d" % pontos
 
 	var btn_lateral := lista_emails.get_child(indice_atual) as Button
-	btn_lateral.text = ("✅ " if acertou else "❌ ") + btn_lateral.text
+	btn_lateral.set_pressed_no_signal(false)
 	btn_lateral.disabled = true
+	
+	var estilo_resp := StyleBoxFlat.new()
+	estilo_resp.bg_color = Color("#1a6536ae") if acertou else Color("#a01e3582")
+	estilo_resp.set_corner_radius_all(10)
+	estilo_resp.content_margin_left = 12
+	estilo_resp.content_margin_right = 12
+	btn_lateral.add_theme_stylebox_override("disabled", estilo_resp)
 
 	var sinais_perdidos: Array[String] = []
 	if email_atual.get("sinal_remetente", false) and not inspecionados["remetente"]:
@@ -455,11 +535,11 @@ func _finalizar_dia(motivo: String) -> void:
 	expediente_ativo = false
 
 	if motivo == "incidente_critico":
-		fala_mentora.text = "ALERTA CRÍTICO! Os indicadores da Aurora Logística chegaram a zero. Gerando relatório do turno..."
+		_atualizar_fala_mentora("ALERTA CRÍTICO! Os indicadores da Aurora Logística chegaram a zero. Gerando relatório do turno...")
 	elif motivo == "tempo_esgotado":
-		fala_mentora.text = "O tempo do expediente acabou! Gerando relatório do turno..."
+		_atualizar_fala_mentora("O tempo do expediente acabou! Gerando relatório do turno...")
 	else:
-		fala_mentora.text += "\n\nFim do Dia %d! Abrindo relatório de desempenho do turno..." % dia_atual
+		_atualizar_fala_mentora(fala_mentora.text + "\n\nFim do Dia %d! Abrindo relatório de desempenho do turno..." % dia_atual)
 
 	_ir_para_relatorio(motivo)
 

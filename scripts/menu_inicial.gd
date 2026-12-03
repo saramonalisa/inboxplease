@@ -4,6 +4,7 @@ extends Control
 @onready var btn_como_jogar: Button = $Centro/ColunaPrincipal/BotoesContainer/BtnComoJogar
 @onready var btn_acessibilidade: Button = $Centro/ColunaPrincipal/BotoesContainer/BtnAcessibilidade
 @onready var btn_sair: Button = $Centro/ColunaPrincipal/BotoesContainer/BtnSair
+@onready var btn_github: Button = $MarginContainer2/HBoxContainer/BtnGithub
 
 @onready var painel_como_jogar: PanelContainer = $PainelComoJogar
 @onready var btn_fechar_como_jogar: Button = $PainelComoJogar/Margem/Conteudo/BtnFecharComoJogar
@@ -16,9 +17,9 @@ func _ready() -> void:
 	btn_acessibilidade.pressed.connect(_on_acessibilidade_pressed)
 	btn_sair.pressed.connect(_on_sair_pressed)
 	btn_fechar_como_jogar.pressed.connect(_on_fechar_como_jogar_pressed)
-	#btn_github.pressed.connect(func():
-	#	OS.shell_open("https://github.com/saramonalisa/inboxplease/")
-	#)
+	btn_github.pressed.connect(func():
+		OS.shell_open("https://github.com/saramonalisa/inboxplease/")
+	)
 	
 	btn_jogar.grab_focus()
 

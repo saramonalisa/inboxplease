@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d3xhri5bvptx8" path="res://scripts/menu_inicial.gd" id="1_40mju"]
 [ext_resource type="Texture2D" uid="uid://uekp1jc41vkm" path="res://icon.svg" id="2_1lqws"]
 [ext_resource type="FontFile" uid="uid://bomaetds447hx" path="res://assets/fonts/OpenSans-Bold.ttf" id="3_eg8ak"]
+[ext_resource type="Texture2D" uid="uid://b0jihe6g535hn" path="res://assets/icons/github-svgrepo-com.svg" id="4_nn1uv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpt83"]
 bg_color = Color(0.8745098, 0.8980392, 0.92156863, 1)
@@ -217,16 +218,28 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -376.0
-offset_top = -26.0
+offset_top = -30.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/margin_right = 25
+theme_override_constants/margin_right = 40
 
-[node name="Rodape" type="Label" parent="MarginContainer2" unique_id=21679468]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=825924622]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 16
+
+[node name="BtnGithub" type="Button" parent="MarginContainer2/HBoxContainer" unique_id=308317159]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+icon = ExtResource("4_nn1uv")
+flat = true
+expand_icon = true
+
+[node name="Rodape" type="Label" parent="MarginContainer2/HBoxContainer" unique_id=21679468]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.44313726, 0.5019608, 0.5882353, 1)
 theme_override_font_sizes/font_size = 16
-text = "v0.1 protótipo · UFRN · IMD0803"
+text = "v1.0 · UFRN · IMD0803"
 horizontal_alignment = 2
 
 [node name="PainelComoJogar" type="PanelContainer" parent="." unique_id=623241375]
