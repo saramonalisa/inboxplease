@@ -12,6 +12,7 @@ extends Control
 @onready var btn_link: Button = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/BtnLink
 @onready var btn_anexo: Button = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/BtnAnexo
 
+@onready var vbox_lupa: VBoxContainer = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa
 @onready var resultado_lupa: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa/ResultadoLupa
 @onready var contador_sinais: Label = $MarginContainer/LayoutPrincipal/CorpoColunas/ColunaCentral/MarginContainer/VBoxContainer/CaixaLupa/MarginContainer/VBoxLupa/ContadorSinais
 
@@ -38,6 +39,17 @@ var inspecionados: Dictionary = {
 	"anexo": false
 }
 
+var classificacao_jogador: Dictionary = {
+	"remetente": "",
+	"link": "",
+	"anexo": ""
+}
+var campo_em_inspecao: String = ""
+
+var box_classificacao_lupa: HBoxContainer
+var btn_marcar_suspeito: Button
+var btn_marcar_seguro: Button
+
 var sinais_encontrados: int = 0
 var total_sinais: int = 0
 
@@ -61,6 +73,7 @@ const TOTAL_DIAS: int = 3
 
 var tempo_restante: float = 180.0
 var expediente_ativo: bool = true
+var aguardando_transicao: bool = false
 
 var tutorial_ativo: bool = false
 var passo_tutorial: int = 0
@@ -93,7 +106,9 @@ func _ready() -> void:
 	btn_analise.pressed.connect(func(): _tomar_decisao("ANALISE"))
 	btn_denunciar.pressed.connect(func(): _tomar_decisao("DENUNCIAR"))
 
+	_configurar_botoes_classificacao_lupa()
 	_configurar_popup_justificativa()
+
 	var dia_inicial: int = 1
 	if has_node("/root/Global"):
 		var g := get_node("/root/Global")
@@ -114,8 +129,203 @@ func _ready() -> void:
 		get_node("/root/Global").aplicar_alto_contraste_na_cena()
 		
 	_animar_entrada_interface.call_deferred()
-	
-	
+
+func _configurar_botoes_classificacao_lupa() -> void:
+	box_classificacao_lupa = HBoxContainer.new()
+	box_classificacao_lupa.name = "BoxClassificacaoLupa"
+	box_classificacao_lupa.add_theme_constant_override("separation", 10)
+	box_classificacao_lupa.visible = false
+
+	btn_marcar_suspeito = Button.new()
+	btn_marcar_suspeito.name = "BtnMarcarSuspeito"
+	btn_marcar_suspeito.text = "Marcar como Suspeito"
+	btn_marcar_suspeito.toggle_mode = true
+	btn_marcar_suspeito.focus_mode = Control.FOCUS_NONE
+	btn_marcar_suspeito.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btn_marcar_suspeito.custom_minimum_size = Vector2(0, 34)
+	btn_marcar_suspeito.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var est_susp_norm := StyleBoxFlat.new()
+	est_susp_norm.bg_color = Color("#fff1f2")
+	est_susp_norm.set_border_width_all(2)
+	est_susp_norm.border_color = Color("#be123c")
+	est_susp_norm.set_corner_radius_all(6)
+
+	var est_susp_press := est_susp_norm.duplicate()
+	est_susp_press.bg_color = Color("#be123c")
+
+	btn_marcar_suspeito.add_theme_stylebox_override("normal", est_susp_norm)
+	btn_marcar_suspeito.add_theme_stylebox_override("hover", est_susp_norm)
+	btn_marcar_suspeito.add_theme_stylebox_override("pressed", est_susp_press)
+	btn_marcar_suspeito.add_theme_stylebox_override("hover_pressed", est_susp_press)
+	btn_marcar_suspeito.add_theme_color_override("font_color", Color("#be123c"))
+	btn_marcar_suspeito.add_theme_color_override("font_hover_color", Color("#9f1239"))
+	btn_marcar_suspeito.add_theme_color_override("font_pressed_color", Color("#ffffff"))
+	btn_marcar_suspeito.add_theme_color_override("font_hover_pressed_color", Color("#ffffff"))
+
+	btn_marcar_seguro = Button.new()
+	btn_marcar_seguro.name = "BtnMarcarSeguro"
+	btn_marcar_seguro.text = "Marcar como Seguro"
+	btn_marcar_seguro.toggle_mode = true
+	btn_marcar_seguro.focus_mode = Control.FOCUS_NONE
+	btn_marcar_seguro.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btn_marcar_seguro.custom_minimum_size = Vector2(0, 34)
+	btn_marcar_seguro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var est_seg_norm := StyleBoxFlat.new()
+	est_seg_norm.bg_color = Color("#f0fdf4")
+	est_seg_norm.set_border_width_all(2)
+	est_seg_norm.border_color = Color("#15803d")
+	est_seg_norm.set_corner_radius_all(6)
+
+	var est_seg_press := est_seg_norm.duplicate()
+	est_seg_press.bg_color = Color("#15803d")
+
+	btn_marcar_seguro.add_theme_stylebox_override("normal", est_seg_norm)
+	btn_marcar_seguro.add_theme_stylebox_override("hover", est_seg_norm)
+	btn_marcar_seguro.add_theme_stylebox_override("pressed", est_seg_press)
+	btn_marcar_seguro.add_theme_stylebox_override("hover_pressed", est_seg_press)
+	btn_marcar_seguro.add_theme_color_override("font_color", Color("#15803d"))
+	btn_marcar_seguro.add_theme_color_override("font_hover_color", Color("#166534"))
+	btn_marcar_seguro.add_theme_color_override("font_pressed_color", Color("#ffffff"))
+	btn_marcar_seguro.add_theme_color_override("font_hover_pressed_color", Color("#ffffff"))
+
+	btn_marcar_suspeito.pressed.connect(func(): _classificar_campo_atual("suspeito"))
+	btn_marcar_seguro.pressed.connect(func(): _classificar_campo_atual("seguro"))
+
+	box_classificacao_lupa.add_child(btn_marcar_suspeito)
+	box_classificacao_lupa.add_child(btn_marcar_seguro)
+
+	vbox_lupa.add_child(box_classificacao_lupa)
+	vbox_lupa.move_child(box_classificacao_lupa, contador_sinais.get_index())
+
+func _tem_link_valido() -> bool:
+	if email_atual.is_empty():
+		return false
+	var link_txt: String = str(email_atual.get("link", "")).strip_edges().to_lower()
+	return link_txt != "" and link_txt != "nenhum" and link_txt != "-" and link_txt != "sem link"
+
+func _tem_anexo_valido() -> bool:
+	if email_atual.is_empty():
+		return false
+	var anexo_txt: String = str(email_atual.get("anexo", "")).strip_edges().to_lower()
+	return anexo_txt != "" and anexo_txt != "nenhum" and anexo_txt != "-" and anexo_txt != "sem anexo"
+
+func _campo_eh_classificavel(campo: String) -> bool:
+	if campo == "link":
+		return _tem_link_valido()
+	if campo == "anexo":
+		return _tem_anexo_valido()
+	return campo == "remetente"
+
+func _obter_feedback_campo(campo: String) -> String:
+	var marcou: String = classificacao_jogador[campo]
+	if marcou == "":
+		return email_atual["lupa_" + campo]
+
+	var eh_suspeito: bool = bool(email_atual.get("sinal_" + campo, false))
+	var certo_str := "SUSPEITO" if eh_suspeito else "SEGURO"
+	var acertou_campo := (eh_suspeito and marcou == "suspeito") or (not eh_suspeito and marcou == "seguro")
+
+	if acertou_campo:
+		return "Correto! Este item é %s.\n%s" % [certo_str, email_atual["lupa_" + campo]]
+	else:
+		return "Errado! Você marcou como %s, mas o correto é: %s.\n%s" % [marcou.to_upper(), certo_str, email_atual["lupa_" + campo]]
+
+func _classificar_campo_atual(status: String) -> void:
+	if aguardando_transicao or campo_em_inspecao == "" or not _campo_eh_classificavel(campo_em_inspecao):
+		return
+
+	classificacao_jogador[campo_em_inspecao] = status
+	resultado_lupa.text = _obter_feedback_campo(campo_em_inspecao)
+
+	_atualizar_ui_classificacao()
+
+	if tutorial_ativo and dia_atual == 1 and indice_atual == 0 and passo_tutorial == 1:
+		if classificacao_jogador["link"] == "suspeito" or classificacao_jogador["remetente"] == "suspeito":
+			passo_tutorial = 2
+			_atualizar_fala_mentora("[TUTORIAL 2/3] Boa! Você avaliou o indício. Leia as regras no Manual ao lado e clique em DENUNCIAR.")
+			btn_denunciar.disabled = false
+
+func _atualizar_ui_classificacao() -> void:
+	if aguardando_transicao or campo_em_inspecao == "" or not _campo_eh_classificavel(campo_em_inspecao) or classificacao_jogador[campo_em_inspecao] != "":
+		box_classificacao_lupa.visible = false
+	else:
+		box_classificacao_lupa.visible = true
+		btn_marcar_suspeito.set_pressed_no_signal(false)
+		btn_marcar_seguro.set_pressed_no_signal(false)
+
+	var marcados_suspeitos := 0
+	for k in classificacao_jogador.keys():
+		if _campo_eh_classificavel(k) and classificacao_jogador[k] == "suspeito":
+			marcados_suspeitos += 1
+
+	sinais_encontrados = marcados_suspeitos
+	contador_sinais.text = "Sinais marcados como suspeitos: %d" % sinais_encontrados
+
+	_atualizar_textos_botoes_email()
+
+func _atualizar_textos_botoes_email() -> void:
+	if email_atual.is_empty():
+		return
+
+	var sufixo := func(campo: String) -> String:
+		if not _campo_eh_classificavel(campo):
+			return ""
+		var marcou: String = classificacao_jogador[campo]
+		if marcou == "":
+			return ""
+		var eh_suspeito: bool = bool(email_atual.get("sinal_" + campo, false))
+		var certo_str := "SUSPEITO" if eh_suspeito else "SEGURO"
+		return "  [%s]" % certo_str
+
+	btn_remetente.text = " " + email_atual["remetente"] + sufixo.call("remetente")
+	btn_link.text = " Link: " + email_atual["link"] + sufixo.call("link")
+	btn_anexo.text = " Anexo: " + email_atual["anexo"] + sufixo.call("anexo")
+
+func _exibir_gabarito_botoes_email() -> void:
+	if email_atual.is_empty():
+		return
+
+	var gabarito_campo := func(campo: String) -> String:
+		if not _campo_eh_classificavel(campo):
+			return ""
+		var eh_suspeito: bool = bool(email_atual.get("sinal_" + campo, false))
+		var certo_str := "SUSPEITO" if eh_suspeito else "SEGURO"
+		var marcou: String = classificacao_jogador[campo]
+		var acertou_campo := (eh_suspeito and marcou == "suspeito") or (not eh_suspeito and marcou == "seguro")
+
+		if acertou_campo:
+			return "  [%s]" % certo_str
+		elif marcou == "":
+			return "  [Não avaliado | Certo: %s]" % certo_str
+		else:
+			return "  [Você: %s | Certo: %s]" % [marcou.to_upper(), certo_str]
+
+	btn_remetente.text = " " + email_atual["remetente"] + gabarito_campo.call("remetente")
+	btn_link.text = " Link: " + email_atual["link"] + gabarito_campo.call("link")
+	btn_anexo.text = " Anexo: " + email_atual["anexo"] + gabarito_campo.call("anexo")
+
+func _gerar_feedback_erros_lupa() -> String:
+	var nomes_campos := {"remetente": "Remetente", "link": "Link", "anexo": "Anexo"}
+	var erros_lupa: Array[String] = []
+
+	for campo in ["remetente", "link", "anexo"]:
+		if not _campo_eh_classificavel(campo):
+			continue
+		var eh_suspeito: bool = bool(email_atual.get("sinal_" + campo, false))
+		var marcou: String = classificacao_jogador[campo]
+		var acertou_campo := (eh_suspeito and marcou == "suspeito") or (not eh_suspeito and marcou == "seguro")
+
+		if not acertou_campo:
+			var certo_str := "SUSPEITO" if eh_suspeito else "SEGURO"
+			var sua_marcacao := "não avaliou" if marcou == "" else ("marcou como " + marcou.to_upper())
+			erros_lupa.append("• %s: você %s (Certo: %s)." % [nomes_campos[campo], sua_marcacao, certo_str])
+
+	if erros_lupa.is_empty():
+		return ""
+
+	return ''
 
 func _animar_entrada_interface() -> void:
 	var barra_sup := $MarginContainer/LayoutPrincipal/BarraSuperior
@@ -151,7 +361,7 @@ func _atualizar_fala_mentora(nova_mensagem: String) -> void:
 	tween_mentora.tween_property(fala_mentora, "visible_ratio", 1.0, duracao)
 
 func _process(delta: float) -> void:
-	if not expediente_ativo:
+	if not expediente_ativo or aguardando_transicao:
 		return
 
 	if has_node("/root/Global") and get_node("/root/Global").modo_sem_tempo:
@@ -174,6 +384,7 @@ func _process(delta: float) -> void:
 func _iniciar_dia(numero_dia: int) -> void:
 	dia_atual = numero_dia
 	expediente_ativo = true
+	aguardando_transicao = false
 	tempo_restante = 180.0
 
 	reforcos_inseridos.clear()
@@ -188,7 +399,7 @@ func _iniciar_dia(numero_dia: int) -> void:
 	titulo_manual.text = "MANUAL DO DIA %d" % dia_atual
 	texto_manual.text = REGRAS_POR_DIA.get(dia_atual, "")
 
-	_atualizar_fala_mentora("Bem-vindo ao Dia %d! Confira as novas regras no Manual antes de começar." % dia_atual)
+	_atualizar_fala_mentora("Bem-vindo ao Dia %d! Confira as regras no Manual antes de começar." % dia_atual)
 
 	_carregar_banco_emails("dia_%d" % dia_atual)
 
@@ -226,6 +437,22 @@ func _montar_fila_lateral() -> void:
 
 	for i in range(emails_do_dia.size()):
 		_criar_botao_fila(i, emails_do_dia[i])
+
+	_atualizar_bloqueio_fila()
+
+func _atualizar_bloqueio_fila() -> void:
+	var bloqueado := (dia_atual == 1 and tutorial_ativo)
+	for i in range(lista_emails.get_child_count()):
+		var btn := lista_emails.get_child(i) as Button
+		if respondidos[i]:
+			btn.disabled = true
+			btn.tooltip_text = ""
+		elif bloqueado and i != 0:
+			btn.disabled = true
+			btn.tooltip_text = "Conclua o tutorial para alternar entre os casos."
+		else:
+			btn.disabled = false
+			btn.tooltip_text = ""
 
 func _criar_botao_fila(indice: int, item: Dictionary) -> void:
 	var btn := Button.new()
@@ -273,6 +500,11 @@ func _criar_botao_fila(indice: int, item: Dictionary) -> void:
 	lista_emails.add_child(btn)
 
 func _selecionar_email(indice: int) -> void:
+	if aguardando_transicao:
+		return
+	if dia_atual == 1 and tutorial_ativo and indice != 0:
+		return
+
 	indice_atual = indice
 	email_atual = emails_do_dia[indice]
 	
@@ -286,6 +518,14 @@ func _selecionar_email(indice: int) -> void:
 		"anexo": false
 	}
 
+	classificacao_jogador = {
+		"remetente": "",
+		"link": "",
+		"anexo": ""
+	}
+	campo_em_inspecao = ""
+	box_classificacao_lupa.visible = false
+
 	sinais_encontrados = 0
 
 	label_itens.text = "Itens: %d/%d" % [indice + 1, emails_do_dia.size()]
@@ -296,17 +536,15 @@ func _selecionar_email(indice: int) -> void:
 		+ int(email_atual["sinal_anexo"])
 	)
 
-	btn_remetente.text = " " + email_atual["remetente"]
 	label_assunto.text = email_atual["assunto"]
 	texto_corpo.text = email_atual["corpo"]
-	btn_link.text = " Link: " + email_atual["link"]
-	btn_anexo.text = " Anexo: " + email_atual["anexo"]
+	_atualizar_textos_botoes_email()
 
 	resultado_lupa.text = "Clique no remetente, link ou anexo para inspecionar."
-	contador_sinais.text = "Sinais encontrados: 0"
+	contador_sinais.text = "Sinais marcados como suspeitos: 0"
 
 	if tutorial_ativo and dia_atual == 1 and indice == 0 and passo_tutorial == 1:
-		_atualizar_fala_mentora("[TUTORIAL 1/3] Bem-vindo! Primeiro, clique nos elementos do e-mail para inspecionar o destino real.")
+		_atualizar_fala_mentora("[TUTORIAL 1/3] Bem-vindo! Clique nos elementos do e-mail para inspecionar e marque se são suspeitos.")
 		btn_liberar.disabled = true
 		btn_analise.disabled = true
 		btn_denunciar.disabled = true
@@ -324,7 +562,11 @@ func _selecionar_email(indice: int) -> void:
 			_atualizar_fala_mentora("Analise com calma o remetente, o link e os anexos antes de decidir.")
 
 func _inspecionar(campo: String) -> void:
-	resultado_lupa.text = email_atual["lupa_" + campo]
+	if aguardando_transicao:
+		return
+
+	campo_em_inspecao = campo
+	resultado_lupa.text = _obter_feedback_campo(campo)
 
 	if not inspecionados[campo]:
 		inspecionados[campo] = true
@@ -336,18 +578,26 @@ func _inspecionar(campo: String) -> void:
 			"tinha_sinal": email_atual["sinal_" + campo]
 		})
 
-		if email_atual["sinal_" + campo]:
-			sinais_encontrados += 1
-			contador_sinais.text = "Sinais encontrados: %d" % [sinais_encontrados]
+	_atualizar_ui_classificacao()
 
 	if tutorial_ativo and dia_atual == 1 and indice_atual == 0 and passo_tutorial == 1:
 		if campo == "link" or campo == "remetente":
-			passo_tutorial = 2
-			_atualizar_fala_mentora("[TUTORIAL 2/3] Boa! A Inspeção detectou link encurtado e domínio falso. Leia as regras no Manual ao lado e clique em DENUNCIAR.")
-			btn_denunciar.disabled = false
+			_atualizar_fala_mentora("[TUTORIAL 1/3] Agora clique em 'Marcar como Suspeito' abaixo da lupa para registrar o indício.")
+
+func _avaliar_classificacao_lupa() -> bool:
+	for campo in ["remetente", "link", "anexo"]:
+		if not _campo_eh_classificavel(campo):
+			continue
+		var eh_suspeito: bool = bool(email_atual.get("sinal_" + campo, false))
+		var marcou: String = classificacao_jogador[campo]
+		if eh_suspeito and marcou != "suspeito":
+			return false
+		if not eh_suspeito and marcou == "suspeito":
+			return false
+	return true
 
 func _tomar_decisao(escolha: String) -> void:
-	if not expediente_ativo or emails_do_dia.is_empty() or respondidos[indice_atual]:
+	if aguardando_transicao or not expediente_ativo or emails_do_dia.is_empty() or respondidos[indice_atual]:
 		return
 
 	var concluiu_tutorial := false
@@ -358,20 +608,26 @@ func _tomar_decisao(escolha: String) -> void:
 		btn_liberar.disabled = false
 		btn_analise.disabled = false
 		btn_denunciar.disabled = false
+		_atualizar_bloqueio_fila()
 
 	if email_atual.get("ambiguo", false) and decisao_pendente == "":
 		_abrir_justificativa(escolha)
 		return
 	decisao_pendente = ""
 
+	campo_em_inspecao = ""
+	box_classificacao_lupa.visible = false
+	_exibir_gabarito_botoes_email()
+
 	respondidos[indice_atual] = true
 	var correta: String = email_atual["decisao_correta"]
 	var acertou: bool = (escolha == correta)
+	var acertou_lupa: bool = _avaliar_classificacao_lupa()
 	var tipo: String = email_atual.get("tipo", "geral")
-	var feedback_adaptativo := ""
+	var feedback_adaptativo := _gerar_feedback_erros_lupa()
 
 	if concluiu_tutorial:
-		feedback_adaptativo = "\n\n[TUTORIAL 3/3 CONCLUÍDO] Excelente! Agora o restante da fila está por sua conta."
+		feedback_adaptativo += "\n\n[TUTORIAL 3/3 CONCLUÍDO] Excelente! Agora o restante da fila está por sua conta."
 
 	if acertou:
 		acertos_seguidos += 1
@@ -379,7 +635,7 @@ func _tomar_decisao(escolha: String) -> void:
 		if acertos_seguidos == 3:
 			feedback_adaptativo += "\n\n[Mentora]: 3 acertos seguidos! Bônus de especialista ativo (+25 pts por precisão)."
 
-		var bonus_lupa := 25 if sinais_encontrados == total_sinais else 0
+		var bonus_lupa := 25 if acertou_lupa else 0
 		pontos += 100 + bonus_lupa + bonus_sequencia
 
 		seguranca = clampi(seguranca + 5, 0, 100)
@@ -426,20 +682,21 @@ func _tomar_decisao(escolha: String) -> void:
 	btn_lateral.add_theme_stylebox_override("disabled", estilo_resp)
 
 	var sinais_perdidos: Array[String] = []
-	if email_atual.get("sinal_remetente", false) and not inspecionados["remetente"]:
-		sinais_perdidos.append("Remetente: " + email_atual["lupa_remetente"])
-	if email_atual.get("sinal_link", false) and not inspecionados["link"]:
-		sinais_perdidos.append("Link: " + email_atual["lupa_link"])
-	if email_atual.get("sinal_anexo", false) and not inspecionados["anexo"]:
-		sinais_perdidos.append("Anexo: " + email_atual["lupa_anexo"])
+	var labels_campos := {"remetente": "Remetente: ", "link": "Link: ", "anexo": "Anexo: "}
+
+	for campo in ["remetente", "link", "anexo"]:
+		if not _campo_eh_classificavel(campo):
+			continue
+		if email_atual.get("sinal_" + campo, false):
+			if classificacao_jogador[campo] != "suspeito":
+				sinais_perdidos.append(labels_campos[campo] + email_atual["lupa_" + campo])
 
 	if not acertou and sinais_perdidos.is_empty():
-		if email_atual.get("sinal_remetente", false):
-			sinais_perdidos.append("Remetente: " + email_atual["lupa_remetente"])
-		if email_atual.get("sinal_link", false):
-			sinais_perdidos.append("Link: " + email_atual["lupa_link"])
-		if email_atual.get("sinal_anexo", false):
-			sinais_perdidos.append("Anexo: " + email_atual["lupa_anexo"])
+		for campo in ["remetente", "link", "anexo"]:
+			if not _campo_eh_classificavel(campo):
+				continue
+			if email_atual.get("sinal_" + campo, false):
+				sinais_perdidos.append(labels_campos[campo] + email_atual["lupa_" + campo])
 
 	historico_decisoes.append({
 		"dia": dia_atual,
@@ -455,6 +712,15 @@ func _tomar_decisao(escolha: String) -> void:
 		"sinais_perdidos": sinais_perdidos
 	})
 
+	aguardando_transicao = true
+	btn_liberar.disabled = true
+	btn_analise.disabled = true
+	btn_denunciar.disabled = true
+
+	var tempo_leitura := 2.4 if (not acertou or not acertou_lupa) else 1.2
+	await get_tree().create_timer(tempo_leitura).timeout
+
+	aguardando_transicao = false
 	_avancar_proximo_email()
 
 func _configurar_popup_justificativa() -> void:
@@ -526,7 +792,6 @@ func _configurar_popup_justificativa() -> void:
 	vbox.add_child(lista_opcoes_justificativa)
 
 	popup_justificativa = painel
-
 
 func _abrir_justificativa(escolha: String) -> void:
 	decisao_pendente = escolha

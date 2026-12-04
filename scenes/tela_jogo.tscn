@@ -622,7 +622,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_denunciar_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_denunciar_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 
-[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar"]
+[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar" unique_id=162691400]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -633,7 +633,7 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar/Conteudo"]
+[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar/Conteudo" unique_id=1952093365]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 4
@@ -642,9 +642,8 @@ texture = ExtResource("4_4njm1")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar/Conteudo"]
+[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar/Conteudo" unique_id=1649751653]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_ifyc3")
 theme_override_font_sizes/font_size = 18
@@ -659,7 +658,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_analise_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_analise_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 
-[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise"]
+[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise" unique_id=100714434]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -670,7 +669,7 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise/Conteudo"]
+[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise/Conteudo" unique_id=937875140]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 4
@@ -679,9 +678,8 @@ texture = ExtResource("5_fa1wp")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise/Conteudo"]
+[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise/Conteudo" unique_id=1151271207]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_ifyc3")
 theme_override_font_sizes/font_size = 18
@@ -696,7 +694,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_liberar_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_liberar_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 
-[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar"]
+[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar" unique_id=1179181927]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -707,7 +705,7 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar/Conteudo"]
+[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar/Conteudo" unique_id=1951332321]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 4
@@ -716,9 +714,8 @@ texture = ExtResource("6_dl5up")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar/Conteudo"]
+[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar/Conteudo" unique_id=1322903647]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_ifyc3")
 theme_override_font_sizes/font_size = 18
