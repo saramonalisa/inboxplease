@@ -110,7 +110,12 @@ func _ready() -> void:
 			
 	_iniciar_dia(dia_inicial)
 	
+	if has_node("/root/Global"):
+		get_node("/root/Global").aplicar_alto_contraste_na_cena()
+		
 	_animar_entrada_interface.call_deferred()
+	
+	
 
 func _animar_entrada_interface() -> void:
 	var barra_sup := $MarginContainer/LayoutPrincipal/BarraSuperior
@@ -230,35 +235,39 @@ func _criar_botao_fila(indice: int, item: Dictionary) -> void:
 	btn.toggle_mode = true
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.custom_minimum_size = Vector2(0, 60)
-	btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.size_flags_vertical = Control.SIZE_FILL
 
-	var estilo_normal := StyleBoxFlat.new()
-	estilo_normal.bg_color = Color("#f4f6f8")
-	estilo_normal.set_border_width_all(2)
-	estilo_normal.border_color = Color("#0f4c5c")
-	estilo_normal.set_corner_radius_all(10)
-	estilo_normal.content_margin_left = 12
-	estilo_normal.content_margin_right = 12
+	if has_node("/root/Global") and get_node("/root/Global").alto_contraste:
+		get_node("/root/Global")._aplicar_recursivo(btn)
+	else:
+		var estilo_normal := StyleBoxFlat.new()
+		estilo_normal.bg_color = Color("#f4f6f8")
+		estilo_normal.set_border_width_all(2)
+		estilo_normal.border_color = Color("#0f4c5c")
+		estilo_normal.set_corner_radius_all(10)
+		estilo_normal.content_margin_left = 12
+		estilo_normal.content_margin_right = 12
 
-	var estilo_hover := estilo_normal.duplicate()
-	estilo_hover.bg_color = Color("#e2e8f0")
-	estilo_hover.border_color = Color("#1e7b93")
+		var estilo_hover := estilo_normal.duplicate()
+		estilo_hover.bg_color = Color("#e2e8f0")
+		estilo_hover.border_color = Color("#1e7b93")
 
-	var estilo_ativo := estilo_normal.duplicate()
-	estilo_ativo.bg_color = Color("#fffbeb")
-	estilo_ativo.border_width_left = 6
-	estilo_ativo.border_color = Color("#e36414")
+		var estilo_ativo := estilo_normal.duplicate()
+		estilo_ativo.bg_color = Color("#fffbeb")
+		estilo_ativo.border_width_left = 6
+		estilo_ativo.border_color = Color("#e36414")
 
-	btn.add_theme_stylebox_override("normal", estilo_normal)
-	btn.add_theme_stylebox_override("hover", estilo_hover)
-	btn.add_theme_stylebox_override("pressed", estilo_ativo)
-	btn.add_theme_stylebox_override("hover_pressed", estilo_ativo)
+		btn.add_theme_stylebox_override("normal", estilo_normal)
+		btn.add_theme_stylebox_override("hover", estilo_hover)
+		btn.add_theme_stylebox_override("pressed", estilo_ativo)
+		btn.add_theme_stylebox_override("hover_pressed", estilo_ativo)
 
-	btn.add_theme_color_override("font_color", Color("#0f172a"))
-	btn.add_theme_color_override("font_hover_color", Color("#0f4c5c"))
-	btn.add_theme_color_override("font_pressed_color", Color("0f172aff"))
-	btn.add_theme_color_override("font_hover_pressed_color", Color("#e36414"))
-	btn.add_theme_color_override("font_disabled_color", Color("#ffffff"))
+		btn.add_theme_color_override("font_color", Color("#0f172a"))
+		btn.add_theme_color_override("font_hover_color", Color("#0f4c5c"))
+		btn.add_theme_color_override("font_pressed_color", Color("#0f172a"))
+		btn.add_theme_color_override("font_hover_pressed_color", Color("#e36414"))
+		btn.add_theme_color_override("font_disabled_color", Color("#ffffff"))
 
 	btn.pressed.connect(func(): _selecionar_email(indice))
 	lista_emails.add_child(btn)
@@ -405,7 +414,12 @@ func _tomar_decisao(escolha: String) -> void:
 	btn_lateral.disabled = true
 	
 	var estilo_resp := StyleBoxFlat.new()
-	estilo_resp.bg_color = Color("#1a6536ae") if acertou else Color("#a01e3582")
+	if has_node("/root/Global") and get_node("/root/Global").alto_contraste:
+		estilo_resp.bg_color = Color("#000000")
+		estilo_resp.set_border_width_all(3)
+		estilo_resp.border_color = Color("#00ff66") if acertou else Color("#ff4444")
+	else:
+		estilo_resp.bg_color = Color("#1a6536ae") if acertou else Color("#a01e3582")
 	estilo_resp.set_corner_radius_all(10)
 	estilo_resp.content_margin_left = 12
 	estilo_resp.content_margin_right = 12
@@ -573,6 +587,9 @@ func _abrir_justificativa(escolha: String) -> void:
 			_tomar_decisao(decisao_pendente)
 		)
 		lista_opcoes_justificativa.add_child(btn)
+
+	if has_node("/root/Global"):
+		get_node("/root/Global").aplicar_alto_contraste_na_cena()
 
 	overlay_justificativa.visible = true
 	overlay_justificativa.modulate.a = 0.0

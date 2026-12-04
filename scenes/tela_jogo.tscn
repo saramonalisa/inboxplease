@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://om2bq18k01yr" path="res://scripts/tela_jogo.gd" id="1_40wx4"]
 [ext_resource type="Texture2D" uid="uid://uekp1jc41vkm" path="res://icon.svg" id="1_x474m"]
 [ext_resource type="FontFile" uid="uid://bomaetds447hx" path="res://assets/fonts/OpenSans-Bold.ttf" id="2_ifyc3"]
+[ext_resource type="Texture2D" uid="uid://dj31a3lmc2ofy" path="res://assets/icons/flag-fill.svg" id="4_4njm1"]
+[ext_resource type="Texture2D" uid="uid://bxebse0p61epj" path="res://assets/icons/exclamation-octagon-fill.svg" id="5_fa1wp"]
+[ext_resource type="Texture2D" uid="uid://bwdtc8nicp2ey" path="res://assets/icons/shield-fill-check.svg" id="6_dl5up"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t642l"]
 bg_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
@@ -42,8 +45,6 @@ shadow_offset = Vector2(0, 2)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o08i6"]
 bg_color = Color(0.95686275, 0.9647059, 0.972549, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_insp_normal"]
 bg_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
 border_width_left = 2
@@ -58,6 +59,18 @@ corner_radius_bottom_left = 8
 shadow_color = Color(0.05882353, 0.29803923, 0.36078432, 0.08)
 shadow_size = 2
 shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_insp_pressed"]
+bg_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_insp_hover"]
 bg_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
@@ -74,17 +87,7 @@ shadow_color = Color(0.05882353, 0.29803923, 0.36078432, 0.16)
 shadow_size = 4
 shadow_offset = Vector2(0, 2)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_insp_pressed"]
-bg_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.05882353, 0.29803923, 0.36078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlc65"]
 bg_color = Color(1, 0.9843137, 0.92156863, 1)
@@ -139,6 +142,18 @@ shadow_color = Color(0.49803922, 0.11372549, 0.11372549, 0.32)
 shadow_size = 4
 shadow_offset = Vector2(0, 3)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denunciar_pressed"]
+bg_color = Color(0.54901963, 0.09411765, 0.09411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39215687, 0.06666667, 0.06666667, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denunciar_hover"]
 bg_color = Color(0.8627451, 0.14901961, 0.14901961, 1)
 border_width_left = 2
@@ -153,18 +168,6 @@ corner_radius_bottom_left = 10
 shadow_color = Color(0.7764706, 0.15686275, 0.15686275, 0.45)
 shadow_size = 6
 shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denunciar_pressed"]
-bg_color = Color(0.54901963, 0.09411765, 0.09411765, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.39215687, 0.06666667, 0.06666667, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_analise_normal"]
 bg_color = Color(0.8509804, 0.46666667, 0.023529412, 1)
@@ -181,6 +184,18 @@ shadow_color = Color(0.5882353, 0.30980393, 0.015686275, 0.32)
 shadow_size = 4
 shadow_offset = Vector2(0, 3)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_analise_pressed"]
+bg_color = Color(0.64705884, 0.34117648, 0.015686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.47058824, 0.24313726, 0.011764706, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_analise_hover"]
 bg_color = Color(0.9411765, 0.53333336, 0.039215688, 1)
 border_width_left = 2
@@ -195,18 +210,6 @@ corner_radius_bottom_left = 10
 shadow_color = Color(0.8509804, 0.46666667, 0.023529412, 0.45)
 shadow_size = 6
 shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_analise_pressed"]
-bg_color = Color(0.64705884, 0.34117648, 0.015686275, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.47058824, 0.24313726, 0.011764706, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liberar_normal"]
 bg_color = Color(0.18039216, 0.49019608, 0.19607843, 1)
@@ -223,6 +226,18 @@ shadow_color = Color(0.105882354, 0.3019608, 0.12156863, 0.32)
 shadow_size = 4
 shadow_offset = Vector2(0, 3)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liberar_pressed"]
+bg_color = Color(0.11764706, 0.33333334, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08235294, 0.23529412, 0.09411765, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liberar_hover"]
 bg_color = Color(0.21960784, 0.5764706, 0.23529412, 1)
 border_width_left = 2
@@ -237,18 +252,6 @@ corner_radius_bottom_left = 10
 shadow_color = Color(0.18039216, 0.49019608, 0.19607843, 0.45)
 shadow_size = 6
 shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_liberar_pressed"]
-bg_color = Color(0.11764706, 0.33333334, 0.13333334, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.08235294, 0.23529412, 0.09411765, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [node name="TelaJogo" type="Control" unique_id=1753926448]
 layout_mode = 3
@@ -614,48 +617,111 @@ alignment = 1
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.9, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_ifyc3")
-theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_denunciar_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_denunciar_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_denunciar_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar/Conteudo"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_4njm1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnDenunciar/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ifyc3")
+theme_override_font_sizes/font_size = 18
 text = "DENUNCIAR"
 
 [node name="BtnAnalise" type="Button" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao" unique_id=1096985402]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.98, 0.94, 0.88, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_ifyc3")
-theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_analise_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_analise_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_analise_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise/Conteudo"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_fa1wp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnAnalise/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ifyc3")
+theme_override_font_sizes/font_size = 18
 text = "ENVIAR PARA ANÁLISE"
 
 [node name="BtnLiberar" type="Button" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao" unique_id=1881527466]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.9, 0.96, 0.9, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_ifyc3")
-theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_liberar_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_liberar_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_liberar_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="Conteudo" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icone" type="TextureRect" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar/Conteudo"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_dl5up")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer/BotoesDecisao/BtnLiberar/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ifyc3")
+theme_override_font_sizes/font_size = 18
 text = "LIBERAR"
 
 [node name="LabelPontos" type="Label" parent="MarginContainer/LayoutPrincipal/BarraInferior/MarginContainer/VBoxContainer" unique_id=1701634157]

@@ -32,6 +32,11 @@ extends Control
 @onready var btn_repetir_dia: Button = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnRepetirDia
 @onready var btn_proximo_dia: Button = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnProximoDia
 
+@onready var lbl_rever_casos: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnReverCasos/Conteudo/Texto
+@onready var icone_rever_casos: TextureRect = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnReverCasos/Conteudo/Icone
+@onready var lbl_repetir_dia: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnRepetirDia/Conteudo/Texto
+@onready var icone_repetir_dia: TextureRect = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnRepetirDia/Conteudo/Icone
+
 const PERGUNTAS_DEBRIEFING: Dictionary = {
 	1: "• Quais pistas visuais (domínio, link ou extensão de anexo) ajudaram você a identificar os golpes?\n\n• O que a mensagem pedia que você fizesse com pressa?\n\n• Onde você já viu um golpe parecido na vida real?\n\n• Que sinal você vai checar primeiro a partir de agora?",
 	2: "• Quando um pedido financeiro parece vir de alguém interno, por que confirmar por outro canal evita prejuízos?\n\n• Como diferenciar domínios oficiais (.gov.br) de imitações?\n\n• Que sinal você vai checar primeiro a partir de agora?",
@@ -49,6 +54,9 @@ func _ready() -> void:
 	btn_proximo_dia.pressed.connect(_on_proximo_dia)
 
 	_preencher_relatorio()
+	
+	if has_node("/root/Global"):
+		get_node("/root/Global").aplicar_alto_contraste_na_cena()
 
 func _aplicar_estilo_wireframe() -> void:
 	var estilo_moldura := StyleBoxFlat.new()
@@ -121,6 +129,11 @@ func _estilizar_botao_secundario(btn: Button) -> void:
 	btn.add_theme_stylebox_override("pressed", hover)
 	btn.add_theme_color_override("font_color", Color("#1e293b"))
 	btn.add_theme_color_override("font_hover_color", Color("#0f172a"))
+
+	if btn.has_node("Conteudo/Texto"):
+		btn.get_node("Conteudo/Texto").add_theme_color_override("font_color", Color("#1e293b"))
+	if btn.has_node("Conteudo/Icone"):
+		btn.get_node("Conteudo/Icone").modulate = Color("#1e293b")
 
 func _estilizar_botao_primario(btn: Button) -> void:
 	btn.focus_mode = Control.FOCUS_NONE
@@ -203,7 +216,8 @@ func _preencher_relatorio() -> void:
 		label_comparativo.text = _gerar_comparativo_evolucao(g.historico_decisoes)
 		label_debriefing.text = "• Parabéns por concluir os 3 dias de triagem na Aurora Logística!\n\n• Nos casos ambíguos do Dia 3, o que pesou mais na sua decisão: segurança ou produtividade?\n\n• Qual hábito de verificação aprendido aqui você levará para sua rotina real?"
 		
-		btn_repetir_dia.text = "MENU INICIAL"
+		lbl_repetir_dia.text = "MENU INICIAL"
+		icone_repetir_dia.visible = false
 		btn_proximo_dia.text = "REPETIR PLANTÃO ›"
 	else:
 		label_comparativo.visible = false
@@ -216,7 +230,8 @@ func _preencher_relatorio() -> void:
 				label_titulo.text = "RELATÓRIO DO DIA %d" % dia
 
 		label_debriefing.text = PERGUNTAS_DEBRIEFING.get(dia, PERGUNTAS_DEBRIEFING[1])
-		btn_repetir_dia.text = "REPETIR DIA"
+		lbl_repetir_dia.text = "REPETIR DIA"
+		icone_repetir_dia.visible = true
 		btn_proximo_dia.text = "PRÓXIMO DIA  ›"
 
 	mostrando_todos_casos = false
@@ -234,16 +249,23 @@ func _atualizar_lista_esquerda() -> void:
 	if mostrando_todos_casos:
 		titulo_coluna_esq.text = "TODOS OS CASOS ANALISADOS (%d)" % decisoes_turno_atual.size()
 		titulo_coluna_esq.add_theme_color_override("font_color", Color("#164e63"))
-		btn_rever_casos.text = "VER SINAIS PERDIDOS"
+		lbl_rever_casos.text = "VER SINAIS PERDIDOS"
 		_montar_todos_casos()
 	else:
 		titulo_coluna_esq.text = "SINAIS QUE PASSARAM DESPERCEBIDOS"
 		titulo_coluna_esq.add_theme_color_override("font_color", Color("#b91c1c"))
-		btn_rever_casos.text = "REVER TODOS OS CASOS"
+		lbl_rever_casos.text = "REVER TODOS OS CASOS"
 		_montar_sinais_despercebidos()
+
+	if has_node("/root/Global") and get_node("/root/Global").alto_contraste:
+		titulo_coluna_esq.add_theme_color_override("font_color", Color("#ffeb3b"))
+		var scroll := lista_historico.get_parent()
+		if scroll:
+			get_node("/root/Global")._aplicar_recursivo(scroll)
 
 func _montar_sinais_despercebidos() -> void:
 	var encontrou_algum := false
+	var alto_contraste: bool = has_node("/root/Global") and get_node("/root/Global").alto_contraste
 
 	for i in range(decisoes_turno_atual.size()):
 		var item := decisoes_turno_atual[i]
@@ -257,17 +279,19 @@ func _montar_sinais_despercebidos() -> void:
 		var lbl_vazio := Label.new()
 		lbl_vazio.text = "Excelente! Nenhum sinal passou despercebido neste turno."
 		lbl_vazio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl_vazio.add_theme_color_override("font_color", Color("#15803d"))
+		lbl_vazio.add_theme_color_override("font_color", Color("#00ff66") if alto_contraste else Color("#15803d"))
 		lista_historico.add_child(lbl_vazio)
 
 func _criar_card_sinal_perdido(num_item: int, assunto: String, texto_sinal: String) -> void:
 	var painel := PanelContainer.new()
 	painel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
+	var alto_contraste: bool = has_node("/root/Global") and get_node("/root/Global").alto_contraste
+
 	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color("#fef2f2")
-	estilo.set_border_width_all(1)
-	estilo.border_color = Color("#fca5a5")
+	estilo.bg_color = Color("#000000") if alto_contraste else Color("#fef2f2")
+	estilo.set_border_width_all(2 if alto_contraste else 1)
+	estilo.border_color = Color("#ff4444") if alto_contraste else Color("#fca5a5")
 	estilo.set_corner_radius_all(8)
 	estilo.content_margin_left = 14
 	estilo.content_margin_right = 14
@@ -281,19 +305,21 @@ func _criar_card_sinal_perdido(num_item: int, assunto: String, texto_sinal: Stri
 
 	var lbl_titulo := Label.new()
 	lbl_titulo.text = "Item %d · %s" % [num_item, assunto]
-	lbl_titulo.add_theme_color_override("font_color", Color("#1e293b"))
+	lbl_titulo.add_theme_color_override("font_color", Color("#ffeb3b") if alto_contraste else Color("#1e293b"))
 	lbl_titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vbox.add_child(lbl_titulo)
 
 	var lbl_sinal := Label.new()
 	lbl_sinal.text = "Sinal: %s" % texto_sinal
-	lbl_sinal.add_theme_color_override("font_color", Color("#475569"))
+	lbl_sinal.add_theme_color_override("font_color", Color("#ffffff") if alto_contraste else Color("#475569"))
 	lbl_sinal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vbox.add_child(lbl_sinal)
 
 	lista_historico.add_child(painel)
 
 func _montar_todos_casos() -> void:
+	var alto_contraste: bool = has_node("/root/Global") and get_node("/root/Global").alto_contraste
+
 	for i in range(decisoes_turno_atual.size()):
 		var item := decisoes_turno_atual[i]
 		var acertou: bool = bool(item.get("acertou", false))
@@ -302,9 +328,14 @@ func _montar_todos_casos() -> void:
 		painel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 		var estilo := StyleBoxFlat.new()
-		estilo.bg_color = Color("#f0fdf4") if acertou else Color("#fef2f2")
-		estilo.set_border_width_all(1)
-		estilo.border_color = Color("#86efac") if acertou else Color("#fca5a5")
+		if alto_contraste:
+			estilo.bg_color = Color("#000000")
+			estilo.set_border_width_all(2)
+			estilo.border_color = Color("#00ff66") if acertou else Color("#ff4444")
+		else:
+			estilo.bg_color = Color("#f0fdf4") if acertou else Color("#fef2f2")
+			estilo.set_border_width_all(1)
+			estilo.border_color = Color("#86efac") if acertou else Color("#fca5a5")
 		estilo.set_corner_radius_all(8)
 		estilo.content_margin_left = 14
 		estilo.content_margin_right = 14
@@ -313,7 +344,7 @@ func _montar_todos_casos() -> void:
 		painel.add_theme_stylebox_override("panel", estilo)
 
 		var lbl := Label.new()
-		var status := "✅ ACERTO" if acertou else "❌ ERRO"
+		var status := "ACERTO" if acertou else "ERRO"
 		lbl.text = "%s · Item %d: %s\nSua decisão: %s | Ideal: %s\n%s" % [
 			status,
 			i + 1,
@@ -322,7 +353,7 @@ func _montar_todos_casos() -> void:
 			item.get("correta", ""),
 			item.get("explicacao", "")
 		]
-		lbl.add_theme_color_override("font_color", Color("#1e293b"))
+		lbl.add_theme_color_override("font_color", Color("#ffffff") if alto_contraste else Color("#1e293b"))
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		painel.add_child(lbl)
 
