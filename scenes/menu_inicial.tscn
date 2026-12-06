@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://csdr1fgeqcsli"]
 
 [ext_resource type="Script" uid="uid://d3xhri5bvptx8" path="res://scripts/menu_inicial.gd" id="1_40mju"]
-[ext_resource type="Texture2D" uid="uid://uekp1jc41vkm" path="res://icon.svg" id="2_1lqws"]
+[ext_resource type="Texture2D" uid="uid://dmlv0cho1wifi" path="res://assets/icons/ip_icon.svg" id="2_nn1uv"]
 [ext_resource type="FontFile" uid="uid://bomaetds447hx" path="res://assets/fonts/OpenSans-Bold.ttf" id="3_eg8ak"]
 [ext_resource type="Texture2D" uid="uid://b0jihe6g535hn" path="res://assets/icons/github-svgrepo-com.svg" id="4_nn1uv"]
 
@@ -128,9 +128,9 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="Centro/ColunaPrincipal" unique_id=2035488971]
-custom_minimum_size = Vector2(0, 90)
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-texture = ExtResource("2_1lqws")
+texture = ExtResource("2_nn1uv")
 expand_mode = 1
 stretch_mode = 5
 

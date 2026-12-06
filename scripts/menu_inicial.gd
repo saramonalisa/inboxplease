@@ -35,16 +35,33 @@ func _ready() -> void:
 	
 	if has_node("/root/Global"):
 		get_node("/root/Global").aplicar_alto_contraste_na_cena()
-	
-	btn_jogar.grab_focus.call_deferred()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		if overlay_como_jogar.visible:
 			_on_fechar_como_jogar_pressed()
 			get_viewport().set_input_as_handled()
+			return
 		elif overlay_acessibilidade.visible:
 			_on_fechar_acessibilidade_pressed()
+			get_viewport().set_input_as_handled()
+			return
+
+	if get_viewport().gui_get_focus_owner() == null:
+		if (
+			event.is_action_pressed("ui_focus_next")
+			or event.is_action_pressed("ui_focus_prev")
+			or event.is_action_pressed("ui_down")
+			or event.is_action_pressed("ui_up")
+			or event.is_action_pressed("ui_left")
+			or event.is_action_pressed("ui_right")
+		):
+			if overlay_como_jogar.visible:
+				btn_fechar_como_jogar.grab_focus()
+			elif overlay_acessibilidade.visible:
+				btn_toggle_contraste.grab_focus()
+			else:
+				btn_jogar.grab_focus()
 			get_viewport().set_input_as_handled()
 
 func _criar_estilo_foco() -> StyleBoxFlat:
@@ -52,7 +69,7 @@ func _criar_estilo_foco() -> StyleBoxFlat:
 	foco.draw_center = false
 	foco.set_border_width_all(3)
 	foco.border_color = Color("#e36414")
-	foco.set_corner_radius_all(8)
+	foco.set_corner_radius_all(10)
 	return foco
 
 func _configurar_acessibilidade_botoes_principais() -> void:
@@ -284,6 +301,7 @@ func _criar_botao_opcao_acessibilidade(texto: String) -> Button:
 
 	btn.add_theme_color_override("font_color", Color("#1e293b"))
 	btn.add_theme_color_override("font_hover_color", Color("#0f4c5c"))
+	btn.add_theme_color_override("font_focus_color", Color("#0f4c5c"))
 	btn.add_theme_color_override("font_pressed_color", Color("#0f4c5c"))
 	btn.add_theme_font_size_override("font_size", 18)
 
@@ -308,11 +326,16 @@ func _criar_botao_primario(texto: String) -> Button:
 	btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn.add_theme_color_override("font_color", Color("#ffffff"))
 	btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
+	btn.add_theme_color_override("font_focus_color", Color("#ffffff"))
 	btn.add_theme_font_size_override("font_size", 18)
 	return btn
 
 func _animar_abertura_modal(overlay: ColorRect, painel: PanelContainer, max_largura: float) -> void:
 	_definir_botoes_fundo_ativos(false)
+	var foco_atual := get_viewport().gui_get_focus_owner()
+	if foco_atual:
+		foco_atual.release_focus()
+
 	var largura_tela := get_viewport_rect().size.x
 	painel.custom_minimum_size = Vector2(clampf(largura_tela * 0.75, 320.0, max_largura), 0)
 
@@ -331,21 +354,23 @@ func _on_jogar_pressed() -> void:
 
 func _on_como_jogar_pressed() -> void:
 	_animar_abertura_modal(overlay_como_jogar, painel_como_jogar, 640.0)
-	btn_fechar_como_jogar.grab_focus.call_deferred()
 
 func _on_fechar_como_jogar_pressed() -> void:
 	overlay_como_jogar.visible = false
 	_definir_botoes_fundo_ativos(true)
-	btn_como_jogar.grab_focus()
+	var foco_atual := get_viewport().gui_get_focus_owner()
+	if foco_atual:
+		foco_atual.release_focus()
 
 func _on_acessibilidade_pressed() -> void:
 	_animar_abertura_modal(overlay_acessibilidade, painel_acessibilidade, 560.0)
-	btn_toggle_contraste.grab_focus.call_deferred()
 
 func _on_fechar_acessibilidade_pressed() -> void:
 	overlay_acessibilidade.visible = false
 	_definir_botoes_fundo_ativos(true)
-	btn_acessibilidade.grab_focus()
+	var foco_atual := get_viewport().gui_get_focus_owner()
+	if foco_atual:
+		foco_atual.release_focus()
 
 func _on_toggle_alto_contraste() -> void:
 	if has_node("/root/Global"):
@@ -353,7 +378,6 @@ func _on_toggle_alto_contraste() -> void:
 		g.alto_contraste = not g.alto_contraste
 		g.aplicar_alto_contraste_na_cena()
 		btn_toggle_contraste.text = "Modo Alto Contraste: %s\nFundo preto puro, bordas reforçadas e texto em amarelo/branco." % ("ATIVADO" if g.alto_contraste else "DESATIVADO")
-		btn_toggle_contraste.grab_focus()
 
 func _on_toggle_tempo() -> void:
 	if has_node("/root/Global"):

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d07wbkbccfkoj"]
 
 [ext_resource type="Script" uid="uid://om2bq18k01yr" path="res://scripts/tela_jogo.gd" id="1_40wx4"]
-[ext_resource type="Texture2D" uid="uid://uekp1jc41vkm" path="res://icon.svg" id="1_x474m"]
 [ext_resource type="FontFile" uid="uid://bomaetds447hx" path="res://assets/fonts/OpenSans-Bold.ttf" id="2_ifyc3"]
+[ext_resource type="Texture2D" uid="uid://cf330jswsmx2x" path="res://assets/icons/helena_icon.svg" id="3_fa1wp"]
 [ext_resource type="Texture2D" uid="uid://dj31a3lmc2ofy" path="res://assets/icons/flag-fill.svg" id="4_4njm1"]
 [ext_resource type="Texture2D" uid="uid://bxebse0p61epj" path="res://assets/icons/exclamation-octagon-fill.svg" id="5_fa1wp"]
 [ext_resource type="Texture2D" uid="uid://bwdtc8nicp2ey" path="res://assets/icons/shield-fill-check.svg" id="6_dl5up"]
@@ -575,7 +575,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 layout_direction = 2
-texture = ExtResource("1_x474m")
+texture = ExtResource("3_fa1wp")
 expand_mode = 2
 
 [node name="NomeMentora" type="Label" parent="MarginContainer/LayoutPrincipal/CorpoColunas/ColunaDireita/MarginContainer/VBoxContainer/PainelMentora/MarginContainer/VBoxMentora/HBoxContainer" unique_id=1579454756]

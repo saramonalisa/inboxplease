@@ -13,7 +13,7 @@ config_version=5
 config/name="Inbox Please"
 run/main_scene="uid://1qcnoue2oyfr"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://dmlv0cho1wifi"
 
 [autoload]
 

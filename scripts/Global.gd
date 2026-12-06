@@ -14,6 +14,13 @@ var motivo_fim: String = "concluido" # "concluido", "tempo_esgotado" ou "inciden
 var historico_decisoes: Array[Dictionary] = []
 var historico_inspecoes: Array[Dictionary] = []
 
+const ICONES_CONTRASTE := {
+	# "res://assets/helena_icon.svg": "res://assets/helena_icon_contraste.svg",
+}
+
+func _ready() -> void:
+	get_tree().node_added.connect(_ao_adicionar_no)
+
 func salvar_resultado(dia: int, pontos: int, seg: int, prod: int, motivo: String, decisoes: Array[Dictionary], inspecoes: Array[Dictionary]) -> void:
 	dia_encerrado = dia
 	pontos_finais = pontos
@@ -31,6 +38,46 @@ func resetar_partida(dia_inicial: int = 1) -> void:
 		produtividade_final = 80
 		historico_decisoes.clear()
 		historico_inspecoes.clear()
+
+#   $Icone.texture = Global.textura_para_contraste(minha_textura)
+func textura_para_contraste(tex: Texture2D) -> Texture2D:
+	if tex == null or not alto_contraste:
+		return tex
+	var caminho := tex.resource_path
+	if caminho == "" or caminho.get_basename().ends_with("_contraste"):
+		return tex
+
+	var alternativo: String
+	if ICONES_CONTRASTE.has(caminho):
+		alternativo = ICONES_CONTRASTE[caminho]
+	else:
+		alternativo = caminho.get_basename() + "_contraste." + caminho.get_extension()
+
+	if ResourceLoader.exists(alternativo):
+		return load(alternativo) as Texture2D
+
+	if ICONES_CONTRASTE.has(caminho):
+		push_warning("Ícone de alto contraste não encontrado: " + alternativo)
+	return tex
+
+func _trocar_icone_do_no(no: Node) -> void:
+	if not is_instance_valid(no):
+		return
+	if no is TextureRect or no is Sprite2D:
+		no.texture = textura_para_contraste(no.texture)
+	elif no is TextureButton:
+		no.texture_normal = textura_para_contraste(no.texture_normal)
+		no.texture_hover = textura_para_contraste(no.texture_hover)
+		no.texture_pressed = textura_para_contraste(no.texture_pressed)
+	elif no is Button:
+		no.icon = textura_para_contraste(no.icon)
+
+func _ao_adicionar_no(no: Node) -> void:
+	if not alto_contraste:
+		return
+	if no is TextureRect or no is Sprite2D or no is TextureButton or no is Button:
+		_trocar_icone_do_no.call_deferred(no)
+
 
 func aplicar_alto_contraste_na_cena() -> void:
 	if not alto_contraste:
@@ -118,6 +165,8 @@ func _aplicar_recursivo(no: Node) -> void:
 
 		no.add_theme_stylebox_override("background", bg)
 		no.add_theme_stylebox_override("fill", fill)
+
+	_trocar_icone_do_no(no)
 
 	for filho in no.get_children():
 		_aplicar_recursivo(filho)
