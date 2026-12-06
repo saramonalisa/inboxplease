@@ -28,15 +28,15 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prim_hover"]
-bg_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prim_pressed"]
+bg_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prim_pressed"]
-bg_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prim_hover"]
+bg_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -56,18 +56,6 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sec_hover"]
-bg_color = Color(0.9019608, 0.9372549, 0.9490196, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sec_pressed"]
 bg_color = Color(0.83137256, 0.89411765, 0.9137255, 1)
 border_width_left = 3
@@ -75,6 +63,18 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.039215688, 0.20784314, 0.25490198, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sec_hover"]
+bg_color = Color(0.9019608, 0.9372549, 0.9490196, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.09411765, 0.41568628, 0.5019608, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -88,6 +88,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_40mju")
+metadata/_edit_use_anchors_ = true
 
 [node name="Fundo" type="ColorRect" parent="." unique_id=318125797]
 layout_mode = 1

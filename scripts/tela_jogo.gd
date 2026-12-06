@@ -106,6 +106,7 @@ func _ready() -> void:
 	btn_analise.pressed.connect(func(): _tomar_decisao("ANALISE"))
 	btn_denunciar.pressed.connect(func(): _tomar_decisao("DENUNCIAR"))
 
+	_configurar_acessibilidade_botoes_fixos()
 	_configurar_botoes_classificacao_lupa()
 	_configurar_popup_justificativa()
 
@@ -130,6 +131,40 @@ func _ready() -> void:
 		
 	_animar_entrada_interface.call_deferred()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if overlay_justificativa.visible or aguardando_transicao:
+		return
+
+	if get_viewport().gui_get_focus_owner() == null:
+		if (
+			event.is_action_pressed("ui_focus_next")
+			or event.is_action_pressed("ui_focus_prev")
+			or event.is_action_pressed("ui_down")
+			or event.is_action_pressed("ui_up")
+			or event.is_action_pressed("ui_left")
+			or event.is_action_pressed("ui_right")
+		):
+			btn_remetente.grab_focus()
+			get_viewport().set_input_as_handled()
+
+func _criar_estilo_foco() -> StyleBoxFlat:
+	var foco := StyleBoxFlat.new()
+	foco.draw_center = false
+	foco.set_border_width_all(3)
+	foco.border_color = Color("#e36414")
+	foco.set_corner_radius_all(8)
+	return foco
+
+func _configurar_acessibilidade_botoes_fixos() -> void:
+	for b in [btn_remetente, btn_link, btn_anexo]:
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.focus_mode = Control.FOCUS_ALL
+		b.add_theme_stylebox_override("focus", _criar_estilo_foco())
+
+	for b in [btn_liberar, btn_analise, btn_denunciar]:
+		b.focus_mode = Control.FOCUS_ALL
+		b.add_theme_stylebox_override("focus", _criar_estilo_foco())
+
 func _configurar_botoes_classificacao_lupa() -> void:
 	box_classificacao_lupa = HBoxContainer.new()
 	box_classificacao_lupa.name = "BoxClassificacaoLupa"
@@ -140,7 +175,7 @@ func _configurar_botoes_classificacao_lupa() -> void:
 	btn_marcar_suspeito.name = "BtnMarcarSuspeito"
 	btn_marcar_suspeito.text = "Marcar como Suspeito"
 	btn_marcar_suspeito.toggle_mode = true
-	btn_marcar_suspeito.focus_mode = Control.FOCUS_NONE
+	btn_marcar_suspeito.focus_mode = Control.FOCUS_ALL
 	btn_marcar_suspeito.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	btn_marcar_suspeito.custom_minimum_size = Vector2(0, 34)
 	btn_marcar_suspeito.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -158,8 +193,10 @@ func _configurar_botoes_classificacao_lupa() -> void:
 	btn_marcar_suspeito.add_theme_stylebox_override("hover", est_susp_norm)
 	btn_marcar_suspeito.add_theme_stylebox_override("pressed", est_susp_press)
 	btn_marcar_suspeito.add_theme_stylebox_override("hover_pressed", est_susp_press)
+	btn_marcar_suspeito.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn_marcar_suspeito.add_theme_color_override("font_color", Color("#be123c"))
 	btn_marcar_suspeito.add_theme_color_override("font_hover_color", Color("#9f1239"))
+	btn_marcar_suspeito.add_theme_color_override("font_focus_color", Color("#be123c"))
 	btn_marcar_suspeito.add_theme_color_override("font_pressed_color", Color("#ffffff"))
 	btn_marcar_suspeito.add_theme_color_override("font_hover_pressed_color", Color("#ffffff"))
 
@@ -167,7 +204,7 @@ func _configurar_botoes_classificacao_lupa() -> void:
 	btn_marcar_seguro.name = "BtnMarcarSeguro"
 	btn_marcar_seguro.text = "Marcar como Seguro"
 	btn_marcar_seguro.toggle_mode = true
-	btn_marcar_seguro.focus_mode = Control.FOCUS_NONE
+	btn_marcar_seguro.focus_mode = Control.FOCUS_ALL
 	btn_marcar_seguro.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	btn_marcar_seguro.custom_minimum_size = Vector2(0, 34)
 	btn_marcar_seguro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -185,8 +222,10 @@ func _configurar_botoes_classificacao_lupa() -> void:
 	btn_marcar_seguro.add_theme_stylebox_override("hover", est_seg_norm)
 	btn_marcar_seguro.add_theme_stylebox_override("pressed", est_seg_press)
 	btn_marcar_seguro.add_theme_stylebox_override("hover_pressed", est_seg_press)
+	btn_marcar_seguro.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn_marcar_seguro.add_theme_color_override("font_color", Color("#15803d"))
 	btn_marcar_seguro.add_theme_color_override("font_hover_color", Color("#166534"))
+	btn_marcar_seguro.add_theme_color_override("font_focus_color", Color("#15803d"))
 	btn_marcar_seguro.add_theme_color_override("font_pressed_color", Color("#ffffff"))
 	btn_marcar_seguro.add_theme_color_override("font_hover_pressed_color", Color("#ffffff"))
 
@@ -338,15 +377,11 @@ func _animar_entrada_interface() -> void:
 	
 	for i in range(blocos.size()):
 		var bloco: Control = blocos[i]
-		var pos_original := bloco.position
 		bloco.modulate.a = 0.0
-		bloco.position.y += -20.0 if i == 0 else 25.0
 
-		var tween := create_tween().set_parallel(true)
+		var tween := create_tween()
 		var atraso := i * 0.07 
-		
 		tween.tween_property(bloco, "modulate:a", 1.0, 0.35).set_delay(atraso).set_trans(Tween.TRANS_SINE)
-		tween.tween_property(bloco, "position:y", pos_original.y, 0.4).set_delay(atraso).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func _atualizar_fala_mentora(nova_mensagem: String) -> void:
 	fala_mentora.text = nova_mensagem
@@ -460,7 +495,7 @@ func _criar_botao_fila(indice: int, item: Dictionary) -> void:
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	btn.toggle_mode = true
-	btn.focus_mode = Control.FOCUS_NONE
+	btn.focus_mode = Control.FOCUS_ALL
 	btn.custom_minimum_size = Vector2(0, 60)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.size_flags_vertical = Control.SIZE_FILL
@@ -496,6 +531,7 @@ func _criar_botao_fila(indice: int, item: Dictionary) -> void:
 		btn.add_theme_color_override("font_hover_pressed_color", Color("#e36414"))
 		btn.add_theme_color_override("font_disabled_color", Color("#ffffff"))
 
+	btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn.pressed.connect(func(): _selecionar_email(indice))
 	lista_emails.add_child(btn)
 
@@ -504,6 +540,10 @@ func _selecionar_email(indice: int) -> void:
 		return
 	if dia_atual == 1 and tutorial_ativo and indice != 0:
 		return
+
+	var foco_atual := get_viewport().gui_get_focus_owner()
+	if foco_atual:
+		foco_atual.release_focus()
 
 	indice_atual = indice
 	email_atual = emails_do_dia[indice]
@@ -737,7 +777,6 @@ func _configurar_popup_justificativa() -> void:
 
 	var painel := PanelContainer.new()
 	painel.name = "PainelJustificativa"
-	painel.custom_minimum_size = Vector2(620, 0)
 
 	var estilo_painel := StyleBoxFlat.new()
 	estilo_painel.bg_color = Color("#f8fafc")
@@ -792,12 +831,18 @@ func _configurar_popup_justificativa() -> void:
 	vbox.add_child(lista_opcoes_justificativa)
 
 	popup_justificativa = painel
+	popup_justificativa.resized.connect(func():
+		popup_justificativa.pivot_offset = popup_justificativa.size / 2.0
+	)
 
 func _abrir_justificativa(escolha: String) -> void:
 	decisao_pendente = escolha
 	btn_liberar.disabled = true
 	btn_analise.disabled = true
 	btn_denunciar.disabled = true
+
+	var largura_tela := get_viewport_rect().size.x
+	popup_justificativa.custom_minimum_size = Vector2(clampf(largura_tela * 0.65, 320.0, 760.0), 0)
 
 	for filho in lista_opcoes_justificativa.get_children():
 		lista_opcoes_justificativa.remove_child(filho)
@@ -830,15 +875,17 @@ func _abrir_justificativa(escolha: String) -> void:
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.custom_minimum_size = Vector2(0, 52)
-		btn.focus_mode = Control.FOCUS_NONE
+		btn.focus_mode = Control.FOCUS_ALL
 		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 		btn.add_theme_stylebox_override("normal", estilo_normal)
 		btn.add_theme_stylebox_override("hover", estilo_hover)
 		btn.add_theme_stylebox_override("pressed", estilo_pressed)
+		btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 
 		btn.add_theme_color_override("font_color", Color("#1e293b"))
 		btn.add_theme_color_override("font_hover_color", Color("#0f4c5c"))
+		btn.add_theme_color_override("font_focus_color", Color("#0f4c5c"))
 		btn.add_theme_color_override("font_pressed_color", Color("#0f4c5c"))
 		btn.add_theme_font_size_override("font_size", 15)
 
@@ -858,12 +905,14 @@ func _abrir_justificativa(escolha: String) -> void:
 
 	overlay_justificativa.visible = true
 	overlay_justificativa.modulate.a = 0.0
-	popup_justificativa.pivot_offset = popup_justificativa.size / 2.0
 	popup_justificativa.scale = Vector2(0.94, 0.94)
 
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(overlay_justificativa, "modulate:a", 1.0, 0.2)
 	tween.tween_property(popup_justificativa, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	if lista_opcoes_justificativa.get_child_count() > 0:
+		lista_opcoes_justificativa.get_child(0).grab_focus.call_deferred()
 
 func _inserir_email_reforco(tipo: String) -> bool:
 	for item in banco_reforco:

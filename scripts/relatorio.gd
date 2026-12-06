@@ -49,6 +49,10 @@ var mostrando_todos_casos: bool = false
 func _ready() -> void:
 	_aplicar_estilo_wireframe()
 
+	var scroll := lista_historico.get_parent() as ScrollContainer
+	if scroll:
+		scroll.focus_mode = Control.FOCUS_ALL
+
 	btn_rever_casos.pressed.connect(_on_alternar_visualizacao_casos)
 	btn_repetir_dia.pressed.connect(_on_repetir_dia)
 	btn_proximo_dia.pressed.connect(_on_proximo_dia)
@@ -57,6 +61,16 @@ func _ready() -> void:
 	
 	if has_node("/root/Global"):
 		get_node("/root/Global").aplicar_alto_contraste_na_cena()
+
+	btn_proximo_dia.grab_focus.call_deferred()
+
+func _criar_estilo_foco() -> StyleBoxFlat:
+	var foco := StyleBoxFlat.new()
+	foco.draw_center = false
+	foco.set_border_width_all(3)
+	foco.border_color = Color("#e36414")
+	foco.set_corner_radius_all(8)
+	return foco
 
 func _aplicar_estilo_wireframe() -> void:
 	var estilo_moldura := StyleBoxFlat.new()
@@ -113,7 +127,7 @@ func _estilizar_card_kpi(painel: PanelContainer, label_valor: Label, cor: Color)
 		lbl_sub.add_theme_color_override("font_color", Color("#475569"))
 
 func _estilizar_botao_secundario(btn: Button) -> void:
-	btn.focus_mode = Control.FOCUS_NONE
+	btn.focus_mode = Control.FOCUS_ALL
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color("#ffffff")
@@ -127,6 +141,7 @@ func _estilizar_botao_secundario(btn: Button) -> void:
 	btn.add_theme_stylebox_override("normal", normal)
 	btn.add_theme_stylebox_override("hover", hover)
 	btn.add_theme_stylebox_override("pressed", hover)
+	btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn.add_theme_color_override("font_color", Color("#1e293b"))
 	btn.add_theme_color_override("font_hover_color", Color("#0f172a"))
 
@@ -136,7 +151,7 @@ func _estilizar_botao_secundario(btn: Button) -> void:
 		btn.get_node("Conteudo/Icone").modulate = Color("#1e293b")
 
 func _estilizar_botao_primario(btn: Button) -> void:
-	btn.focus_mode = Control.FOCUS_NONE
+	btn.focus_mode = Control.FOCUS_ALL
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color("#0f4c5c")
@@ -148,6 +163,7 @@ func _estilizar_botao_primario(btn: Button) -> void:
 	btn.add_theme_stylebox_override("normal", normal)
 	btn.add_theme_stylebox_override("hover", hover)
 	btn.add_theme_stylebox_override("pressed", hover)
+	btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn.add_theme_color_override("font_color", Color("#ffffff"))
 	btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
 

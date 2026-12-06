@@ -15,6 +15,7 @@ var overlay_acessibilidade: ColorRect
 var painel_acessibilidade: PanelContainer
 var btn_toggle_contraste: Button
 var btn_toggle_tempo: Button
+var btn_fechar_acessibilidade: Button
 
 func _ready() -> void:
 	if painel_como_jogar_antigo:
@@ -28,13 +29,40 @@ func _ready() -> void:
 		OS.shell_open("https://github.com/saramonalisa/inboxplease/")
 	)
 	
+	_configurar_acessibilidade_botoes_principais()
 	_configurar_painel_como_jogar()
 	_configurar_painel_acessibilidade()
 	
 	if has_node("/root/Global"):
 		get_node("/root/Global").aplicar_alto_contraste_na_cena()
 	
-	btn_jogar.grab_focus()
+	btn_jogar.grab_focus.call_deferred()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if overlay_como_jogar.visible:
+			_on_fechar_como_jogar_pressed()
+			get_viewport().set_input_as_handled()
+		elif overlay_acessibilidade.visible:
+			_on_fechar_acessibilidade_pressed()
+			get_viewport().set_input_as_handled()
+
+func _criar_estilo_foco() -> StyleBoxFlat:
+	var foco := StyleBoxFlat.new()
+	foco.draw_center = false
+	foco.set_border_width_all(3)
+	foco.border_color = Color("#e36414")
+	foco.set_corner_radius_all(8)
+	return foco
+
+func _configurar_acessibilidade_botoes_principais() -> void:
+	for b in [btn_jogar, btn_como_jogar, btn_acessibilidade, btn_sair, btn_github]:
+		b.focus_mode = Control.FOCUS_ALL
+		b.add_theme_stylebox_override("focus", _criar_estilo_foco())
+
+func _definir_botoes_fundo_ativos(ativos: bool) -> void:
+	for b in [btn_jogar, btn_como_jogar, btn_acessibilidade, btn_sair, btn_github]:
+		b.disabled = not ativos
 
 func _configurar_painel_como_jogar() -> void:
 	overlay_como_jogar = ColorRect.new()
@@ -50,9 +78,12 @@ func _configurar_painel_como_jogar() -> void:
 
 	painel_como_jogar = PanelContainer.new()
 	painel_como_jogar.name = "PainelComoJogarNovo"
-	painel_como_jogar.custom_minimum_size = Vector2(640, 0)
 	painel_como_jogar.add_theme_stylebox_override("panel", _criar_estilo_painel_modal())
 	center.add_child(painel_como_jogar)
+
+	painel_como_jogar.resized.connect(func():
+		painel_como_jogar.pivot_offset = painel_como_jogar.size / 2.0
+	)
 
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 28)
@@ -118,9 +149,12 @@ func _configurar_painel_acessibilidade() -> void:
 
 	painel_acessibilidade = PanelContainer.new()
 	painel_acessibilidade.name = "PainelAcessibilidade"
-	painel_acessibilidade.custom_minimum_size = Vector2(560, 0)
 	painel_acessibilidade.add_theme_stylebox_override("panel", _criar_estilo_painel_modal())
 	center.add_child(painel_acessibilidade)
+
+	painel_acessibilidade.resized.connect(func():
+		painel_acessibilidade.pivot_offset = painel_acessibilidade.size / 2.0
+	)
 
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 28)
@@ -167,9 +201,9 @@ func _configurar_painel_acessibilidade() -> void:
 	btn_toggle_tempo.pressed.connect(_on_toggle_tempo)
 	vbox.add_child(btn_toggle_tempo)
 
-	var btn_fechar := _criar_botao_primario("CONCLUIR E FECHAR")
-	btn_fechar.pressed.connect(_on_fechar_acessibilidade_pressed)
-	vbox.add_child(btn_fechar)
+	btn_fechar_acessibilidade = _criar_botao_primario("CONCLUIR E FECHAR")
+	btn_fechar_acessibilidade.pressed.connect(_on_fechar_acessibilidade_pressed)
+	vbox.add_child(btn_fechar_acessibilidade)
 
 func _criar_estilo_painel_modal() -> StyleBoxFlat:
 	var estilo_painel := StyleBoxFlat.new()
@@ -222,7 +256,7 @@ func _criar_botao_opcao_acessibilidade(texto: String) -> Button:
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.custom_minimum_size = Vector2(0, 64)
-	btn.focus_mode = Control.FOCUS_NONE
+	btn.focus_mode = Control.FOCUS_ALL
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 	var estilo_normal := StyleBoxFlat.new()
@@ -246,6 +280,7 @@ func _criar_botao_opcao_acessibilidade(texto: String) -> Button:
 	btn.add_theme_stylebox_override("normal", estilo_normal)
 	btn.add_theme_stylebox_override("hover", estilo_hover)
 	btn.add_theme_stylebox_override("pressed", estilo_pressed)
+	btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 
 	btn.add_theme_color_override("font_color", Color("#1e293b"))
 	btn.add_theme_color_override("font_hover_color", Color("#0f4c5c"))
@@ -258,7 +293,7 @@ func _criar_botao_primario(texto: String) -> Button:
 	var btn := Button.new()
 	btn.custom_minimum_size = Vector2(0, 48)
 	btn.text = texto
-	btn.focus_mode = Control.FOCUS_NONE
+	btn.focus_mode = Control.FOCUS_ALL
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 	var estilo_fechar := StyleBoxFlat.new()
@@ -270,15 +305,19 @@ func _criar_botao_primario(texto: String) -> Button:
 	btn.add_theme_stylebox_override("normal", estilo_fechar)
 	btn.add_theme_stylebox_override("hover", estilo_fechar_hover)
 	btn.add_theme_stylebox_override("pressed", estilo_fechar_hover)
+	btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn.add_theme_color_override("font_color", Color("#ffffff"))
 	btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
 	btn.add_theme_font_size_override("font_size", 18)
 	return btn
 
-func _animar_abertura_modal(overlay: ColorRect, painel: PanelContainer) -> void:
+func _animar_abertura_modal(overlay: ColorRect, painel: PanelContainer, max_largura: float) -> void:
+	_definir_botoes_fundo_ativos(false)
+	var largura_tela := get_viewport_rect().size.x
+	painel.custom_minimum_size = Vector2(clampf(largura_tela * 0.75, 320.0, max_largura), 0)
+
 	overlay.visible = true
 	overlay.modulate.a = 0.0
-	painel.pivot_offset = painel.size / 2.0
 	painel.scale = Vector2(0.94, 0.94)
 
 	var tween := create_tween().set_parallel(true)
@@ -291,24 +330,30 @@ func _on_jogar_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/tela_jogo.tscn")
 
 func _on_como_jogar_pressed() -> void:
-	_animar_abertura_modal(overlay_como_jogar, painel_como_jogar)
+	_animar_abertura_modal(overlay_como_jogar, painel_como_jogar, 640.0)
+	btn_fechar_como_jogar.grab_focus.call_deferred()
 
 func _on_fechar_como_jogar_pressed() -> void:
 	overlay_como_jogar.visible = false
+	_definir_botoes_fundo_ativos(true)
 	btn_como_jogar.grab_focus()
 
 func _on_acessibilidade_pressed() -> void:
-	_animar_abertura_modal(overlay_acessibilidade, painel_acessibilidade)
+	_animar_abertura_modal(overlay_acessibilidade, painel_acessibilidade, 560.0)
+	btn_toggle_contraste.grab_focus.call_deferred()
 
 func _on_fechar_acessibilidade_pressed() -> void:
 	overlay_acessibilidade.visible = false
+	_definir_botoes_fundo_ativos(true)
 	btn_acessibilidade.grab_focus()
 
 func _on_toggle_alto_contraste() -> void:
 	if has_node("/root/Global"):
 		var g := get_node("/root/Global")
 		g.alto_contraste = not g.alto_contraste
-		get_tree().reload_current_scene()
+		g.aplicar_alto_contraste_na_cena()
+		btn_toggle_contraste.text = "Modo Alto Contraste: %s\nFundo preto puro, bordas reforçadas e texto em amarelo/branco." % ("ATIVADO" if g.alto_contraste else "DESATIVADO")
+		btn_toggle_contraste.grab_focus()
 
 func _on_toggle_tempo() -> void:
 	if has_node("/root/Global"):
