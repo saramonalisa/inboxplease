@@ -78,6 +78,10 @@ var aguardando_transicao: bool = false
 var tutorial_ativo: bool = false
 var passo_tutorial: int = 0
 
+var overlay_contexto: ColorRect
+var painel_contexto: PanelContainer
+var btn_iniciar_expediente: Button
+
 var overlay_justificativa: ColorRect
 var popup_justificativa: PanelContainer
 var lista_opcoes_justificativa: VBoxContainer
@@ -108,13 +112,14 @@ func _ready() -> void:
 
 	_configurar_acessibilidade_botoes_fixos()
 	_configurar_botoes_classificacao_lupa()
+	_configurar_popup_contexto_dia1()
 	_configurar_popup_justificativa()
 
 	var dia_inicial: int = 1
 	if has_node("/root/Global"):
 		var g := get_node("/root/Global")
 		dia_inicial = g.dia_para_iniciar
-		if dia_inicial > 1:
+		if dia_inicial >= 1:
 			pontos = g.pontos_finais
 			seguranca = g.seguranca_final
 			produtividade = g.produtividade_final
@@ -132,6 +137,17 @@ func _ready() -> void:
 	_animar_entrada_interface.call_deferred()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if overlay_contexto.visible:
+		if get_viewport().gui_get_focus_owner() == null and (
+			event.is_action_pressed("ui_focus_next")
+			or event.is_action_pressed("ui_focus_prev")
+			or event.is_action_pressed("ui_down")
+			or event.is_action_pressed("ui_up")
+		):
+			btn_iniciar_expediente.grab_focus()
+			get_viewport().set_input_as_handled()
+		return
+
 	if overlay_justificativa.visible or aguardando_transicao:
 		return
 
@@ -164,6 +180,156 @@ func _configurar_acessibilidade_botoes_fixos() -> void:
 	for b in [btn_liberar, btn_analise, btn_denunciar]:
 		b.focus_mode = Control.FOCUS_ALL
 		b.add_theme_stylebox_override("focus", _criar_estilo_foco())
+
+func _configurar_popup_contexto_dia1() -> void:
+	overlay_contexto = ColorRect.new()
+	overlay_contexto.name = "OverlayContextoDia1"
+	overlay_contexto.color = Color(0.04, 0.12, 0.16, 0.72)
+	overlay_contexto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay_contexto.visible = false
+	add_child(overlay_contexto)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay_contexto.add_child(center)
+
+	painel_contexto = PanelContainer.new()
+	painel_contexto.name = "PainelContextoDia1"
+
+	var estilo_painel := StyleBoxFlat.new()
+	estilo_painel.bg_color = Color("#f8fafc")
+	estilo_painel.set_border_width_all(3)
+	estilo_painel.border_color = Color("#0f4c5c")
+	estilo_painel.set_corner_radius_all(14)
+	estilo_painel.shadow_color = Color(0.0, 0.0, 0.0, 0.35)
+	estilo_painel.shadow_size = 16
+	estilo_painel.shadow_offset = Vector2(0, 6)
+	painel_contexto.add_theme_stylebox_override("panel", estilo_painel)
+	center.add_child(painel_contexto)
+
+	painel_contexto.resized.connect(func():
+		painel_contexto.pivot_offset = painel_contexto.size / 2.0
+	)
+
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 28)
+	margin.add_theme_constant_override("margin_right", 28)
+	margin.add_theme_constant_override("margin_top", 24)
+	margin.add_theme_constant_override("margin_bottom", 24)
+	painel_contexto.add_child(margin)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 12)
+	margin.add_child(vbox)
+
+	var tag := Label.new()
+	tag.text = "INTEGRAÇÃO · AURORA LOGÍSTICA"
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.add_theme_color_override("font_color", Color("#e36414"))
+	tag.add_theme_font_size_override("font_size", 13)
+	vbox.add_child(tag)
+
+	var titulo := Label.new()
+	titulo.text = "SEU PRIMEIRO DIA NO PLANTÃO"
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_color_override("font_color", Color("#0f4c5c"))
+	titulo.add_theme_font_size_override("font_size", 23)
+	titulo.add_theme_font_override("font", preload("res://assets/fonts/OpenSans-Bold.ttf"))
+	vbox.add_child(titulo)
+
+	var intro := Label.new()
+	intro.text = "Você acaba de assumir o posto de Analista de Triagem Digital da Aurora Logística. Nos próximos 3 dias, sua missão é proteger a rede corporativa sem paralisar as entregas."
+	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.add_theme_color_override("font_color", Color("#334155"))
+	intro.add_theme_font_size_override("font_size", 15)
+	vbox.add_child(intro)
+
+	vbox.add_child(HSeparator.new())
+
+	var blocos_info := [
+		["Sua Rotina", "Inspecione remetentes, links e anexos antes de decidir entre LIBERAR, ENVIAR PARA ANÁLISE ou DENUNCIAR."],
+		["Apoio da Mentora", "Helena, supervisora de Segurança da Informação, acompanhará seu primeiro caso e atualizará o Manual a cada dia."],
+		["Responsabilidade", "Cada decisão impacta Segurança e Produtividade. Se qualquer indicador zerar ou o turno tiver 0% de acerto, seu contrato é encerrado."]
+	]
+
+	for b in blocos_info:
+		var card := PanelContainer.new()
+		var est_card := StyleBoxFlat.new()
+		est_card.bg_color = Color("#ffffff")
+		est_card.set_border_width_all(1)
+		est_card.border_width_left = 4
+		est_card.border_color = Color("#e36414")
+		est_card.set_corner_radius_all(8)
+		est_card.content_margin_left = 14
+		est_card.content_margin_right = 14
+		est_card.content_margin_top = 8
+		est_card.content_margin_bottom = 8
+		card.add_theme_stylebox_override("panel", est_card)
+
+		var vb := VBoxContainer.new()
+		vb.add_theme_constant_override("separation", 2)
+		card.add_child(vb)
+
+		var lt := Label.new()
+		lt.text = b[0]
+		lt.add_theme_color_override("font_color", Color("#0f4c5c"))
+		lt.add_theme_font_size_override("font_size", 15)
+		lt.add_theme_font_override("font", preload("res://assets/fonts/OpenSans-Bold.ttf"))
+		vb.add_child(lt)
+
+		var ld := Label.new()
+		ld.text = b[1]
+		ld.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ld.add_theme_color_override("font_color", Color("#334155"))
+		ld.add_theme_font_size_override("font_size", 14)
+		vb.add_child(ld)
+
+		vbox.add_child(card)
+
+	btn_iniciar_expediente = Button.new()
+	btn_iniciar_expediente.custom_minimum_size = Vector2(0, 48)
+	btn_iniciar_expediente.text = "INICIAR EXPEDIENTE"
+	btn_iniciar_expediente.focus_mode = Control.FOCUS_ALL
+	btn_iniciar_expediente.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+	var est_btn := StyleBoxFlat.new()
+	est_btn.bg_color = Color("#0f4c5c")
+	est_btn.set_corner_radius_all(10)
+	var est_btn_hover := est_btn.duplicate()
+	est_btn_hover.bg_color = Color("#16697a")
+
+	btn_iniciar_expediente.add_theme_stylebox_override("normal", est_btn)
+	btn_iniciar_expediente.add_theme_stylebox_override("hover", est_btn_hover)
+	btn_iniciar_expediente.add_theme_stylebox_override("pressed", est_btn_hover)
+	btn_iniciar_expediente.add_theme_stylebox_override("focus", _criar_estilo_foco())
+	btn_iniciar_expediente.add_theme_color_override("font_color", Color("#ffffff"))
+	btn_iniciar_expediente.add_theme_color_override("font_hover_color", Color("#ffffff"))
+	btn_iniciar_expediente.add_theme_color_override("font_focus_color", Color("#ffffff"))
+	btn_iniciar_expediente.add_theme_font_size_override("font_size", 17)
+	btn_iniciar_expediente.pressed.connect(_on_fechar_contexto_dia1)
+	vbox.add_child(btn_iniciar_expediente)
+
+func _abrir_contexto_dia1() -> void:
+	expediente_ativo = false
+	var largura_tela := get_viewport_rect().size.x
+	painel_contexto.custom_minimum_size = Vector2(clampf(largura_tela * 0.68, 320.0, 680.0), 0)
+
+	overlay_contexto.visible = true
+	overlay_contexto.modulate.a = 0.0
+	painel_contexto.scale = Vector2(0.94, 0.94)
+
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(overlay_contexto, "modulate:a", 1.0, 0.2)
+	tween.tween_property(painel_contexto, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _on_fechar_contexto_dia1() -> void:
+	overlay_contexto.visible = false
+	expediente_ativo = true
+	var foco_atual := get_viewport().gui_get_focus_owner()
+	if foco_atual:
+		foco_atual.release_focus()
+	_atualizar_fala_mentora("[TUTORIAL 1/3] Bem-vindo! Clique nos elementos do e-mail para inspecionar e marque se são suspeitos.")
 
 func _configurar_botoes_classificacao_lupa() -> void:
 	box_classificacao_lupa = HBoxContainer.new()
@@ -421,6 +587,9 @@ func _iniciar_dia(numero_dia: int) -> void:
 	expediente_ativo = true
 	aguardando_transicao = false
 	tempo_restante = 180.0
+	
+	if has_node("/root/Global"):
+		get_node("/root/Global").registrar_inicio_dia(pontos, seguranca, produtividade)
 
 	reforcos_inseridos.clear()
 	total_erros_dia = 0
@@ -437,6 +606,9 @@ func _iniciar_dia(numero_dia: int) -> void:
 	_atualizar_fala_mentora("Bem-vindo ao Dia %d! Confira as regras no Manual antes de começar." % dia_atual)
 
 	_carregar_banco_emails("dia_%d" % dia_atual)
+
+	if dia_atual == 1:
+		_abrir_contexto_dia1()
 
 func _carregar_banco_emails(chave_dia: String) -> void:
 	var arquivo := FileAccess.open("res://data/emails.json", FileAccess.READ)
@@ -692,7 +864,7 @@ func _tomar_decisao(escolha: String) -> void:
 			if _inserir_email_reforco(tipo):
 				reforcos_inseridos.append(tipo)
 				var dica_extra: String = DICAS_POR_TIPO.get(tipo, "")
-				feedback_adaptativo += "\n\n[Dica da Mentora]: %s Adicionei um caso extra na fila para treinarmos!" % dica_extra
+				feedback_adaptativo += "\n\n%s Adicionei um caso extra na fila para treinarmos!" % dica_extra
 
 		pontos = maxi(0, pontos - 50)
 		if escolha == "LIBERAR" and correta == "DENUNCIAR":
@@ -823,8 +995,7 @@ func _configurar_popup_justificativa() -> void:
 	subtitulo.add_theme_font_size_override("font_size", 15)
 	vbox.add_child(subtitulo)
 
-	var sep := HSeparator.new()
-	vbox.add_child(sep)
+	vbox.add_child(HSeparator.new())
 
 	lista_opcoes_justificativa = VBoxContainer.new()
 	lista_opcoes_justificativa.add_theme_constant_override("separation", 10)
@@ -910,9 +1081,6 @@ func _abrir_justificativa(escolha: String) -> void:
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(overlay_justificativa, "modulate:a", 1.0, 0.2)
 	tween.tween_property(popup_justificativa, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-	if lista_opcoes_justificativa.get_child_count() > 0:
-		lista_opcoes_justificativa.get_child(0).grab_focus.call_deferred()
 
 func _inserir_email_reforco(tipo: String) -> bool:
 	for item in banco_reforco:

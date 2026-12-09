@@ -62,7 +62,21 @@ func _ready() -> void:
 	if has_node("/root/Global"):
 		get_node("/root/Global").aplicar_alto_contraste_na_cena()
 
-	btn_proximo_dia.grab_focus.call_deferred()
+func _unhandled_input(event: InputEvent) -> void:
+	if get_viewport().gui_get_focus_owner() == null:
+		if (
+			event.is_action_pressed("ui_focus_next")
+			or event.is_action_pressed("ui_focus_prev")
+			or event.is_action_pressed("ui_down")
+			or event.is_action_pressed("ui_up")
+			or event.is_action_pressed("ui_left")
+			or event.is_action_pressed("ui_right")
+		):
+			if btn_proximo_dia.visible and not btn_proximo_dia.disabled:
+				btn_proximo_dia.grab_focus()
+			else:
+				btn_repetir_dia.grab_focus()
+			get_viewport().set_input_as_handled()
 
 func _criar_estilo_foco() -> StyleBoxFlat:
 	var foco := StyleBoxFlat.new()
@@ -144,6 +158,7 @@ func _estilizar_botao_secundario(btn: Button) -> void:
 	btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn.add_theme_color_override("font_color", Color("#1e293b"))
 	btn.add_theme_color_override("font_hover_color", Color("#0f172a"))
+	btn.add_theme_color_override("font_focus_color", Color("#0f172a"))
 
 	if btn.has_node("Conteudo/Texto"):
 		btn.get_node("Conteudo/Texto").add_theme_color_override("font_color", Color("#1e293b"))
@@ -166,6 +181,27 @@ func _estilizar_botao_primario(btn: Button) -> void:
 	btn.add_theme_stylebox_override("focus", _criar_estilo_foco())
 	btn.add_theme_color_override("font_color", Color("#ffffff"))
 	btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
+	btn.add_theme_color_override("font_focus_color", Color("#ffffff"))
+
+func _obter_consequencia_turno(g: Node, total: int, acertos: int) -> String:
+	if g.seguranca_final <= 0:
+		return "CONSEQUÊNCIA CRÍTICA (SEGURANÇA 0%): Ameaças graves passaram pela triagem e comprometeram os servidores da Aurora Logística. Seu acesso foi revogado — repita o dia para conter o incidente."
+	if g.produtividade_final <= 0:
+		return "CONSEQUÊNCIA CRÍTICA (PRODUTIVIDADE 0%): Mensagens legítimas em excesso foram bloqueadas ou retidas, paralisando as entregas da empresa. Repita o dia para reequilibrar a triagem."
+	if total == 0 or acertos == 0:
+		return "DESEMPENHO INSUFICIENTE (0% DE ACERTO): Nenhuma mensagem foi triada corretamente neste turno. Você não está autorizado a assumir o próximo dia sem refazer o plantão."
+	if g.motivo_fim == "tempo_esgotado":
+		return "EXPEDIENTE INCOMPLETO (TEMPO ESGOTADO): A fila de e-mails não foi concluída antes do fim do turno, deixando mensagens críticas pendentes. Repita o dia para completar a triagem."
+
+	var avisos: Array[String] = []
+	if g.seguranca_final <= 40:
+		avisos.append("Segurança em nível crítico (%d%%): a diretoria abriu auditoria preventiva sobre falhas na contenção de ameaças." % g.seguranca_final)
+	if g.produtividade_final <= 40:
+		avisos.append("Produtividade em nível crítico (%d%%): setores operacionais relataram atrasos por bloqueios indevidos." % g.produtividade_final)
+
+	if not avisos.is_empty():
+		return "ALERTA DE DESEMPENHO:\n" + "\n".join(avisos)
+	return ""
 
 func _preencher_relatorio() -> void:
 	if not has_node("/root/Global"):
@@ -173,7 +209,6 @@ func _preencher_relatorio() -> void:
 
 	var g := get_node("/root/Global")
 	var dia: int = g.dia_encerrado
-	var eh_final_jogo: bool = (dia >= g.total_dias_jogo and g.motivo_fim == "concluido")
 
 	decisoes_turno_atual.clear()
 	for item in g.historico_decisoes:
@@ -209,6 +244,9 @@ func _preencher_relatorio() -> void:
 	var precisao: int = int(round((float(acertos) / maxf(1.0, float(total))) * 100.0))
 
 	valor_precisao.text = "%d%%" % precisao
+	if acertos == 0:
+		_estilizar_card_kpi(card_precisao, valor_precisao, Color("#b91c1c"))
+
 	valor_bloqueados.text = "%d de %d" % [golpes_bloqueados, total_ameacas]
 	titulo_bloqueados.text = "Golpe bloqueado" if golpes_bloqueados == 1 else "Golpes bloqueados"
 
@@ -218,37 +256,69 @@ func _preencher_relatorio() -> void:
 	valor_falsos.text = "%d" % falsos_alarmes
 	titulo_falsos.text = "Falso alarme" if falsos_alarmes == 1 else "Falsos alarmes"
 
-	label_subtitulo.text = "Aurora Logística · %d itens analisados · %d pts" % [total, g.pontos_finais]
+	label_subtitulo.text = "Aurora Logística · %d itens analisados · %d pts · Segurança: %d%% · Produtividade: %d%%" % [
+		total, g.pontos_finais, g.seguranca_final, g.produtividade_final
+	]
+
+	var zerou_barras: bool = (g.seguranca_final <= 0 or g.produtividade_final <= 0 or g.motivo_fim == "incidente_critico")
+	var errou_tudo: bool = (total == 0 or acertos == 0)
+	var turno_aprovado: bool = (g.motivo_fim == "concluido") and (not zerou_barras) and (not errou_tudo)
+	var eh_final_jogo: bool = (dia >= g.total_dias_jogo and turno_aprovado)
+	var texto_consequencia := _obter_consequencia_turno(g, total, acertos)
 
 	if eh_final_jogo:
 		var patente := "ANALISTA EFETIVADO"
 		if g.seguranca_final >= 85 and g.produtividade_final >= 85:
 			patente = "ESPECIALISTA EM DEFESA CIBERNÉTICA"
-		elif g.seguranca_final < 50 or g.produtividade_final < 50:
+		elif g.seguranca_final <= 40 or g.produtividade_final <= 40:
 			patente = "ANALISTA EM OBSERVAÇÃO"
 
 		label_titulo.text = "PLANTÃO CONCLUÍDO · %s" % patente
 		label_comparativo.visible = true
 		label_comparativo.text = _gerar_comparativo_evolucao(g.historico_decisoes)
-		label_debriefing.text = "• Parabéns por concluir os 3 dias de triagem na Aurora Logística!\n\n• Nos casos ambíguos do Dia 3, o que pesou mais na sua decisão: segurança ou produtividade?\n\n• Qual hábito de verificação aprendido aqui você levará para sua rotina real?"
+
+		var corpo_final := "• Parabéns por concluir os 3 dias de triagem na Aurora Logística!\n\n• Nos casos ambíguos do Dia 3, o que pesou mais na sua decisão: segurança ou produtividade?\n\n• Qual hábito de verificação aprendido aqui você levará para sua rotina real?"
+		if texto_consequencia != "":
+			corpo_final = texto_consequencia + "\n\n" + corpo_final
+		label_debriefing.text = corpo_final
 		
 		lbl_repetir_dia.text = "MENU INICIAL"
 		icone_repetir_dia.visible = false
+		btn_proximo_dia.visible = true
+		btn_proximo_dia.disabled = false
 		btn_proximo_dia.text = "REPETIR PLANTÃO ›"
 	else:
 		label_comparativo.visible = false
-		match g.motivo_fim:
-			"incidente_critico":
-				label_titulo.text = "RELATÓRIO DO DIA %d · INCIDENTE CRÍTICO" % dia
-			"tempo_esgotado":
-				label_titulo.text = "RELATÓRIO DO DIA %d · TEMPO ESGOTADO" % dia
-			_:
-				label_titulo.text = "RELATÓRIO DO DIA %d" % dia
+		if zerou_barras:
+			label_titulo.text = "RELATÓRIO DO DIA %d · INCIDENTE CRÍTICO" % dia
+		elif errou_tudo:
+			label_titulo.text = "RELATÓRIO DO DIA %d · REPROVADO NA TRIAGEM" % dia
+		elif g.motivo_fim == "tempo_esgotado":
+			label_titulo.text = "RELATÓRIO DO DIA %d · TEMPO ESGOTADO" % dia
+		else:
+			label_titulo.text = "RELATÓRIO DO DIA %d · APROVADO" % dia
 
-		label_debriefing.text = PERGUNTAS_DEBRIEFING.get(dia, PERGUNTAS_DEBRIEFING[1])
-		lbl_repetir_dia.text = "REPETIR DIA"
+		var perguntas: String = PERGUNTAS_DEBRIEFING.get(dia, PERGUNTAS_DEBRIEFING[1])
+		if texto_consequencia != "":
+			label_debriefing.text = texto_consequencia + "\n\n" + perguntas
+		else:
+			label_debriefing.text = perguntas
+
+		lbl_repetir_dia.text = "REPETIR DIA %d" % dia
 		icone_repetir_dia.visible = true
-		btn_proximo_dia.text = "PRÓXIMO DIA  ›"
+
+		if turno_aprovado and dia < g.total_dias_jogo:
+			btn_proximo_dia.visible = true
+			btn_proximo_dia.disabled = false
+			btn_proximo_dia.text = "PRÓXIMO DIA  ›"
+		else:
+			btn_proximo_dia.visible = false
+			btn_proximo_dia.disabled = true
+			_estilizar_botao_primario(btn_repetir_dia)
+			if btn_repetir_dia.has_node("Conteudo/Texto"):
+				btn_repetir_dia.get_node("Conteudo/Texto").add_theme_color_override("font_color", Color("#ffffff"))
+			if btn_repetir_dia.has_node("Conteudo/Icone"):
+				btn_repetir_dia.get_node("Conteudo/Icone").modulate = Color("#ffffff")
 
 	mostrando_todos_casos = false
 	_atualizar_lista_esquerda()
@@ -405,7 +475,7 @@ func _on_repetir_dia() -> void:
 	if not has_node("/root/Global"):
 		return
 	var g := get_node("/root/Global")
-	if g.dia_encerrado >= g.total_dias_jogo and g.motivo_fim == "concluido":
+	if g.dia_encerrado >= g.total_dias_jogo and g.motivo_fim == "concluido" and g.seguranca_final > 0 and g.produtividade_final > 0:
 		g.resetar_partida(1)
 		get_tree().change_scene_to_file("res://scenes/menu_inicial.tscn")
 		return
@@ -415,13 +485,15 @@ func _on_repetir_dia() -> void:
 		if int(item.get("dia", 1)) != g.dia_encerrado:
 			filtradas.append(item)
 	g.historico_decisoes = filtradas
+
+	g.restaurar_inicio_dia()
 	g.dia_para_iniciar = g.dia_encerrado
 	get_tree().change_scene_to_file("res://scenes/tela_jogo.tscn")
 
 func _on_proximo_dia() -> void:
 	if has_node("/root/Global"):
 		var g := get_node("/root/Global")
-		if g.dia_encerrado < g.total_dias_jogo and g.motivo_fim == "concluido":
+		if g.dia_encerrado < g.total_dias_jogo and g.motivo_fim == "concluido" and g.seguranca_final > 0 and g.produtividade_final > 0:
 			g.dia_para_iniciar = g.dia_encerrado + 1
 		else:
 			g.resetar_partida(1)

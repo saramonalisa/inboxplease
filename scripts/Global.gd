@@ -10,6 +10,11 @@ var total_dias_jogo: int = 3
 var pontos_finais: int = 0
 var seguranca_final: int = 80
 var produtividade_final: int = 80
+
+var pontos_inicio_dia: int = 0
+var seguranca_inicio_dia: int = 80
+var produtividade_inicio_dia: int = 80
+
 var motivo_fim: String = "concluido" # "concluido", "tempo_esgotado" ou "incidente_critico"
 var historico_decisoes: Array[Dictionary] = []
 var historico_inspecoes: Array[Dictionary] = []
@@ -20,6 +25,16 @@ const ICONES_CONTRASTE := {
 
 func _ready() -> void:
 	get_tree().node_added.connect(_ao_adicionar_no)
+
+func registrar_inicio_dia(pontos: int, seg: int, prod: int) -> void:
+	pontos_inicio_dia = pontos
+	seguranca_inicio_dia = seg
+	produtividade_inicio_dia = prod
+
+func restaurar_inicio_dia() -> void:
+	pontos_finais = pontos_inicio_dia
+	seguranca_final = seguranca_inicio_dia
+	produtividade_final = produtividade_inicio_dia
 
 func salvar_resultado(dia: int, pontos: int, seg: int, prod: int, motivo: String, decisoes: Array[Dictionary], inspecoes: Array[Dictionary]) -> void:
 	dia_encerrado = dia
@@ -36,6 +51,9 @@ func resetar_partida(dia_inicial: int = 1) -> void:
 		pontos_finais = 0
 		seguranca_final = 80
 		produtividade_final = 80
+		pontos_inicio_dia = 0
+		seguranca_inicio_dia = 80
+		produtividade_inicio_dia = 80
 		historico_decisoes.clear()
 		historico_inspecoes.clear()
 
@@ -77,7 +95,6 @@ func _ao_adicionar_no(no: Node) -> void:
 		return
 	if no is TextureRect or no is Sprite2D or no is TextureButton or no is Button:
 		_trocar_icone_do_no.call_deferred(no)
-
 
 func aplicar_alto_contraste_na_cena() -> void:
 	if not alto_contraste:
