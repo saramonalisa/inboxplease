@@ -32,6 +32,7 @@ var emails_do_dia: Array = []
 var banco_reforco: Array = []
 var indice_atual: int = 0
 var email_atual: Dictionary = {}
+var ultimo_segundo_alerta: int = -1
 
 var inspecionados: Dictionary = {
 	"remetente": false,
@@ -552,6 +553,9 @@ func _animar_entrada_interface() -> void:
 func _atualizar_fala_mentora(nova_mensagem: String) -> void:
 	fala_mentora.text = nova_mensagem
 	
+	if has_node("/root/AudioManager") and expediente_ativo:
+		get_node("/root/AudioManager").tocar_nova_mensagem()
+	
 	if tween_mentora and tween_mentora.is_valid():
 		tween_mentora.kill()
 	
@@ -581,13 +585,25 @@ func _process(delta: float) -> void:
 	var segundos := int(tempo_restante) % 60
 
 	label_tempo.text = "Tempo: %02d:%02d" % [minutos, segundos]
+	
+	var segundos_totais := int(ceil(tempo_restante))
+	if segundos_totais <= 15 and segundos_totais > 0 and segundos_totais != ultimo_segundo_alerta:
+		ultimo_segundo_alerta = segundos_totais
+		label_tempo.add_theme_color_override("font_color", Color("#be123c"))
+		if has_node("/root/AudioManager"):
+			get_node("/root/AudioManager").tocar_contagem_regressiva(segundos_totais)
 
 func _iniciar_dia(numero_dia: int) -> void:
+	label_tempo.remove_theme_color_override("font_color")
 	dia_atual = numero_dia
 	expediente_ativo = true
 	aguardando_transicao = false
 	tempo_restante = 180.0
+	ultimo_segundo_alerta = -1
 	
+	if has_node("/root/AudioManager"):
+		get_node("/root/AudioManager").tocar_novo_dia()
+		
 	if has_node("/root/Global"):
 		get_node("/root/Global").registrar_inicio_dia(pontos, seguranca, produtividade)
 
@@ -709,6 +725,8 @@ func _criar_botao_fila(indice: int, item: Dictionary) -> void:
 
 func _selecionar_email(indice: int) -> void:
 	if aguardando_transicao:
+		if has_node("/root/AudioManager"):
+			get_node("/root/AudioManager").parar_contagem_regressiva()
 		return
 	if dia_atual == 1 and tutorial_ativo and indice != 0:
 		return
@@ -719,6 +737,9 @@ func _selecionar_email(indice: int) -> void:
 
 	indice_atual = indice
 	email_atual = emails_do_dia[indice]
+	
+	if indice > 0 and has_node("/root/AudioManager"):
+		get_node("/root/AudioManager").tocar_nova_mensagem()
 	
 	for i in range(lista_emails.get_child_count()):
 		var btn := lista_emails.get_child(i) as Button
@@ -842,6 +863,8 @@ func _tomar_decisao(escolha: String) -> void:
 		feedback_adaptativo += "\n\n[TUTORIAL 3/3 CONCLUÍDO] Excelente! Agora o restante da fila está por sua conta."
 
 	if acertou:
+		if has_node("/root/AudioManager"):
+			get_node("/root/AudioManager").tocar_acerto()
 		acertos_seguidos += 1
 		var bonus_sequencia := 25 if acertos_seguidos >= 3 else 0
 		if acertos_seguidos == 3:
@@ -854,6 +877,8 @@ func _tomar_decisao(escolha: String) -> void:
 		produtividade = clampi(produtividade + (2 if escolha == "ANALISE" else 5), 0, 100)
 		_atualizar_fala_mentora("Boa! " + email_atual["explicacao"] + feedback_adaptativo)
 	else:
+		if has_node("/root/AudioManager"):
+			get_node("/root/AudioManager").tocar_erro()
 		acertos_seguidos = 0
 		dicas_reduzidas = false
 		total_erros_dia += 1
@@ -1089,6 +1114,8 @@ func _inserir_email_reforco(tipo: String) -> bool:
 			emails_do_dia.append(novo_item)
 			respondidos.append(false)
 			_criar_botao_fila(emails_do_dia.size() - 1, novo_item)
+			if has_node("/root/AudioManager"):
+				get_node("/root/AudioManager").tocar_nova_mensagem()
 			return true
 	return false
 

@@ -15,9 +15,14 @@ var overlay_acessibilidade: ColorRect
 var painel_acessibilidade: PanelContainer
 var btn_toggle_contraste: Button
 var btn_toggle_tempo: Button
+var btn_toggle_musica: Button
+var btn_toggle_sfx: Button
 var btn_fechar_acessibilidade: Button
 
 func _ready() -> void:
+	if has_node("/root/AudioManager"):
+		get_node("/root/AudioManager").iniciar_musica()
+		
 	if painel_como_jogar_antigo:
 		painel_como_jogar_antigo.visible = false
 	
@@ -181,7 +186,7 @@ func _configurar_painel_acessibilidade() -> void:
 	painel_acessibilidade.add_child(margin)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 14)
+	vbox.add_theme_constant_override("separation", 12)
 	margin.add_child(vbox)
 
 	var titulo := Label.new()
@@ -193,7 +198,7 @@ func _configurar_painel_acessibilidade() -> void:
 	vbox.add_child(titulo)
 
 	var subtitulo := Label.new()
-	subtitulo.text = "Personalize o contraste visual e o ritmo do expediente conforme a sua preferência:"
+	subtitulo.text = "Personalize o contraste visual, o ritmo e o áudio conforme a sua preferência:"
 	subtitulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	subtitulo.add_theme_color_override("font_color", Color("#475569"))
@@ -203,8 +208,11 @@ func _configurar_painel_acessibilidade() -> void:
 	vbox.add_child(HSeparator.new())
 
 	var g := get_node_or_null("/root/Global")
+	var am := get_node_or_null("/root/AudioManager")
 	var ativo_contraste: bool = g.alto_contraste if g else false
 	var ativo_tempo: bool = g.modo_sem_tempo if g else false
+	var ativo_musica: bool = am.musica_ativa if am else true
+	var ativo_sfx: bool = am.sfx_ativo if am else true
 
 	btn_toggle_contraste = _criar_botao_opcao_acessibilidade(
 		"Modo Alto Contraste: %s\nFundo preto puro, bordas reforçadas e texto em amarelo/branco." % ("ATIVADO" if ativo_contraste else "DESATIVADO")
@@ -217,6 +225,18 @@ func _configurar_painel_acessibilidade() -> void:
 	)
 	btn_toggle_tempo.pressed.connect(_on_toggle_tempo)
 	vbox.add_child(btn_toggle_tempo)
+
+	btn_toggle_musica = _criar_botao_opcao_acessibilidade(
+		"Música de Fundo: %s\nAtiva ou silencia a trilha sonora ambiente durante a partida." % ("ATIVADA" if ativo_musica else "DESATIVADA")
+	)
+	btn_toggle_musica.pressed.connect(_on_toggle_musica)
+	vbox.add_child(btn_toggle_musica)
+
+	btn_toggle_sfx = _criar_botao_opcao_acessibilidade(
+		"Efeitos Sonoros: %s\nAtiva ou silencia os alertas de mensagens, botões, acertos e erros." % ("ATIVADOS" if ativo_sfx else "DESATIVADOS")
+	)
+	btn_toggle_sfx.pressed.connect(_on_toggle_sfx)
+	vbox.add_child(btn_toggle_sfx)
 
 	btn_fechar_acessibilidade = _criar_botao_primario("CONCLUIR E FECHAR")
 	btn_fechar_acessibilidade.pressed.connect(_on_fechar_acessibilidade_pressed)
@@ -272,7 +292,7 @@ func _criar_botao_opcao_acessibilidade(texto: String) -> Button:
 	btn.text = texto
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	btn.custom_minimum_size = Vector2(0, 64)
+	btn.custom_minimum_size = Vector2(0, 60)
 	btn.focus_mode = Control.FOCUS_ALL
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
@@ -283,8 +303,8 @@ func _criar_botao_opcao_acessibilidade(texto: String) -> Button:
 	estilo_normal.set_corner_radius_all(10)
 	estilo_normal.content_margin_left = 16
 	estilo_normal.content_margin_right = 16
-	estilo_normal.content_margin_top = 12
-	estilo_normal.content_margin_bottom = 12
+	estilo_normal.content_margin_top = 10
+	estilo_normal.content_margin_bottom = 10
 
 	var estilo_hover := estilo_normal.duplicate()
 	estilo_hover.bg_color = Color("#fff7ed")
@@ -303,7 +323,7 @@ func _criar_botao_opcao_acessibilidade(texto: String) -> Button:
 	btn.add_theme_color_override("font_hover_color", Color("#0f4c5c"))
 	btn.add_theme_color_override("font_focus_color", Color("#0f4c5c"))
 	btn.add_theme_color_override("font_pressed_color", Color("#0f4c5c"))
-	btn.add_theme_font_size_override("font_size", 18)
+	btn.add_theme_font_size_override("font_size", 17)
 
 	return btn
 
@@ -348,6 +368,8 @@ func _animar_abertura_modal(overlay: ColorRect, painel: PanelContainer, max_larg
 	tween.tween_property(painel, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _on_jogar_pressed() -> void:
+	if has_node("/root/AudioManager"):
+		get_node("/root/AudioManager").iniciar_musica()
 	if has_node("/root/Global"):
 		get_node("/root/Global").resetar_partida(1)
 	get_tree().change_scene_to_file("res://scenes/tela_jogo.tscn")
@@ -363,7 +385,7 @@ func _on_fechar_como_jogar_pressed() -> void:
 		foco_atual.release_focus()
 
 func _on_acessibilidade_pressed() -> void:
-	_animar_abertura_modal(overlay_acessibilidade, painel_acessibilidade, 560.0)
+	_animar_abertura_modal(overlay_acessibilidade, painel_acessibilidade, 580.0)
 
 func _on_fechar_acessibilidade_pressed() -> void:
 	overlay_acessibilidade.visible = false
@@ -384,6 +406,20 @@ func _on_toggle_tempo() -> void:
 		var g := get_node("/root/Global")
 		g.modo_sem_tempo = not g.modo_sem_tempo
 		btn_toggle_tempo.text = "Modo Sem Tempo: %s\nRemove o cronômetro do expediente para analisar cada e-mail sem pressa." % ("ATIVADO" if g.modo_sem_tempo else "DESATIVADO")
+
+func _on_toggle_musica() -> void:
+	if has_node("/root/AudioManager"):
+		var am := get_node("/root/AudioManager")
+		var ativa: bool = am.alternar_musica()
+		btn_toggle_musica.text = "Música de Fundo: %s\nAtiva ou silencia a trilha sonora ambiente durante a partida." % ("ATIVADA" if ativa else "DESATIVADA")
+
+func _on_toggle_sfx() -> void:
+	if has_node("/root/AudioManager"):
+		var am := get_node("/root/AudioManager")
+		var ativo: bool = am.alternar_sfx()
+		if ativo:
+			am.tocar_selecao_botao()
+		btn_toggle_sfx.text = "Efeitos Sonoros: %s\nAtiva ou silencia os alertas de mensagens, botões, acertos e erros." % ("ATIVADOS" if ativo else "DESATIVADOS")
 
 func _on_sair_pressed() -> void:
 	get_tree().quit()

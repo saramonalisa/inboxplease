@@ -321,6 +321,8 @@ func _preencher_relatorio() -> void:
 				btn_repetir_dia.get_node("Conteudo/Icone").modulate = Color("#ffffff")
 
 	mostrando_todos_casos = false
+	if has_node("/root/AudioManager"):
+		get_node("/root/AudioManager").tocar_relatorio(turno_aprovado)
 	_atualizar_lista_esquerda()
 
 func _on_alternar_visualizacao_casos() -> void:

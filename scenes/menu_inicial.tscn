@@ -204,7 +204,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_sec_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_sec_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_sec_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "ACESSIBILIDADE"
+text = "OPÇÕES"
 
 [node name="BtnSair" type="Button" parent="Centro/ColunaPrincipal/BotoesContainer" unique_id=253286665]
 custom_minimum_size = Vector2(0, 50)

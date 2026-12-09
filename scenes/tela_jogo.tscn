@@ -316,7 +316,7 @@ text = "Itens: 1/10"
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
-text = "Tempo: 05:00"
+text = "Tempo: 03:00"
 
 [node name="BoxSeguranca" type="HBoxContainer" parent="MarginContainer/LayoutPrincipal/BarraSuperior/MarginContainer/HBoxContainer" unique_id=1380776897]
 layout_mode = 2
