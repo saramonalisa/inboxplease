@@ -37,6 +37,8 @@ extends Control
 @onready var lbl_repetir_dia: Label = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnRepetirDia/Conteudo/Texto
 @onready var icone_repetir_dia: TextureRect = $MarginExterna/MolduraPrincipal/MarginInterna/VBoxPrincipal/BotoesRodape/BtnRepetirDia/Conteudo/Icone
 
+const MINIMO_ACERTOS_DIA: int = 3
+
 const PERGUNTAS_DEBRIEFING: Dictionary = {
 	1: "• Quais pistas visuais (domínio, link ou extensão de anexo) ajudaram você a identificar os golpes?\n\n• O que a mensagem pedia que você fizesse com pressa?\n\n• Onde você já viu um golpe parecido na vida real?\n\n• Que sinal você vai checar primeiro a partir de agora?",
 	2: "• Quando um pedido financeiro parece vir de alguém interno, por que confirmar por outro canal evita prejuízos?\n\n• Como diferenciar domínios oficiais (.gov.br) de imitações?\n\n• Que sinal você vai checar primeiro a partir de agora?",
@@ -124,6 +126,27 @@ func _aplicar_estilo_wireframe() -> void:
 	_estilizar_botao_secundario(btn_repetir_dia)
 	_estilizar_botao_primario(btn_proximo_dia)
 
+func _aplicar_estilo_derrota_tempo() -> void:
+	var estilo_moldura := StyleBoxFlat.new()
+	estilo_moldura.bg_color = Color("#fffbeb")
+	estilo_moldura.set_border_width_all(3)
+	estilo_moldura.border_color = Color("#d97706")
+	estilo_moldura.set_corner_radius_all(16)
+	moldura_principal.add_theme_stylebox_override("panel", estilo_moldura)
+
+	label_titulo.add_theme_color_override("font_color", Color("#b45309"))
+	label_subtitulo.add_theme_color_override("font_color", Color("#92400e"))
+
+	var estilo_dir := StyleBoxFlat.new()
+	estilo_dir.bg_color = Color("#fef3c7")
+	estilo_dir.set_border_width_all(2)
+	estilo_dir.border_color = Color("#d97706")
+	estilo_dir.set_corner_radius_all(10)
+	painel_debriefing.add_theme_stylebox_override("panel", estilo_dir)
+	titulo_debriefing.text = "EXPEDIENTE ENCERRADO POR TEMPO"
+	titulo_debriefing.add_theme_color_override("font_color", Color("#b45309"))
+	label_debriefing.add_theme_color_override("font_color", Color("#451a03"))
+
 func _estilizar_card_kpi(painel: PanelContainer, label_valor: Label, cor: Color) -> void:
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = Color("#ffffff")
@@ -165,15 +188,15 @@ func _estilizar_botao_secundario(btn: Button) -> void:
 	if btn.has_node("Conteudo/Icone"):
 		btn.get_node("Conteudo/Icone").modulate = Color("#1e293b")
 
-func _estilizar_botao_primario(btn: Button) -> void:
+func _estilizar_botao_primario(btn: Button, cor_normal: Color = Color("#0f4c5c"), cor_hover: Color = Color("#16697a")) -> void:
 	btn.focus_mode = Control.FOCUS_ALL
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color("#0f4c5c")
+	normal.bg_color = cor_normal
 	normal.set_corner_radius_all(8)
 
 	var hover := normal.duplicate()
-	hover.bg_color = Color("#16697a")
+	hover.bg_color = cor_hover
 
 	btn.add_theme_stylebox_override("normal", normal)
 	btn.add_theme_stylebox_override("hover", hover)
@@ -183,15 +206,20 @@ func _estilizar_botao_primario(btn: Button) -> void:
 	btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
 	btn.add_theme_color_override("font_focus_color", Color("#ffffff"))
 
+	if btn.has_node("Conteudo/Texto"):
+		btn.get_node("Conteudo/Texto").add_theme_color_override("font_color", Color("#ffffff"))
+	if btn.has_node("Conteudo/Icone"):
+		btn.get_node("Conteudo/Icone").modulate = Color("#ffffff")
+
 func _obter_consequencia_turno(g: Node, total: int, acertos: int) -> String:
 	if g.seguranca_final <= 0:
 		return "CONSEQUÊNCIA CRÍTICA (SEGURANÇA 0%): Ameaças graves passaram pela triagem e comprometeram os servidores da Aurora Logística. Seu acesso foi revogado — repita o dia para conter o incidente."
 	if g.produtividade_final <= 0:
 		return "CONSEQUÊNCIA CRÍTICA (PRODUTIVIDADE 0%): Mensagens legítimas em excesso foram bloqueadas ou retidas, paralisando as entregas da empresa. Repita o dia para reequilibrar a triagem."
-	if total == 0 or acertos == 0:
-		return "DESEMPENHO INSUFICIENTE (0% DE ACERTO): Nenhuma mensagem foi triada corretamente neste turno. Você não está autorizado a assumir o próximo dia sem refazer o plantão."
 	if g.motivo_fim == "tempo_esgotado":
-		return "EXPEDIENTE INCOMPLETO (TEMPO ESGOTADO): A fila de e-mails não foi concluída antes do fim do turno, deixando mensagens críticas pendentes. Repita o dia para completar a triagem."
+		return "TEMPO ESGOTADO NA TRIAGEM: O expediente encerrou antes que você analisasse toda a fila de e-mails (%d analisados, %d acertos). Mensagens críticas ficaram sem resposta — repita o dia para concluir o turno no prazo." % [total, acertos]
+	if acertos < MINIMO_ACERTOS_DIA:
+		return "META MÍNIMA NÃO ATINGIDA (%d DE %d ACERTOS): É necessário acertar pelo menos %d casos para validar o expediente com segurança. Repita o dia para avançar." % [acertos, total, MINIMO_ACERTOS_DIA]
 
 	var avisos: Array[String] = []
 	if g.seguranca_final <= 40:
@@ -202,6 +230,11 @@ func _obter_consequencia_turno(g: Node, total: int, acertos: int) -> String:
 	if not avisos.is_empty():
 		return "ALERTA DE DESEMPENHO:\n" + "\n".join(avisos)
 	return ""
+
+func _turno_foi_aprovado(g: Node, acertos: int) -> bool:
+	var zerou_barras: bool = (g.seguranca_final <= 0 or g.produtividade_final <= 0 or g.motivo_fim == "incidente_critico")
+	var meta_atingida: bool = (acertos >= MINIMO_ACERTOS_DIA)
+	return (g.motivo_fim == "concluido") and (not zerou_barras) and meta_atingida
 
 func _preencher_relatorio() -> void:
 	if not has_node("/root/Global"):
@@ -243,8 +276,8 @@ func _preencher_relatorio() -> void:
 
 	var precisao: int = int(round((float(acertos) / maxf(1.0, float(total))) * 100.0))
 
-	valor_precisao.text = "%d%%" % precisao
-	if acertos == 0:
+	valor_precisao.text = "%d%% (%d/%d)" % [precisao, acertos, total]
+	if acertos < MINIMO_ACERTOS_DIA:
 		_estilizar_card_kpi(card_precisao, valor_precisao, Color("#b91c1c"))
 
 	valor_bloqueados.text = "%d de %d" % [golpes_bloqueados, total_ameacas]
@@ -256,15 +289,22 @@ func _preencher_relatorio() -> void:
 	valor_falsos.text = "%d" % falsos_alarmes
 	titulo_falsos.text = "Falso alarme" if falsos_alarmes == 1 else "Falsos alarmes"
 
-	label_subtitulo.text = "Aurora Logística · %d itens analisados · %d pts · Segurança: %d%% · Produtividade: %d%%" % [
-		total, g.pontos_finais, g.seguranca_final, g.produtividade_final
-	]
-
 	var zerou_barras: bool = (g.seguranca_final <= 0 or g.produtividade_final <= 0 or g.motivo_fim == "incidente_critico")
-	var errou_tudo: bool = (total == 0 or acertos == 0)
-	var turno_aprovado: bool = (g.motivo_fim == "concluido") and (not zerou_barras) and (not errou_tudo)
+	var perdeu_por_tempo: bool = (g.motivo_fim == "tempo_esgotado")
+	var meta_nao_atingida: bool = (acertos < MINIMO_ACERTOS_DIA)
+	var turno_aprovado: bool = _turno_foi_aprovado(g, acertos)
 	var eh_final_jogo: bool = (dia >= g.total_dias_jogo and turno_aprovado)
 	var texto_consequencia := _obter_consequencia_turno(g, total, acertos)
+
+	if perdeu_por_tempo:
+		_aplicar_estilo_derrota_tempo()
+		label_subtitulo.text = "Tempo esgotado · %d de %d casos analisados (%d acertos) · Segurança: %d%% · Produtividade: %d%%" % [
+			total, g.total_emails_dia if "total_emails_dia" in g else total, acertos, g.seguranca_final, g.produtividade_final
+		]
+	else:
+		label_subtitulo.text = "Aurora Logística · %d itens analisados (%d acertos · mín. %d) · %d pts · Segurança: %d%% · Produtividade: %d%%" % [
+			total, acertos, MINIMO_ACERTOS_DIA, g.pontos_finais, g.seguranca_final, g.produtividade_final
+		]
 
 	if eh_final_jogo:
 		var patente := "ANALISTA EFETIVADO"
@@ -291,15 +331,17 @@ func _preencher_relatorio() -> void:
 		label_comparativo.visible = false
 		if zerou_barras:
 			label_titulo.text = "RELATÓRIO DO DIA %d · INCIDENTE CRÍTICO" % dia
-		elif errou_tudo:
-			label_titulo.text = "RELATÓRIO DO DIA %d · REPROVADO NA TRIAGEM" % dia
-		elif g.motivo_fim == "tempo_esgotado":
+		elif perdeu_por_tempo:
 			label_titulo.text = "RELATÓRIO DO DIA %d · TEMPO ESGOTADO" % dia
+		elif meta_nao_atingida:
+			label_titulo.text = "RELATÓRIO DO DIA %d · REPROVADO (< %d ACERTOS)" % [dia, MINIMO_ACERTOS_DIA]
 		else:
 			label_titulo.text = "RELATÓRIO DO DIA %d · APROVADO" % dia
 
 		var perguntas: String = PERGUNTAS_DEBRIEFING.get(dia, PERGUNTAS_DEBRIEFING[1])
-		if texto_consequencia != "":
+		if perdeu_por_tempo:
+			label_debriefing.text = texto_consequencia + "\n\nDICA PARA O PRÓXIMO TENTATIVA:\n• Inspecione rapidamente o domínio do remetente e os links antes de decidir.\n• Use o Manual do Dia na coluna direita para não perder tempo em dúvidas recorrentes."
+		elif texto_consequencia != "":
 			label_debriefing.text = texto_consequencia + "\n\n" + perguntas
 		else:
 			label_debriefing.text = perguntas
@@ -314,11 +356,10 @@ func _preencher_relatorio() -> void:
 		else:
 			btn_proximo_dia.visible = false
 			btn_proximo_dia.disabled = true
-			_estilizar_botao_primario(btn_repetir_dia)
-			if btn_repetir_dia.has_node("Conteudo/Texto"):
-				btn_repetir_dia.get_node("Conteudo/Texto").add_theme_color_override("font_color", Color("#ffffff"))
-			if btn_repetir_dia.has_node("Conteudo/Icone"):
-				btn_repetir_dia.get_node("Conteudo/Icone").modulate = Color("#ffffff")
+			if perdeu_por_tempo:
+				_estilizar_botao_primario(btn_repetir_dia, Color("#d97706"), Color("#b45309"))
+			else:
+				_estilizar_botao_primario(btn_repetir_dia)
 
 	mostrando_todos_casos = false
 	if has_node("/root/AudioManager"):
@@ -365,9 +406,13 @@ func _montar_sinais_despercebidos() -> void:
 
 	if not encontrou_algum:
 		var lbl_vazio := Label.new()
-		lbl_vazio.text = "Excelente! Nenhum sinal passou despercebido neste turno."
+		if decisoes_turno_atual.is_empty():
+			lbl_vazio.text = "Nenhum e-mail chegou a ser concluído antes do encerramento do turno."
+			lbl_vazio.add_theme_color_override("font_color", Color("#ffeb3b") if alto_contraste else Color("#b45309"))
+		else:
+			lbl_vazio.text = "Excelente! Nenhum sinal passou despercebido nos casos analisados."
+			lbl_vazio.add_theme_color_override("font_color", Color("#00ff66") if alto_contraste else Color("#15803d"))
 		lbl_vazio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl_vazio.add_theme_color_override("font_color", Color("#00ff66") if alto_contraste else Color("#15803d"))
 		lista_historico.add_child(lbl_vazio)
 
 func _criar_card_sinal_perdido(num_item: int, assunto: String, texto_sinal: String) -> void:
@@ -473,11 +518,19 @@ func _gerar_comparativo_evolucao(todas_decisoes: Array[Dictionary]) -> String:
 		p1, d1_acertos, d1_total, p3, d3_acertos, d3_total, sinal, diff
 	]
 
+func _contar_acertos_dia(g: Node, dia: int) -> int:
+	var acertos := 0
+	for item in g.historico_decisoes:
+		if int(item.get("dia", 1)) == dia and bool(item.get("acertou", false)):
+			acertos += 1
+	return acertos
+
 func _on_repetir_dia() -> void:
 	if not has_node("/root/Global"):
 		return
 	var g := get_node("/root/Global")
-	if g.dia_encerrado >= g.total_dias_jogo and g.motivo_fim == "concluido" and g.seguranca_final > 0 and g.produtividade_final > 0:
+	var acertos_dia := _contar_acertos_dia(g, g.dia_encerrado)
+	if g.dia_encerrado >= g.total_dias_jogo and _turno_foi_aprovado(g, acertos_dia):
 		g.resetar_partida(1)
 		get_tree().change_scene_to_file("res://scenes/menu_inicial.tscn")
 		return
@@ -495,7 +548,8 @@ func _on_repetir_dia() -> void:
 func _on_proximo_dia() -> void:
 	if has_node("/root/Global"):
 		var g := get_node("/root/Global")
-		if g.dia_encerrado < g.total_dias_jogo and g.motivo_fim == "concluido" and g.seguranca_final > 0 and g.produtividade_final > 0:
+		var acertos_dia := _contar_acertos_dia(g, g.dia_encerrado)
+		if g.dia_encerrado < g.total_dias_jogo and _turno_foi_aprovado(g, acertos_dia):
 			g.dia_para_iniciar = g.dia_encerrado + 1
 		else:
 			g.resetar_partida(1)
