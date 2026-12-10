@@ -14,7 +14,6 @@ config/name="Inbox Please"
 run/main_scene="uid://1qcnoue2oyfr"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://dmlv0cho1wifi"
-boot_splash/show_image=false
 
 [autoload]
 
