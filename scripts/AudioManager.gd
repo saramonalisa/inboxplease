@@ -15,8 +15,8 @@ const SONS := {
 
 var musica_ativa: bool = true
 var sfx_ativo: bool = true
-var volume_musica_db: float = -16.0
-var volume_sfx_db: float = -4.0
+var volume_musica_db: float = -30.0
+var volume_sfx_db: float = -22.0
 
 var _player_musica: AudioStreamPlayer
 var _player_contagem: AudioStreamPlayer
@@ -26,6 +26,7 @@ var _ultimo_tick_troca_ms: int = 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_configurar_limiter_master()
 
 	_player_musica = AudioStreamPlayer.new()
 	_player_musica.bus = "Master"
@@ -34,7 +35,7 @@ func _ready() -> void:
 
 	_player_contagem = AudioStreamPlayer.new()
 	_player_contagem.bus = "Master"
-	_player_contagem.volume_db = volume_sfx_db - 2.0
+	_player_contagem.volume_db = volume_sfx_db - 4.0
 	add_child(_player_contagem)
 
 	for i in range(6):
@@ -50,6 +51,18 @@ func _ready() -> void:
 			_streams_carregados[chave] = load(caminho)
 
 	get_tree().node_added.connect(_ao_adicionar_no)
+
+func _configurar_limiter_master() -> void:
+	var bus_idx := AudioServer.get_bus_index("Master")
+	if bus_idx == -1:
+		return
+	for i in range(AudioServer.get_bus_effect_count(bus_idx)):
+		if AudioServer.get_bus_effect(bus_idx, i) is AudioEffectLimiter:
+			return
+	var limiter := AudioEffectLimiter.new()
+	limiter.ceiling_db = -1.0
+	limiter.threshold_db = -3.0
+	AudioServer.add_bus_effect(bus_idx, limiter)
 
 func _ao_adicionar_no(no: Node) -> void:
 	if no is BaseButton:
@@ -124,25 +137,25 @@ func _obter_player_livre() -> AudioStreamPlayer:
 	return _pool_sfx[0]
 
 func tocar_novo_dia() -> void:
-	tocar_sfx("novo_dia", 1.0, 1.0, 2.0)
+	tocar_sfx("novo_dia", 1.0, 1.0, 0.0)
 
 func tocar_relatorio(positivo: bool) -> void:
-	tocar_sfx("relatorio_positivo" if positivo else "relatorio_negativo", 1.0, 1.0, 2.0)
+	tocar_sfx("relatorio_positivo" if positivo else "relatorio_negativo", 1.0, 1.0, 0.0)
 
 func tocar_nova_mensagem() -> void:
-	tocar_sfx("nova_mensagem", 0.98, 1.04, -1.0)
+	tocar_sfx("nova_mensagem", 0.98, 1.04, -2.0)
 
 func tocar_selecao_botao() -> void:
-	tocar_sfx("botao_selecao", 0.96, 1.04, -3.0)
+	tocar_sfx("botao_selecao", 0.96, 1.04, -4.0)
 
 func tocar_troca_botao() -> void:
-	tocar_sfx("botao_troca", 0.97, 1.03, -8.0)
+	tocar_sfx("botao_troca", 0.97, 1.03, -10.0)
 
 func tocar_acerto() -> void:
-	tocar_sfx("acerto", 1.0, 1.0, 1.0)
+	tocar_sfx("acerto", 1.0, 1.0, -1.0)
 
 func tocar_erro() -> void:
-	tocar_sfx("erro", 0.88, 1.0, -8.0)
+	tocar_sfx("erro", 0.88, 1.0, -6.0)
 
 func tocar_contagem_regressiva(_segundos_restantes: int = 15) -> void:
 	if not sfx_ativo or not _streams_carregados.has("contagem_regressiva"):
@@ -150,7 +163,7 @@ func tocar_contagem_regressiva(_segundos_restantes: int = 15) -> void:
 	if _player_contagem.playing:
 		return
 	_player_contagem.stream = _streams_carregados["contagem_regressiva"]
-	_player_contagem.volume_db = volume_sfx_db - 2.0
+	_player_contagem.volume_db = volume_sfx_db - 4.0
 	_player_contagem.play()
 
 func parar_contagem_regressiva() -> void:
