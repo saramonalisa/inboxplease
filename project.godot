@@ -19,6 +19,7 @@ config/icon="uid://dmlv0cho1wifi"
 
 Global="*uid://8talt1y01fwb"
 AudioManager="*uid://cgl0vh1qehvh1"
+MobileManager="*uid://c8upxwcballuw"
 
 [display]
 
